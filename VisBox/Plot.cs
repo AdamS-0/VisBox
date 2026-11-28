@@ -462,7 +462,7 @@ namespace VisBox {
         
         
         void ShowPropEditorToolStripMenuItemClick ( object sender, EventArgs e ) {
-            _propEditor.ShowPropertyOf( this );
+            _propEditor.ShowPropertyOf( this, "Plot(" + this.Title + ")" );
         }
         
         
@@ -472,11 +472,11 @@ namespace VisBox {
         void ShowSeriesPropsToolStripMenuItemClick ( object sender, EventArgs e ) {
             if ( Series == null ) { return; }
             if ( Series.Count == 1 ) {
-                _seriesEditor.ShowPropertyOf( Series[0] );
+                _seriesEditor.ShowPropertyOf( Series[0], "Plot(" + this.Title + ").Series[0]: " + Series[0].Name );
             } else if ( Series.Count > 1 ) {
                 SeriesContainer serCon = new SeriesContainer();
                 serCon.Series = Series;
-                _seriesEditor.ShowPropertyOf( serCon );
+                _seriesEditor.ShowPropertyOf( serCon, "Plot(" + this.Title + ").Series" );
             }
         }
         

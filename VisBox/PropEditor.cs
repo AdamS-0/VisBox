@@ -22,10 +22,10 @@ namespace VisBox {
             propertyGrid1.BrowsableAttributes = new AttributeCollection( new CategoryAttribute("VisBox") );
         }
         
-        public void ShowPropertyOf(object obj) {
+        public void ShowPropertyOf(object obj, string propName = "") {
             if ( obj == null ) { return; }
             propertyGrid1.SelectedObject = obj;
-            
+            this.Text = "PropEditor - " + propName;
             this.Show();
         }
         
