@@ -35,6 +35,8 @@
     <Optimize>False</Optimize>
     <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+    <StartAction>Project</StartAction>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <OutputPath>bin\Release\</OutputPath>
@@ -79,6 +81,9 @@
     <Compile Include="ControlKnob.cs" />
     <Compile Include="ControlKnob.Designer.cs">
       <DependentUpon>ControlKnob.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlotCursor.cs">
+      <DependentUpon>Plot.cs</DependentUpon>
     </Compile>
     <Compile Include="Grid.cs">
       <DependentUpon>Plot.cs</DependentUpon>

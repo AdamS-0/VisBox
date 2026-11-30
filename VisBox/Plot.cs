@@ -179,8 +179,16 @@ namespace VisBox {
             }
         }
         
-        private StringFormat _titleStrFormat = new StringFormat();
         
+        protected List<PlotCursor> _cursors = new List<PlotCursor>();
+        [Category("VisBox")]
+        public List<PlotCursor> Cursors {
+            get { return _cursors; }
+            set { _cursors = value; }
+        }
+        
+        
+        private StringFormat _titleStrFormat = new StringFormat();
         private PropEditor _propEditor = new PropEditor();
         
         public Plot() {
@@ -324,7 +332,18 @@ namespace VisBox {
             
             DrawSeries(ref gr);
             
+            DrawCursors( ref gr );
+            
             Refresh();
+        }
+        
+        private void DrawCursors(ref Graphics gr) {
+            if ( _cursors == null ) { return; }
+            if ( _cursors.Count == 0 ) { return; }
+            
+            foreach ( PlotCursor cursor in _cursors ) {
+                cursor.DrawCursor( ref gr, canvas, AxisLimitsX, AxisLimitsY );
+            }
         }
         
         public void DrawSeries(ref Graphics gr) {
@@ -478,6 +497,24 @@ namespace VisBox {
                 serCon.Series = Series;
                 _seriesEditor.ShowPropertyOf( serCon, "Plot(" + this.Title + ").Series" );
             }
+        }
+        
+        public PointF GetCursorData( ) {
+            PointF cursorDataSet = new PointF( float.NaN, float.NaN );
+            Point pointOnPlot = this.PointToClient( MousePosition );
+            pointOnPlot.X -= canvas.Left;
+            if ( ( pointOnPlot.X <= 0 ) || ( pointOnPlot.X >= canvas.Width ) ) {
+                return cursorDataSet;
+            }
+            
+            pointOnPlot.Y -= canvas.Top;
+            if ( ( pointOnPlot.Y <= 0 ) || ( pointOnPlot.Y >= canvas.Height ) ) {
+                return cursorDataSet;
+            }
+            
+            cursorDataSet.X = (float)( AxisLimitsX.Min + ( (float)pointOnPlot.X / canvas.Width ) * ( AxisLimitsX.Max - AxisLimitsX.Min ) );
+            cursorDataSet.Y = (float)( AxisLimitsY.Min + ( ( 1 - (float)pointOnPlot.Y / canvas.Height ) ) * ( AxisLimitsY.Max - AxisLimitsY.Min ) );
+            return cursorDataSet;
         }
         
     }

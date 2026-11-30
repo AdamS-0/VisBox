@@ -32,6 +32,9 @@ namespace tester
 		VisBox.Series ser1 = new VisBox.Series(ref dataX, ref dataY, new VisBox.Marker(Color.Yellow, ' '), new Pen(Color.Blue), "Data1");
 		VisBox.Series ser2 = new VisBox.Series(ref dataX, ref dataY2, new VisBox.Marker(Color.Purple, ' '), new Pen(Color.Yellow), "Data2");
         
+		PlotCursor plotCursorHor  = new PlotCursor(0, PlotCursor.PlotCursorDirection.Horizontal);
+		PlotCursor plotCursorVert = new PlotCursor(0, PlotCursor.PlotCursorDirection.Vertical);
+		
 		public MainForm() {
 			InitializeComponent();
 			
@@ -60,6 +63,9 @@ namespace tester
 //			displaySegmentManager3.Displays.Add( display14Segment15 );
 //			displaySegmentManager3.Displays.Add( display14Segment16 );
 			
+			plot1.Cursors.Add( plotCursorHor );
+			plot1.Cursors.Add( plotCursorVert );
+            
 			for( int i = 0; i < nSampl; i++ ) {
 				dataX.Add(i);
 				dataY.Add(0);
@@ -196,6 +202,13 @@ namespace tester
 			
 			iSegMan++;
 			if( iSegMan > 999 ) iSegMan = 0;
+			
+			PointF pointCursorData = plot1.GetCursorData();
+			lblPlotDataCursor.Text = pointCursorData.ToString();
+			
+			plotCursorVert.Value = pointCursorData.X;
+			plotCursorHor.Value = pointCursorData.Y;
+			
 			sp.Stop();
 			Text = sp.Elapsed.TotalMilliseconds + " ms";
 		}
