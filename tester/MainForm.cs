@@ -203,7 +203,7 @@ namespace tester
 			iSegMan++;
 			if( iSegMan > 999 ) iSegMan = 0;
 			
-			PointF pointCursorData = plot1.GetCursorData();
+			PointF pointCursorData = plot1.GetCursorData( Plot.PlotCursorBound.NONE );
 			lblPlotDataCursor.Text = pointCursorData.ToString();
 			
 			plotCursorVert.Value = pointCursorData.X;

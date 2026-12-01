@@ -499,7 +499,113 @@ namespace VisBox {
             }
         }
         
-        public PointF GetCursorData( ) {
+        public enum PlotCursorBound {
+            NONE,
+            TO_NEAREST_2D_X,
+            TO_NEAREST_2D_Y,
+            TO_NEAREST_3D,
+        }
+        
+        public PointF CursorBoundTo( PlotCursorBound bounding, PointF cursorDataSet, Point pointOnPlot ) {
+            double scalerConvX = canvas.Width  / ( AxisLimitsX.Max - AxisLimitsX.Min );
+            double scalerConvY = canvas.Height / ( AxisLimitsY.Max - AxisLimitsY.Min );
+            double distNearest = double.MaxValue;
+            PointF cursorDataSetNearest = cursorDataSet;
+            
+            if ( bounding == PlotCursorBound.NONE ) { return cursorDataSetNearest; }
+            else if ( bounding == PlotCursorBound.TO_NEAREST_2D_X ) {
+                foreach( Series ser in Series ) {
+                    if ( ser.dataX == null ) { continue; }
+                    if ( ser.dataY == null ) { continue; }
+                    
+                    /* Skip datasets with different sizes */
+                    if ( ser.dataX.Count != ser.dataY.Count ) { continue; }
+                    
+                    for ( int idx = 0; idx < ser.dataX.Count; idx++ ) {
+                        
+                        /* Skip every point that is off the plot now */
+                        if ( ser.dataX[idx] < AxisLimitsX.Min ) { continue; }
+                        if ( ser.dataX[idx] > AxisLimitsX.Max ) { continue; }
+                        
+                        if ( ser.dataY[idx] < AxisLimitsY.Min ) { continue; }
+                        if ( ser.dataY[idx] > AxisLimitsY.Max ) { continue; }
+                        
+                        PointF dataPointOnPlot = new PointF();
+                        /* Point on a plot */
+                        dataPointOnPlot.X = (float)( scalerConvX * ( ser.dataX[idx] - AxisLimitsX.Min ) );
+                        double distCurrent = Math.Abs(pointOnPlot.X - dataPointOnPlot.X);
+                        if ( distNearest < distCurrent ) { continue; }
+                        /* Found new nearest */
+                        distNearest = distCurrent;
+                        cursorDataSetNearest.X = ser.dataX[idx];
+                        cursorDataSetNearest.Y = ser.dataY[idx];
+                    }
+                }
+            } else if ( bounding == PlotCursorBound.TO_NEAREST_2D_Y ) {
+                foreach( Series ser in Series ) {
+                    if ( ser.dataX == null ) { continue; }
+                    if ( ser.dataY == null ) { continue; }
+                    
+                    /* Skip datasets with different sizes */
+                    if ( ser.dataX.Count != ser.dataY.Count ) { continue; }
+                    
+                    for ( int idx = 0; idx < ser.dataX.Count; idx++ ) {
+                        
+                        /* Skip every point that is off the plot now */
+                        if ( ser.dataX[idx] < AxisLimitsX.Min ) { continue; }
+                        if ( ser.dataX[idx] > AxisLimitsX.Max ) { continue; }
+                        
+                        if ( ser.dataY[idx] < AxisLimitsY.Min ) { continue; }
+                        if ( ser.dataY[idx] > AxisLimitsY.Max ) { continue; }
+                        
+                        PointF dataPointOnPlot = new PointF();
+                        /* Point on a plot */
+                        dataPointOnPlot.Y = (float)( scalerConvY * ( AxisLimitsY.Max - ser.dataY[idx] ) );
+                        double distCurrent = Math.Abs(pointOnPlot.Y - dataPointOnPlot.Y);
+                        if ( distNearest < distCurrent ) { continue; }
+                        /* Found new nearest */
+                        distNearest = distCurrent;
+                        cursorDataSetNearest.X = ser.dataX[idx];
+                        cursorDataSetNearest.Y = ser.dataY[idx];
+                    }
+                }                
+            } else if ( bounding == PlotCursorBound.TO_NEAREST_3D ) {
+                foreach( Series ser in Series ) {
+                    if ( ser.dataX == null ) { continue; }
+                    if ( ser.dataY == null ) { continue; }
+                    
+                    /* Skip datasets with different sizes */
+                    if ( ser.dataX.Count != ser.dataY.Count ) { continue; }
+                    
+                    for ( int idx = 0; idx < ser.dataX.Count; idx++ ) {
+                        
+                        /* Skip every point that is off the plot now */
+                        if ( ser.dataX[idx] < AxisLimitsX.Min ) { continue; }
+                        if ( ser.dataX[idx] > AxisLimitsX.Max ) { continue; }
+                        
+                        if ( ser.dataY[idx] < AxisLimitsY.Min ) { continue; }
+                        if ( ser.dataY[idx] > AxisLimitsY.Max ) { continue; }
+                        
+                        PointF dataPointOnPlot = new PointF();
+                        /* Point on a plot */
+                        dataPointOnPlot.X = (float)( scalerConvX * ( ser.dataX[idx] - AxisLimitsX.Min ) );
+                        dataPointOnPlot.Y = (float)( scalerConvY * ( AxisLimitsY.Max - ser.dataY[idx] ) );
+                        
+                        double dX = pointOnPlot.X - dataPointOnPlot.X;
+                        double dY = pointOnPlot.Y - dataPointOnPlot.Y;
+                        double distCurrent = Math.Sqrt( ( dX * dX ) + ( dY * dY ) );
+                        if ( distNearest < distCurrent ) { continue; }
+                        /* Found new nearest */
+                        distNearest = distCurrent;
+                        cursorDataSetNearest.X = ser.dataX[idx];
+                        cursorDataSetNearest.Y = ser.dataY[idx];
+                    }
+                }
+            }
+            return cursorDataSetNearest;
+        }
+        
+        public PointF GetCursorData( PlotCursorBound bounding = PlotCursorBound.NONE ) {
             PointF cursorDataSet = new PointF( float.NaN, float.NaN );
             Point pointOnPlot = this.PointToClient( MousePosition );
             pointOnPlot.X -= canvas.Left;
@@ -514,7 +620,10 @@ namespace VisBox {
             
             cursorDataSet.X = (float)( AxisLimitsX.Min + ( (float)pointOnPlot.X / canvas.Width ) * ( AxisLimitsX.Max - AxisLimitsX.Min ) );
             cursorDataSet.Y = (float)( AxisLimitsY.Min + ( ( 1 - (float)pointOnPlot.Y / canvas.Height ) ) * ( AxisLimitsY.Max - AxisLimitsY.Min ) );
-            return cursorDataSet;
+            
+            if ( bounding == PlotCursorBound.NONE ) { return cursorDataSet; }
+            
+            return CursorBoundTo( bounding, cursorDataSet, pointOnPlot );
         }
         
     }
