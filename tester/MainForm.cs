@@ -208,7 +208,7 @@ namespace tester
 			
 			plotCursorVert.Value = pointCursorData.X;
 			plotCursorHor.Value = pointCursorData.Y;
-			
+			this.Tag;
 			sp.Stop();
 			Text = sp.Elapsed.TotalMilliseconds + " ms";
 		}

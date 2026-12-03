@@ -501,9 +501,9 @@ namespace VisBox {
         
         public enum PlotCursorBound {
             NONE,
-            TO_NEAREST_2D_X,
-            TO_NEAREST_2D_Y,
-            TO_NEAREST_3D,
+            TO_NEAREST_1D_X,
+            TO_NEAREST_1D_Y,
+            TO_NEAREST_2D,
         }
         
         public PointF CursorBoundTo( PlotCursorBound bounding, PointF cursorDataSet, Point pointOnPlot ) {
@@ -513,7 +513,7 @@ namespace VisBox {
             PointF cursorDataSetNearest = cursorDataSet;
             
             if ( bounding == PlotCursorBound.NONE ) { return cursorDataSetNearest; }
-            else if ( bounding == PlotCursorBound.TO_NEAREST_2D_X ) {
+            else if ( bounding == PlotCursorBound.TO_NEAREST_1D_X ) {
                 foreach( Series ser in Series ) {
                     if ( ser.dataX == null ) { continue; }
                     if ( ser.dataY == null ) { continue; }
@@ -541,7 +541,7 @@ namespace VisBox {
                         cursorDataSetNearest.Y = ser.dataY[idx];
                     }
                 }
-            } else if ( bounding == PlotCursorBound.TO_NEAREST_2D_Y ) {
+            } else if ( bounding == PlotCursorBound.TO_NEAREST_1D_Y ) {
                 foreach( Series ser in Series ) {
                     if ( ser.dataX == null ) { continue; }
                     if ( ser.dataY == null ) { continue; }
@@ -569,7 +569,7 @@ namespace VisBox {
                         cursorDataSetNearest.Y = ser.dataY[idx];
                     }
                 }                
-            } else if ( bounding == PlotCursorBound.TO_NEAREST_3D ) {
+            } else if ( bounding == PlotCursorBound.TO_NEAREST_2D ) {
                 foreach( Series ser in Series ) {
                     if ( ser.dataX == null ) { continue; }
                     if ( ser.dataY == null ) { continue; }

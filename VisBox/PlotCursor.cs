@@ -53,6 +53,13 @@ namespace VisBox {
         }
         
         
+        private object _tag = null;
+        [Category("VisBox"), Bindable(true), DefaultValue(null), Localizable(false), TypeConverter(typeof(StringConverter))]
+        public object Tag {
+            get { return _tag; }
+            set { _tag = value; }
+        }
+                
         public PlotCursor( float value = 0, PlotCursorDirection direction = PlotCursorDirection.Horizontal ) {
             this.Value = value;
             this.Direction = direction;
