@@ -14,12 +14,25 @@ using System.Drawing;
 namespace VisBox {
 
     [TypeConverter(typeof(ExpandableObjectConverter))]
-    public class GridDot : IDisposable {
-        [Category("VisBox")]
-        public double Value { get; set; }
+    public class GridDot : PlotComponentBase, IDisposable {
+        private double _value = 0;
+        private string _name = "";
         
         [Category("VisBox")]
-        public string Name { get; set; }
+        public double Value {
+            get { return _value; }
+            set { _value = value; requiredRefresh(); }
+        }
+        
+        [Category("VisBox")]
+        public string Name {
+            get { return _name; }
+            set { _name = value; requiredRefresh(); }
+        }
+        
+        private void requiredRefresh() {
+            if ( RequiredRefresh != null ) { RequiredRefresh( this ); }
+        }
         
         public GridDot() {
             this.Name = "0";
@@ -41,40 +54,45 @@ namespace VisBox {
     }
     
     [TypeConverter(typeof(ExpandableObjectConverter))]
-    public class Grid : IDisposable {
+    public class Grid : PlotComponentBase, IDisposable {
+        private bool _autoscale = false;
+        private bool _gridOn = true;
+        private bool _showLables = true;
+        private float _scaleFactor = 0.5f;
+        protected string _format = "0.###E-0";
+        protected Pen _pen = new Pen(Color.Black);
+        private Color _lineColor = Color.Red;        
+        public Brush LabelBrush = new SolidBrush(Color.DimGray);
+        
         [Category("VisBox")]
         [Browsable(true)]
         [Description("Overrides user defined grid settings")]
         [DefaultValue(typeof(bool), "False")]
-        public bool Autoscale { get; set; }
+        public bool Autoscale { get { return _autoscale; } set { _autoscale = value; requiredRefresh(); } }
         
         [Browsable(true)]
         [Category("VisBox")]
         [DefaultValue(typeof(bool), "True")]
-        public bool GridOn { get; set; }
+        public bool GridOn { get { return _gridOn; } set { _gridOn = value; requiredRefresh(); } }
 
         [Browsable(true)]
         [Category("VisBox")]
         [DefaultValue(typeof(bool), "True")]
-        public bool ShowLables { get; set;  }
+        public bool ShowLables { get { return _showLables; } set { _showLables = value; requiredRefresh(); } }
         
         [Browsable(true)]
         [Category("VisBox")]
         [DefaultValue("0,5")]
         [Description("Used during Autoscale option is set. Describes space bewteen neartest grid lines, in % of total length")]
-        public float ScaleFactor { get; set; }
+        public float ScaleFactor { get { return _scaleFactor; } set { _scaleFactor = value; requiredRefresh(); } }
         
-        public Brush LabelBrush = new SolidBrush(Color.DimGray);
         [Browsable(true)]
         [Category("VisBox")]
         [DefaultValue(typeof(Color), "DimGray")]
         public Color LabelColor {
             get { return ((SolidBrush)LabelBrush).Color; }
-            set { ((SolidBrush)LabelBrush).Color = value; }
+            set { ((SolidBrush)LabelBrush).Color = value; requiredRefresh(); }
         }
-        
-
-        protected string _format = "0.###E-0";
         
         [Browsable(true)]
         [Category("VisBox")]
@@ -82,13 +100,12 @@ namespace VisBox {
         [Description("Used during Autoscale option is set. Converts floating point values to given format")]
         public string Format {
             get { return _format; }
-            set { _format = value; }
+            set { _format = value; requiredRefresh(); }
         }
         
-        protected Pen _pen = new Pen(Color.Black);
         public Pen Pen {
             get { return _pen; }
-            set { _pen = value; }
+            set { _pen = value; requiredRefresh(); }
         }
         
         [Browsable(true)]
@@ -96,7 +113,7 @@ namespace VisBox {
         [DefaultValue(typeof(Color), "Red")]
         public Color LineColor {
             get { return _pen.Color; }
-            set { _pen.Color = value; }
+            set { _pen.Color = value; requiredRefresh(); }
         }
         
         [Browsable(true)]
@@ -104,7 +121,7 @@ namespace VisBox {
         [DefaultValue(typeof(float), "1")]
         public float LineWidth {
             get { return _pen.Width; }
-            set { _pen.Width = value; }
+            set { _pen.Width = value; requiredRefresh(); }
         }
         
         
@@ -112,7 +129,12 @@ namespace VisBox {
         [Category("VisBox")]
         public List<GridDot> Dots {
             get { return _dots; }
-            set { _dots = value; }
+            set { _dots = value; requiredRefresh(); }
+        }
+        
+        
+        private void requiredRefresh() {
+            if ( RequiredRefresh != null ) { RequiredRefresh(this); }
         }
         
         public Grid(bool gridOn = false) {

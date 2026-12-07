@@ -23,25 +23,27 @@ namespace VisBox {
         }
         
         private PlotCursorDirection _direction = PlotCursorDirection.Vertical;
+        private bool _show = true;
+        protected Pen _pen = new Pen(Color.Red);
+        private object _tag = null;
+        
         [DefaultValue(typeof(PlotCursorDirection), "Vertical")]
         public PlotCursorDirection Direction {
             get { return _direction; }
-            set { _direction = value; }
+            set { _direction = value; requiredRefresh(); }
         }
         
         public float Value { get; set; }
         
-        private bool _show = true;
         [DefaultValue(typeof(bool), "True")]
         public bool Show {
             get { return _show; }
-            set { _show = value; }
+            set { _show = value; requiredRefresh(); }
         }
         
-        protected Pen _pen = new Pen(Color.Red);
         public Pen Pen {
             get { return _pen; }
-            set { _pen = value; }
+            set { _pen = value; requiredRefresh(); }
         }
         
         [Browsable(true)]
@@ -49,17 +51,20 @@ namespace VisBox {
         [DefaultValue(typeof(Color), "Red")]
         public Color LineColor {
             get { return _pen.Color; }
-            set { _pen.Color = value; }
+            set { _pen.Color = value; requiredRefresh(); }
         }
         
-        
-        private object _tag = null;
         [Category("VisBox"), Bindable(true), DefaultValue(null), Localizable(false), TypeConverter(typeof(StringConverter))]
         public object Tag {
             get { return _tag; }
-            set { _tag = value; }
+            set { _tag = value; requiredRefresh(); }
         }
-                
+        
+        public VisBox.Plot.RequiredRefreshEvent RequiredRefresh;
+        private void requiredRefresh() {
+            if ( RequiredRefresh != null ) { RequiredRefresh( this ); }
+        }
+        
         public PlotCursor( float value = 0, PlotCursorDirection direction = PlotCursorDirection.Horizontal ) {
             this.Value = value;
             this.Direction = direction;

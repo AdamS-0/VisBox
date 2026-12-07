@@ -14,7 +14,7 @@ using System.Drawing;
 namespace VisBox {
 //[TypeConverter( typeof(ExpandableObjectConverter))]
 //[Serializable]
-public class Series : IDisposable {
+public class Series : PlotComponentBase, IDisposable {
         
         [Category("VisBox")]
         public List<float> dataX { get; set; }
@@ -22,8 +22,12 @@ public class Series : IDisposable {
         [Category("VisBox")]
         public List<float> dataY { get; set; }
         
+        private Marker _marker = new Marker();
         [Category("VisBox")]
-        public Marker Marker { get; set; }
+        public Marker Marker {
+            get { return _marker; }
+            set { _marker = value; ConnectMarkerRequestRefresh(); }
+        }
         
         [Category("VisBox")]
         public Pen Pen = new Pen(Color.Blue, 1.0f);
@@ -36,7 +40,7 @@ public class Series : IDisposable {
         [Category("VisBox")]
         public Color PenColor {
             get { return Pen.Color; }
-            set { Pen.Color = value; }
+            set { Pen.Color = value; requiredRefresh(); }
         }
         
         [EditorBrowsable(EditorBrowsableState.Always)]
@@ -47,22 +51,24 @@ public class Series : IDisposable {
         [Category("VisBox")]
         public float PenWidth {
             get { return Pen.Width; }
-            set { Pen.Width = value; }
+            set { Pen.Width = value; requiredRefresh(); }
         }
         
         [Category("VisBox")]
         public string Name { get; set; }
         
-        public Series() {
-            
+        private void requiredRefresh() {
+            if ( RequiredRefresh != null ) { RequiredRefresh( this ); }
         }
+        
+        public Series() { ConnectMarkerRequestRefresh(); }
         
         public Series(ref List<float> dataX, ref List<float> dataY) {
             if ( dataX == null ) throw new ArgumentNullException("dataX");
             if ( dataY == null ) throw new ArgumentNullException("dataY");
             this.dataX = dataX;
             this.dataY = dataY;
-            
+            ConnectMarkerRequestRefresh();
         }
         
         public Series(ref List<float> dataX, ref List<float> dataY, Marker marker, Pen pen, string name = "") {
@@ -75,7 +81,7 @@ public class Series : IDisposable {
             this.Marker = marker;
             this.Pen = pen;
             this.Name = name;
-            
+            ConnectMarkerRequestRefresh();
         }
         
         #region IDisposable implementation
@@ -87,6 +93,16 @@ public class Series : IDisposable {
             Name = null;
         }
         #endregion
+        
+        void ConnectMarkerRequestRefresh() {
+            if ( Marker != null ) {
+                Marker.RequiredRefresh += HandleRequiredRefreshEvent;
+            }
+        }
+        
+        void HandleRequiredRefreshEvent(object sender) {
+            requiredRefresh();
+        }
         
         private void FindLimits( ref int idxStart, ref int idxStop, double axMin, double axMax) {
             idxStart = 0; idxStop = dataX.Count;
