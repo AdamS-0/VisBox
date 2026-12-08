@@ -20,8 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - PlotCursorBound naming
 
-### Changed
-
 ### Added
 - Tag to PlotCursor
 - requestRefresh mechanism for each PlotComponent

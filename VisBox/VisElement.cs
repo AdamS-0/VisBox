@@ -69,7 +69,12 @@ namespace VisBox {
 		[DefaultValue(typeof(VisFlatStyle), "Flat")]
 		public VisFlatStyle FlatStyle{
 			get { return _flatStyle; }
-			set { _flatStyle = value; Internal_FlatStyleChanged(); }
+			set {
+			    _flatStyle = value;
+			    if( FlatStyle == VisFlatStyle.Flat ) { Padding2 = new Padding( 0, 0, 0, 0 ); }
+			    else                                 { Padding2 = new Padding( 3, 3, 3, 3 ); }
+			    Internal_FlatStyleChanged();
+			}
 		}
 		
 		protected virtual void Internal_FlatStyleChanged() {
@@ -270,16 +275,9 @@ namespace VisBox {
 		}
 		
 		void VisElementPaint(object sender, PaintEventArgs e) {
-//			if( BackgroundImage != null ) return;
-			
-			if( FlatStyle == VisFlatStyle.Flat ) {
-				Padding2 = new Padding( 0, 0, 0, 0 );
-			} else {
-				
+			if( FlatStyle != VisFlatStyle.Flat ) {
 				Rectangle r1 = new Rectangle( Padding.Left, Padding.Top,
 					Width - Padding.Left - Padding.Right + 1, Height - Padding.Bottom - Padding.Top + 1 );
-				
-				Padding2 = new Padding( 3, 3, 3, 3 );
 				
 				r1.Width -= 1;
 				r1.Height -= 1;
@@ -298,8 +296,6 @@ namespace VisBox {
 					cDownWew1 = cUpWew1;
 					cUpWew1 = c1;		
 				}
-				
-				//e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 				
 				e.Graphics.FillRectangle( new SolidBrush( cUpZew1 ), r1 );
 				
@@ -326,7 +322,6 @@ namespace VisBox {
 				r1.Height -= 1;
 				
 				e.Graphics.FillRectangle( new SolidBrush( _colorInner ), r1 );
-				
 			}
 		}
 

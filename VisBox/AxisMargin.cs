@@ -12,7 +12,7 @@ using System.ComponentModel;
 namespace VisBox
 {
     [TypeConverter(typeof(ExpandableObjectConverter))]
-    public class AxisMargin : PlotComponentBase {
+    public class AxisMargin {
         private int _left = 0;
         private int _right = 0;
         private int _top = 0;
@@ -23,7 +23,7 @@ namespace VisBox
         [DefaultValue("0")]
         public int Left {
             get { return _left; }
-            set { _left = value; requiredRefresh(); }
+            set { _left = value; }
         }
         
         [Category("VisBox")]
@@ -31,7 +31,7 @@ namespace VisBox
         [DefaultValue("0")]
         public int Right {
             get { return _right; }
-            set { _right = value; requiredRefresh(); }
+            set { _right = value; }
         }
         
         [Category("VisBox")]
@@ -39,7 +39,7 @@ namespace VisBox
         [DefaultValue("0")]
         public int Top {
             get { return _top; }
-            set { _top = value; requiredRefresh(); }
+            set { _top = value; }
         }
         
         [Category("VisBox")]
@@ -47,11 +47,7 @@ namespace VisBox
         [DefaultValue("0")]
         public int Bottom {
             get { return _bottom;}
-            set { _bottom = value; requiredRefresh(); }
-        }
-        
-        private void requiredRefresh() {
-            if ( RequiredRefresh != null ) { RequiredRefresh( this ); }
+            set { _bottom = value; }
         }
         
         public AxisMargin() { }
@@ -60,7 +56,6 @@ namespace VisBox
             this.Right = right;
             this.Top = top;
             this.Bottom = bottom;
-            
         }
     }
 }

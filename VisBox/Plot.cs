@@ -9,12 +9,13 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace VisBox {
     
-    public partial class Plot : VisElement {
+    public partial class Plot : VisElement, IDisposable {
         public delegate void RequiredRefreshEvent(object sender);
         public RequiredRefreshEvent RequiredRefresh;
         
@@ -22,21 +23,21 @@ namespace VisBox {
         [Category("VisBox")]
         public Grid gridX {
             get { return _gridX; }
-            set { _gridX = value; ConnectMarkerRequestRefresh(_gridX); }
+            set { _gridX = value; }
         }
         
         private Grid _gridY = new Grid();
         [Category("VisBox")]
         public Grid gridY {
             get { return _gridY; }
-            set { _gridY = value; ConnectMarkerRequestRefresh(_gridY); }
+            set { _gridY = value; }
         }
         
         private Grid _gridXminor = new Grid();
         [Category("VisBox")]
         public Grid gridXminor {
             get { return _gridXminor; }
-            set { _gridXminor = value; ConnectMarkerRequestRefresh(_gridXminor); }
+            set { _gridXminor = value; }
         }
         
         
@@ -44,7 +45,7 @@ namespace VisBox {
         [Category("VisBox")]
         public Grid gridYminor {
             get { return _gridYminor; }
-            set { _gridYminor = value; ConnectMarkerRequestRefresh(_gridYminor); }
+            set { _gridYminor = value; }
         }
         
         double _drawScaleX = 1;
@@ -52,7 +53,7 @@ namespace VisBox {
         double _drawDeltaX = 1;
         double _drawDeltaY = 1;
         Rectangle canvas;
-        Bitmap bmp;
+        Bitmap bmp = new Bitmap(10, 10);
         
         
         [NonSerialized]
@@ -63,14 +64,14 @@ namespace VisBox {
         [Category("VisBox")]
         public AxisLimits AxisLimitsX {
             get { return _axisLimitsX; }
-            set { _axisLimitsX = value; ConnectMarkerRequestRefresh(_axisLimitsX); }
+            set { _axisLimitsX = value; }
         }
         
         private AxisLimits _axisLimitsY = new AxisLimits();
         [Category("VisBox")]
         public AxisLimits AxisLimitsY {
             get { return _axisLimitsY; }
-            set { _axisLimitsY = value; ConnectMarkerRequestRefresh(_axisLimitsY); }
+            set { _axisLimitsY = value; }
         }
         
         private AxisMargin _axisMarginLast = new AxisMargin(0, 0, 0, 0);
@@ -83,7 +84,6 @@ namespace VisBox {
             set {
                 _axisMargin = value;
                 UpdateCanvasSize();
-                ConnectMarkerRequestRefresh(_axisMargin); 
             }
         }
         
@@ -155,13 +155,9 @@ namespace VisBox {
         }
         
         
-        protected List<PlotCursor> _cursors = new List<PlotCursor>();
-        [Category("VisBox")]
-        public List<PlotCursor> Cursors {
-            get { return _cursors; }
-            set { _cursors = value; }
-        }
-        
+        [NonSerialized]
+        [TypeConverter(typeof(CollectionConverter))]
+        public List<PlotCursor> Cursors = new List<PlotCursor>();
         
         private StringFormat _titleStrFormat = new StringFormat();
         private PropEditor _propEditor = new PropEditor();
@@ -169,21 +165,18 @@ namespace VisBox {
         public Plot() {
             _titleStrFormat.Alignment = StringAlignment.Center;
             InitializeComponent();
-            
             Init();
         }
         
-        void ConnectEventsOfRequiredRefresh() {
-            _axisLimitsX.RequiredRefresh += requiredRefresh;
-            _axisLimitsY.RequiredRefresh += requiredRefresh;
-            _axisMargin.RequiredRefresh += requiredRefresh;
-            _gridX.RequiredRefresh += requiredRefresh;
-            _gridXminor.RequiredRefresh += requiredRefresh;
-            _gridY.RequiredRefresh += requiredRefresh;
-            _gridYminor.RequiredRefresh += requiredRefresh;
+        public void Init() {
+            UpdateCanvasSize();
+            gridYminor.Pen = new Pen( Color.Gray );
+            gridYminor.Pen.DashPattern = new float[]{1, 1};
+            gridY.GridOn = true;
+            gridX.GridOn = true;
         }
         
-        bool _requiredRefreshByChartParts = false;        
+        bool _requiredRefreshByChartParts = false;
         void requiredRefresh(object sender) {
             if ( RequiredRefresh != null ) { RequiredRefresh( sender ); }
             _requiredRefreshByChartParts = true;
@@ -191,10 +184,12 @@ namespace VisBox {
         
         protected override void Internal_FlatStyleChanged() {
             UpdateCanvasSize();
+            requiredRefresh( this );
         }
         
         void PlotResize(object sender, EventArgs e) {
             Init();
+            requiredRefresh( sender );
         }
         
         
@@ -217,30 +212,8 @@ namespace VisBox {
             } catch {}
         }
         
-        
-        public void Init() {
-            UpdateCanvasSize();
-            gridYminor.Pen = new Pen( Color.Gray );
-            gridYminor.Pen.DashPattern = new float[]{1, 1};
-            gridY.GridOn = true;
-            gridX.GridOn = true;
-        }
-        
-        
-        void ConnectMarkerRequestRefresh( PlotComponentBase sneder ) {
-            if ( sneder != null ) {
-                sneder.RequiredRefresh += HandleRequiredRefreshEvent;
-            }
-        }
-        
-        void HandleRequiredRefreshEvent(object sender) {
-            requiredRefresh(sender);
-        }
-        
-        
         public void AddSeries(ref Series newSeries) {
             Series.Add(newSeries);
-            newSeries.RequiredRefresh += requiredRefresh;
         }
         
         
@@ -320,11 +293,19 @@ namespace VisBox {
             
         }
         
-        public void Draw() {
-            DrawForced( false );
+        
+        
+        void PlotPaint(object sender, PaintEventArgs e) {
+            if ( _title != null ) {
+                if ( _title.Length > 0 ) { 
+                   e.Graphics.DrawString( _title, _titleFont, TitleBrush, Width/2, _axisMargin.Top, _titleStrFormat );
+                }
+            }
+            e.Graphics.DrawImage( bmp, canvas.X + _axisMargin.Left, canvas.Y + _axisMargin.Top );
         }
+        
         Bitmap _bmpBase = null;
-        public bool DrawForced(bool forceFullRefresh = false) {
+        public bool Draw(bool forceFullRefresh = false) {
             bool usedPredrawings = false;
             Graphics gr = Graphics.FromImage( bmp );
             
@@ -352,10 +333,10 @@ namespace VisBox {
         }
         
         private void DrawCursors(ref Graphics gr) {
-            if ( _cursors == null ) { return; }
-            if ( _cursors.Count == 0 ) { return; }
+            if ( Cursors == null ) { return; }
+            if ( Cursors.Count == 0 ) { return; }
             
-            foreach ( PlotCursor cursor in _cursors ) {
+            foreach ( PlotCursor cursor in Cursors ) {
                 cursor.DrawCursor( ref gr, canvas, AxisLimitsX, AxisLimitsY );
             }
         }
@@ -475,18 +456,6 @@ namespace VisBox {
                 }
             }
         }
-        
-        
-        void PlotPaint(object sender, PaintEventArgs e) {
-            if ( _title != null ) {
-                if ( _title.Length > 0 ) { 
-                   e.Graphics.DrawString( _title, _titleFont, TitleBrush, Width/2, _axisMargin.Top, _titleStrFormat );
-                }
-            }
-            e.Graphics.DrawImage( bmp, canvas.X + _axisMargin.Left, canvas.Y + _axisMargin.Top );
-        }
-        
-        
         
         void PlotMouseUp ( object sender, MouseEventArgs e ) {
             if ( e.Button == MouseButtons.Right ) {
@@ -644,7 +613,7 @@ namespace VisBox {
     }
     
     [TypeConverter(typeof(ExpandableObjectConverter))]
-    public class Marker : PlotComponentBase {
+    public class Marker {
         private Color   _color = Color.Blue;
         private char    _symbol = ' ';
         
@@ -656,7 +625,7 @@ namespace VisBox {
         [Category("VisBox")]
         public Color Color {
             get { return _color; }
-            set { _color = value; requiredRefresh(); }
+            set { _color = value; }
         }
         
         [EditorBrowsable(EditorBrowsableState.Always)]
@@ -667,26 +636,14 @@ namespace VisBox {
         [Category("VisBox")]
         public char Symbol {
             get { return _symbol; }
-            set { _symbol = value; requiredRefresh(); }
+            set { _symbol = value; }
         }
         
-        private void requiredRefresh() {
-            if ( RequiredRefresh != null ) { RequiredRefresh( this ); }
-        }
-        
-        public Marker() {
-            
-        }
+        public Marker() {  }
         
         public Marker(Color? color = null, char symbol = ' ') {
             this.Color = color ?? Color.Blue;
             this.Symbol = symbol;
         }
-    }
-    
-    
-    public class PlotComponentBase {
-        public VisBox.Plot.RequiredRefreshEvent RequiredRefresh;
-        public PlotComponentBase() { }
     }
 }

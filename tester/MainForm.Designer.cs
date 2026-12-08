@@ -68,7 +68,7 @@ namespace tester
 		private VisBox.Plot plot1;
 		private System.Windows.Forms.TextBox txtBxPlotMarker;
 		private VisBox.ZipBar zipBar7;
-		private System.Windows.Forms.Button btnShowPlotProperty;
+		private System.Windows.Forms.Button btnShowPlotWindow;
 		private VisBox.TreeDetailsView treeDetailsView1;
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label lblPlotDataCursor;
@@ -165,7 +165,7 @@ namespace tester
 		    this.plot1 = new VisBox.Plot();
 		    this.txtBxPlotMarker = new System.Windows.Forms.TextBox();
 		    this.zipBar7 = new VisBox.ZipBar();
-		    this.btnShowPlotProperty = new System.Windows.Forms.Button();
+		    this.btnShowPlotWindow = new System.Windows.Forms.Button();
 		    this.treeDetailsView1 = new VisBox.TreeDetailsView();
 		    this.label3 = new System.Windows.Forms.Label();
 		    this.lblPlotDataCursor = new System.Windows.Forms.Label();
@@ -442,6 +442,7 @@ namespace tester
 		    // displaySegment1
 		    // 
 		    this.displaySegment1.BackColor = System.Drawing.Color.Black;
+		    this.displaySegment1.ColorInner = System.Drawing.Color.Black;
 		    this.displaySegment1.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.displaySegment1.Location = new System.Drawing.Point(350, 3);
 		    this.displaySegment1.Margin = new System.Windows.Forms.Padding(0);
@@ -456,6 +457,7 @@ namespace tester
 		    // displaySegment2
 		    // 
 		    this.displaySegment2.BackColor = System.Drawing.Color.Black;
+		    this.displaySegment2.ColorInner = System.Drawing.Color.Black;
 		    this.displaySegment2.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.displaySegment2.Location = new System.Drawing.Point(382, 3);
 		    this.displaySegment2.Margin = new System.Windows.Forms.Padding(0);
@@ -469,6 +471,7 @@ namespace tester
 		    // displaySegment3
 		    // 
 		    this.displaySegment3.BackColor = System.Drawing.Color.Black;
+		    this.displaySegment3.ColorInner = System.Drawing.Color.Black;
 		    this.displaySegment3.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.displaySegment3.Location = new System.Drawing.Point(414, 3);
 		    this.displaySegment3.Margin = new System.Windows.Forms.Padding(0);
@@ -482,6 +485,7 @@ namespace tester
 		    // displaySegment4
 		    // 
 		    this.displaySegment4.BackColor = System.Drawing.Color.Black;
+		    this.displaySegment4.ColorInner = System.Drawing.Color.Black;
 		    this.displaySegment4.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.displaySegment4.Location = new System.Drawing.Point(446, 3);
 		    this.displaySegment4.Margin = new System.Windows.Forms.Padding(0);
@@ -495,6 +499,7 @@ namespace tester
 		    // displaySegment5
 		    // 
 		    this.displaySegment5.BackColor = System.Drawing.Color.Black;
+		    this.displaySegment5.ColorInner = System.Drawing.Color.Black;
 		    this.displaySegment5.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.displaySegment5.Location = new System.Drawing.Point(478, 3);
 		    this.displaySegment5.Margin = new System.Windows.Forms.Padding(0);
@@ -508,6 +513,7 @@ namespace tester
 		    // displaySegment6
 		    // 
 		    this.displaySegment6.BackColor = System.Drawing.Color.Black;
+		    this.displaySegment6.ColorInner = System.Drawing.Color.Black;
 		    this.displaySegment6.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.displaySegment6.Location = new System.Drawing.Point(510, 3);
 		    this.displaySegment6.Margin = new System.Windows.Forms.Padding(0);
@@ -521,6 +527,7 @@ namespace tester
 		    // display14Segment1
 		    // 
 		    this.display14Segment1.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment1.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment1.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment1.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment1.Location = new System.Drawing.Point(350, 116);
@@ -536,6 +543,7 @@ namespace tester
 		    // display14Segment2
 		    // 
 		    this.display14Segment2.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment2.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment2.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment2.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment2.Location = new System.Drawing.Point(382, 116);
@@ -551,6 +559,7 @@ namespace tester
 		    // display14Segment3
 		    // 
 		    this.display14Segment3.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment3.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment3.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment3.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment3.Location = new System.Drawing.Point(414, 116);
@@ -566,6 +575,7 @@ namespace tester
 		    // display14Segment4
 		    // 
 		    this.display14Segment4.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment4.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment4.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment4.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment4.Location = new System.Drawing.Point(446, 116);
@@ -581,6 +591,7 @@ namespace tester
 		    // display14Segment5
 		    // 
 		    this.display14Segment5.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment5.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment5.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment5.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment5.Location = new System.Drawing.Point(478, 116);
@@ -596,6 +607,7 @@ namespace tester
 		    // display14Segment6
 		    // 
 		    this.display14Segment6.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment6.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment6.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment6.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment6.Location = new System.Drawing.Point(350, 164);
@@ -611,6 +623,7 @@ namespace tester
 		    // display14Segment7
 		    // 
 		    this.display14Segment7.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment7.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment7.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment7.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment7.Location = new System.Drawing.Point(382, 164);
@@ -626,6 +639,7 @@ namespace tester
 		    // display14Segment8
 		    // 
 		    this.display14Segment8.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment8.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment8.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment8.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment8.Location = new System.Drawing.Point(414, 164);
@@ -641,6 +655,7 @@ namespace tester
 		    // display14Segment9
 		    // 
 		    this.display14Segment9.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment9.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment9.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment9.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment9.Location = new System.Drawing.Point(446, 164);
@@ -656,6 +671,7 @@ namespace tester
 		    // display14Segment10
 		    // 
 		    this.display14Segment10.BackColor = System.Drawing.Color.Black;
+		    this.display14Segment10.ColorInner = System.Drawing.Color.Black;
 		    this.display14Segment10.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 		    this.display14Segment10.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment10.Location = new System.Drawing.Point(478, 164);
@@ -746,7 +762,7 @@ namespace tester
 		    // 
 		    this.button1.Location = new System.Drawing.Point(350, 244);
 		    this.button1.Name = "button1";
-		    this.button1.Size = new System.Drawing.Size(100, 23);
+		    this.button1.Size = new System.Drawing.Size(94, 23);
 		    this.button1.TabIndex = 50;
 		    this.button1.Text = "Print on screen";
 		    this.button1.UseVisualStyleBackColor = true;
@@ -783,7 +799,7 @@ namespace tester
 		    this.plot1.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
 		    this.plot1.Location = new System.Drawing.Point(548, 3);
 		    this.plot1.Name = "plot1";
-		    this.plot1.Size = new System.Drawing.Size(242, 284);
+		    this.plot1.Size = new System.Drawing.Size(242, 103);
 		    this.plot1.TabIndex = 52;
 		    this.plot1.Text = "plot1";
 		    this.plot1.TitleColor = System.Drawing.Color.Black;
@@ -810,15 +826,15 @@ namespace tester
 		    this.zipBar7.TabIndex = 54;
 		    this.zipBar7.Text = null;
 		    // 
-		    // btnShowPlotProperty
+		    // btnShowPlotWindow
 		    // 
-		    this.btnShowPlotProperty.Location = new System.Drawing.Point(450, 244);
-		    this.btnShowPlotProperty.Name = "btnShowPlotProperty";
-		    this.btnShowPlotProperty.Size = new System.Drawing.Size(95, 23);
-		    this.btnShowPlotProperty.TabIndex = 55;
-		    this.btnShowPlotProperty.Text = "ShowPlotProperty";
-		    this.btnShowPlotProperty.UseVisualStyleBackColor = true;
-		    this.btnShowPlotProperty.Click += new System.EventHandler(this.BtnShowPlotPropertyClick);
+		    this.btnShowPlotWindow.Location = new System.Drawing.Point(446, 244);
+		    this.btnShowPlotWindow.Name = "btnShowPlotWindow";
+		    this.btnShowPlotWindow.Size = new System.Drawing.Size(99, 23);
+		    this.btnShowPlotWindow.TabIndex = 55;
+		    this.btnShowPlotWindow.Text = "ShowPlotWindow";
+		    this.btnShowPlotWindow.UseVisualStyleBackColor = true;
+		    this.btnShowPlotWindow.Click += new System.EventHandler(this.BtnShowPlotWindowClick);
 		    // 
 		    // treeDetailsView1
 		    // 
@@ -923,7 +939,7 @@ namespace tester
 		    this.Controls.Add(this.lblPlotDataCursor);
 		    this.Controls.Add(this.label3);
 		    this.Controls.Add(this.treeDetailsView1);
-		    this.Controls.Add(this.btnShowPlotProperty);
+		    this.Controls.Add(this.btnShowPlotWindow);
 		    this.Controls.Add(this.zipBar7);
 		    this.Controls.Add(this.txtBxPlotMarker);
 		    this.Controls.Add(this.plot1);

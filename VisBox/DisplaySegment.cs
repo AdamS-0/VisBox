@@ -147,8 +147,9 @@ namespace VisBox {
 			
 			_center = new Point( rect.X + rect.Width/2, rect.Y + rect.Height/2 );
 			
-			if( _segments.Length == 8 ) //_segments.Length == 7
+			if( _segments.Length == 8 ) {
 				DrawHorizontalSegment( e.Graphics, GetOneSeg( _segments[7] ), 0, 0 );
+			}
 			
 			DrawHorizontalSegment( e.Graphics, GetOneSeg( _segments[1] ), 0, -2*_scale*_segWidDiv2 );
 			DrawHorizontalSegment( e.Graphics, GetOneSeg( _segments[4] ), 0, 2*_scale*_segWidDiv2 );
@@ -162,9 +163,10 @@ namespace VisBox {
 			DrawVerticalSegment( e.Graphics, GetOneSeg( _segments[3] ), _scale*_segWidDiv2, _scale*_segWidDiv2 );
 			
 			// dot
-			if( _showDot )
+			if( _showDot ) {
 				DrawDot( e.Graphics, GetOneSeg( _segments[ 0 ] ),
 					2*_scale*_segWidDiv2, 2*_scale*_segWidDiv2 );
+			}
 		}
 		
 		

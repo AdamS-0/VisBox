@@ -208,7 +208,6 @@ namespace tester
 			
 			plotCursorVert.Value = pointCursorData.X;
 			plotCursorHor.Value = pointCursorData.Y;
-			this.Tag;
 			sp.Stop();
 			Text = sp.Elapsed.TotalMilliseconds + " ms";
 		}
@@ -265,7 +264,26 @@ namespace tester
 		
 		
 		
-		void BtnShowPlotPropertyClick ( object sender, EventArgs e ) {
+		void BtnShowPlotWindowClick ( object sender, EventArgs e ) {
+		    Form f1 = new Form();
+		    
+		    
+		    List<float> dataX = new List<float>();
+		    List<float> dataY = new List<float>();
+		    int numberElements = 100;
+		    Random rand1 = new Random();
+		    for ( int idx = 0; idx < numberElements; idx++ ) {
+		        dataX.Add( idx );
+		        dataY.Add( rand1.Next(0, 100) );
+		    }
+		    Series series1 = new Series( ref dataX, ref dataY );
+		    
+		    Plot plotInWindow = new Plot();
+		    plotInWindow.AddSeries( ref series1 );
+		    plotInWindow.Dock = DockStyle.Fill;
+		    
+		    f1.Controls.Add( plotInWindow );
+		    f1.Show();
         }
 		
 		

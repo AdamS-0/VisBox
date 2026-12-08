@@ -15,7 +15,7 @@ namespace VisBox {
     /// </summary>
     /// 
     [TypeConverter(typeof(ExpandableObjectConverter))]
-    public class AxisLimits : PlotComponentBase, IDisposable {
+    public class AxisLimits : IDisposable {
         private double _min = -0.1;
         private double _max = 1.1;
         private bool _autoscale = false;
@@ -26,7 +26,7 @@ namespace VisBox {
         [DefaultValue(typeof(float), "-0,1")]
         public double Min {
             get { return _min; }
-            set { _min = value; requiredRefresh(); }
+            set { _min = value; }
         }
         
         [Category("VisBox")]
@@ -34,7 +34,7 @@ namespace VisBox {
         [DefaultValue(typeof(float), "1,1")]
         public double Max {
             get { return _max; }
-            set { _max = value; requiredRefresh(); }
+            set { _max = value; }
         }
         
         [Category("VisBox")]
@@ -43,7 +43,7 @@ namespace VisBox {
         [DefaultValue(typeof(bool), "False")]
         public bool Autoscale {
             get { return _autoscale; }
-            set { _autoscale = value; requiredRefresh(); }
+            set { _autoscale = value; }
         }
         
         [Category("VisBox")]
@@ -51,13 +51,9 @@ namespace VisBox {
         [DefaultValue(typeof(float), "0,0")]
         public float AutoscaleMargin {
             get { return _automargin; }
-            set { _automargin = value; requiredRefresh(); }
+            set { _automargin = value; }
         }
-        
-        private void requiredRefresh() {
-            if ( RequiredRefresh != null ) { RequiredRefresh( this ); }
-        }
-        
+                
         public AxisLimits() { }
         public AxisLimits(double min, double max, bool autoscale) {
             this.Min = min;
