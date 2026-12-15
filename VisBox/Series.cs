@@ -17,10 +17,10 @@ namespace VisBox {
 public class Series : IDisposable {
         
         [Category("VisBox")]
-        public List<float> dataX { get; set; }
+        public List<double> dataX { get; set; }
         
         [Category("VisBox")]
-        public List<float> dataY { get; set; }
+        public List<double> dataY { get; set; }
         
         private Marker _marker = new Marker();
         [Category("VisBox")]
@@ -59,14 +59,14 @@ public class Series : IDisposable {
         
         public Series() { }
         
-        public Series(ref List<float> dataX, ref List<float> dataY) {
+        public Series(ref List<double> dataX, ref List<double> dataY) {
             if ( dataX == null ) throw new ArgumentNullException("dataX");
             if ( dataY == null ) throw new ArgumentNullException("dataY");
             this.dataX = dataX;
             this.dataY = dataY;
         }
         
-        public Series(ref List<float> dataX, ref List<float> dataY, Marker marker, Pen pen, string name = "") {
+        public Series(ref List<double> dataX, ref List<double> dataY, Marker marker, Pen pen, string name = "") {
             if ( dataX == null ) throw new ArgumentNullException("dataX");
             if ( dataY == null ) throw new ArgumentNullException("dataY");
             if ( marker == null ) throw new ArgumentNullException("marker");
@@ -112,20 +112,19 @@ public class Series : IDisposable {
             int idxStop = dataX.Count;
             FindLimits( ref idxStart, ref idxStop, axMin, axMax );
             
-            int drawX = (int)( ( (float)dataX [ idxStart ] - axMin ) * scaleX );
-            int drawY = (int)( canvHeightPx - ( dataY [ idxStart ] - ayMin ) * scaleY );
-//            PointF drawLast  new PointF(drawX, drawY);
+            float drawX = (float)( ( (float)dataX [ idxStart ] - axMin ) * scaleX );
+            float drawY = (float)( canvHeightPx - ( dataY [ idxStart ] - ayMin ) * scaleY );
             
-            int pxXMin = 0, pxXMax = 0;
-            int pxYMin = 0, pxYMax = 0;
-            Point pxLast = new Point( drawX, drawY );
+            float pxXMin = 0, pxXMax = 0;
+            float pxYMin = 0, pxYMax = 0;
+            PointF pxLast = new PointF( drawX, drawY );
             bool canSkipThisLine = false;
             
             // Draw series
             for ( int idx = idxStart + 1; idx < idxStop; idx++ ) {
                 canSkipThisLine = false;
-                drawX = (int)( ( dataX [ idx ] - axMin ) * scaleX );
-                drawY = (int)( canvHeightPx - ( dataY [ idx ] - ayMin ) * scaleY );
+                drawX = (float)( ( dataX [ idx ] - axMin ) * scaleX );
+                drawY = (float)( canvHeightPx - ( dataY [ idx ] - ayMin ) * scaleY );
                 
                 /* Check for redundant draw instructions in one column */
                 if ( pxLast.X == drawX ) {

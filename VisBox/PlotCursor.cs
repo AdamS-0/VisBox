@@ -33,7 +33,7 @@ namespace VisBox {
             set { _direction = value; requiredRefresh(); }
         }
         
-        public float Value { get; set; }
+        public double Value { get; set; }
         
         [DefaultValue(typeof(bool), "True")]
         public bool Show {
@@ -71,7 +71,7 @@ namespace VisBox {
         }
         
         public void DrawCursor( ref Graphics gr, Rectangle canvas, AxisLimits axLimsX, AxisLimits axLimsY ) {
-            if ( !_show || float.IsNaN( Value ) ) { return; }
+            if ( !_show || double.IsNaN( Value ) ) { return; }
             double deltaAxis = 0;
             
             switch ( this._direction ) {

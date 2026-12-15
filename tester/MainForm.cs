@@ -23,9 +23,9 @@ namespace tester
 		
 		
 		Random rand = new Random();
-		static List<float> dataX = new List<float>();
-		static List<float> dataY = new List<float>();
-        static List<float> dataY2 = new List<float>();
+		static List<double> dataX = new List<double>();
+		static List<double> dataY = new List<double>();
+        static List<double> dataY2 = new List<double>();
         
 		int nSampl = 200;
 		
@@ -203,7 +203,7 @@ namespace tester
 			iSegMan++;
 			if( iSegMan > 999 ) iSegMan = 0;
 			
-			PointF pointCursorData = plot1.GetCursorData( Plot.PlotCursorBound.NONE );
+			PointD pointCursorData = plot1.GetCursorData( Plot.PlotCursorBound.NONE );
 			lblPlotDataCursor.Text = pointCursorData.ToString();
 			
 			plotCursorVert.Value = pointCursorData.X;
@@ -268,8 +268,8 @@ namespace tester
 		    Form f1 = new Form();
 		    
 		    
-		    List<float> dataX = new List<float>();
-		    List<float> dataY = new List<float>();
+		    List<double> dataX = new List<double>();
+		    List<double> dataY = new List<double>();
 		    int numberElements = 100;
 		    Random rand1 = new Random();
 		    for ( int idx = 0; idx < numberElements; idx++ ) {

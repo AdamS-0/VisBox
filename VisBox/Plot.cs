@@ -490,11 +490,11 @@ namespace VisBox {
             TO_NEAREST_2D,
         }
         
-        public PointF CursorBoundTo( PlotCursorBound bounding, PointF cursorDataSet, Point pointOnPlot ) {
+        public PointD CursorBoundTo( PlotCursorBound bounding, PointD cursorDataSet, Point pointOnPlot ) {
             double scalerConvX = canvas.Width  / ( AxisLimitsX.Max - AxisLimitsX.Min );
             double scalerConvY = canvas.Height / ( AxisLimitsY.Max - AxisLimitsY.Min );
             double distNearest = double.MaxValue;
-            PointF cursorDataSetNearest = cursorDataSet;
+            PointD cursorDataSetNearest = cursorDataSet;
             
             if ( bounding == PlotCursorBound.NONE ) { return cursorDataSetNearest; }
             else if ( bounding == PlotCursorBound.TO_NEAREST_1D_X ) {
@@ -589,8 +589,8 @@ namespace VisBox {
             return cursorDataSetNearest;
         }
         
-        public PointF GetCursorData( PlotCursorBound bounding = PlotCursorBound.NONE ) {
-            PointF cursorDataSet = new PointF( float.NaN, float.NaN );
+        public PointD GetCursorData( PlotCursorBound bounding = PlotCursorBound.NONE ) {
+            PointD cursorDataSet = new PointD( double.NaN, double.NaN );
             Point pointOnPlot = this.PointToClient( MousePosition );
             pointOnPlot.X -= canvas.Left;
             if ( ( pointOnPlot.X <= 0 ) || ( pointOnPlot.X >= canvas.Width ) ) {
@@ -644,6 +644,18 @@ namespace VisBox {
         public Marker(Color? color = null, char symbol = ' ') {
             this.Color = color ?? Color.Blue;
             this.Symbol = symbol;
+        }
+    }
+    
+    public class PointD {
+        public double X = 0;
+        public double Y = 0;
+        
+        public PointD() { }
+        public PointD(double x, double y) {
+            this.X = x;
+            this.Y = y;
+            
         }
     }
 }
