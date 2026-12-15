@@ -14,6 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 
+## [0.8.2] 2026-12-15
+
+### Fixed
+- slower drawing of a huge data set
+
+### Changed
+- data calculation from float to double
+
+
+## [0.8.1] 2026-12-08
+
+Code cleaning - removing infinite loops of requiredRefresh by internal Plot's components
+
 
 ## [0.8.0] - 2026-12-07
 
