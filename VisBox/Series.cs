@@ -112,19 +112,23 @@ public class Series : IDisposable {
             int idxStop = dataX.Count;
             FindLimits( ref idxStart, ref idxStop, axMin, axMax );
             
-            float drawX = (float)( ( (float)dataX [ idxStart ] - axMin ) * scaleX );
-            float drawY = (float)( canvHeightPx - ( dataY [ idxStart ] - ayMin ) * scaleY );
+            int drawX = (int)( ( (float)dataX [ idxStart ] - axMin ) * scaleX );
+            int drawY = (int)( canvHeightPx - ( dataY [ idxStart ] - ayMin ) * scaleY );
             
-            float pxXMin = 0, pxXMax = 0;
-            float pxYMin = 0, pxYMax = 0;
-            PointF pxLast = new PointF( drawX, drawY );
+            int pxXMin = 0, pxXMax = 0;
+            int pxYMin = 0, pxYMax = 0;
+            Point pxLast = new Point( drawX, drawY );
             bool canSkipThisLine = false;
+            
+            int canvHeightPx_i32 = (int)canvHeightPx;
             
             // Draw series
             for ( int idx = idxStart + 1; idx < idxStop; idx++ ) {
                 canSkipThisLine = false;
-                drawX = (float)( ( dataX [ idx ] - axMin ) * scaleX );
-                drawY = (float)( canvHeightPx - ( dataY [ idx ] - ayMin ) * scaleY );
+                drawX = (int)( ( dataX [ idx ] - axMin ) * scaleX );
+                drawY = (int)( canvHeightPx - ( dataY [ idx ] - ayMin ) * scaleY );
+                
+                drawY = ( drawY < 0 ) ? 0 : ( ( drawY > canvHeightPx_i32 ) ? canvHeightPx_i32 : drawY );
                 
                 /* Check for redundant draw instructions in one column */
                 if ( pxLast.X == drawX ) {
