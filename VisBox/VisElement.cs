@@ -38,18 +38,17 @@ namespace VisBox {
 		    StateChanged( this, e );
 		}
 		
-		
-		
-		protected Padding Padding2 = new Padding( 0, 0, 0, 0 );
-		
-		
-		
+		protected Padding _paddingInner = new Padding( 0, 0, 0, 0 );
+		public Padding PaddingInner {
+		    get { return _paddingInner; }
+		    set { _paddingInner = value; }
+		}
+		    
 		protected Color cDownZew = Color.FromArgb( 255, 255, 255, 255 );
 		protected Color cDownWew = Color.FromArgb( 255, 227, 227, 227 );
 		
 		protected Color cUpZew = Color.FromArgb( 255, 160, 160, 160 );
 		protected Color cUpWew = Color.FromArgb( 255, 105, 105, 105 );
-		
 		
 		[EditorBrowsable(EditorBrowsableState.Always)]
 		[Browsable(true)]
@@ -71,8 +70,6 @@ namespace VisBox {
 			get { return _flatStyle; }
 			set {
 			    _flatStyle = value;
-			    if( FlatStyle == VisFlatStyle.Flat ) { Padding2 = new Padding( 0, 0, 0, 0 ); }
-			    else                                 { Padding2 = new Padding( 3, 3, 3, 3 ); }
 			    Internal_FlatStyleChanged();
 			}
 		}
@@ -209,29 +206,22 @@ namespace VisBox {
 		public void Toggle() { State = !GetState(); }
 		
 		
-		
-		public Rectangle GetInnerSpace() {
-			Rectangle r1 = new Rectangle(
-				Padding.Left + Padding2.Left + (int)_borderWidth,
-				Padding.Top + Padding2.Top + (int)_borderWidth,
-				Width - Padding.Left - Padding.Right - Padding2.Left - Padding2.Right - (int)( 2*_borderWidth ),
-				Height - Padding.Bottom - Padding.Top - Padding2.Bottom - Padding2.Top - (int)( 2*_borderWidth ));
+		public Rectangle GetInnerRectToDraw() {
+			Rectangle rectToDraw = new Rectangle(
+				Padding.Left + _paddingInner.Left,
+				Padding.Top + _paddingInner.Top,
+				Width - Padding.Left - Padding.Right - _paddingInner.Left - _paddingInner.Right,
+				Height - Padding.Bottom - Padding.Top - _paddingInner.Bottom - _paddingInner.Top );
 			
-			return r1;
-		}
-		
-		public Rectangle GetInnerSpace2Draw() {
-		    Rectangle r1 = GetInnerSpace();
-            
-			if( FlatStyle != VisFlatStyle.Flat ) {
-                r1.X += 2;
-                r1.Y += 2;
-                r1.Width -= 4;
-                r1.Height -= 4;
+            if( FlatStyle != VisFlatStyle.Flat ) {
+                rectToDraw.X += 2;
+                rectToDraw.Y += 2;
+                rectToDraw.Width -= 4;
+                rectToDraw.Height -= 4;
             }
-			
-            return r1;
-        }
+
+			return rectToDraw;
+		}
 		
 		public int GetScaledValue( int max ) { return (int)GetScaledValue( (float)0, (float)max ); }
 		public int GetScaledValue( int min, int max ) {
@@ -277,10 +267,7 @@ namespace VisBox {
 		void VisElementPaint(object sender, PaintEventArgs e) {
 			if( FlatStyle != VisFlatStyle.Flat ) {
 				Rectangle r1 = new Rectangle( Padding.Left, Padding.Top,
-					Width - Padding.Left - Padding.Right + 1, Height - Padding.Bottom - Padding.Top + 1 );
-				
-				r1.Width -= 1;
-				r1.Height -= 1;
+					Width - Padding.Left - Padding.Right, Height - Padding.Bottom - Padding.Top );
 				
 				Color cUpZew1 = cUpZew;
 				Color cDownZew1 = cDownZew;

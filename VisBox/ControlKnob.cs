@@ -48,7 +48,7 @@ namespace VisBox {
 		}
 		
 		void ControlKnobPaint(object sender, PaintEventArgs e) {
-			Rectangle r1 = GetInnerSpace();
+			Rectangle r1 = GetInnerRectToDraw();
 			
 			r1.Width += -1 + (int)( _borderWidth );
 			r1.Height += -1 + (int)( _borderWidth );
@@ -123,7 +123,7 @@ namespace VisBox {
 		
 		void ControlKnobMouseMove(object sender, MouseEventArgs e) {
 		    if( !mouseDown ) { return; }
-			Rectangle r1 = GetInnerSpace();
+			Rectangle r1 = GetInnerRectToDraw();
 			
 			r1.Width -= 4;
 			r1.Height -= 4;

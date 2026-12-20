@@ -72,6 +72,7 @@ namespace tester
 		private VisBox.TreeDetailsView treeDetailsView1;
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label lblPlotDataCursor;
+		private VisBox.Lamp lamp5;
 		
 		/// <summary>
 		/// Disposes resources used by the form.
@@ -96,21 +97,21 @@ namespace tester
 		{
 		    this.components = new System.ComponentModel.Container();
 		    System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-		    VisBox.AxisLimits axisLimits1 = new VisBox.AxisLimits();
-		    VisBox.AxisLimits axisLimits2 = new VisBox.AxisLimits();
-		    VisBox.AxisMargin axisMargin1 = new VisBox.AxisMargin();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem1 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem2 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem3 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem1 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem2 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem1 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem3 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem2 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem4 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem3 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem4 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem5 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.AxisLimits axisLimits7 = new VisBox.AxisLimits();
+		    VisBox.AxisLimits axisLimits8 = new VisBox.AxisLimits();
+		    VisBox.AxisMargin axisMargin4 = new VisBox.AxisMargin();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem10 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem11 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem12 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem13 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem14 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem16 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem15 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem17 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem16 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem18 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem19 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem20 = new VisBox.TreeDetailsViewSubItem();
 		    this.lamp1 = new VisBox.Lamp();
 		    this.label1 = new System.Windows.Forms.Label();
 		    this.timer1 = new System.Windows.Forms.Timer(this.components);
@@ -169,6 +170,7 @@ namespace tester
 		    this.treeDetailsView1 = new VisBox.TreeDetailsView();
 		    this.label3 = new System.Windows.Forms.Label();
 		    this.lblPlotDataCursor = new System.Windows.Forms.Label();
+		    this.lamp5 = new VisBox.Lamp();
 		    this.SuspendLayout();
 		    // 
 		    // lamp1
@@ -178,6 +180,7 @@ namespace tester
 		    this.lamp1.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.lamp1.Location = new System.Drawing.Point(12, 3);
 		    this.lamp1.Name = "lamp1";
+		    this.lamp1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp1.Size = new System.Drawing.Size(32, 32);
 		    this.lamp1.TabIndex = 0;
 		    this.lamp1.Text = null;
@@ -210,6 +213,7 @@ namespace tester
 		    this.bar1.Location = new System.Drawing.Point(0, 287);
 		    this.bar1.Name = "bar1";
 		    this.bar1.Padding = new System.Windows.Forms.Padding(3);
+		    this.bar1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.bar1.Size = new System.Drawing.Size(1026, 40);
 		    this.bar1.TabIndex = 4;
 		    this.bar1.Text = null;
@@ -221,6 +225,7 @@ namespace tester
 		    this.zipBar1.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.zipBar1.Location = new System.Drawing.Point(3, 170);
 		    this.zipBar1.Name = "zipBar1";
+		    this.zipBar1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar1.Parts = 5;
 		    this.zipBar1.Size = new System.Drawing.Size(178, 23);
 		    this.zipBar1.TabIndex = 5;
@@ -236,6 +241,7 @@ namespace tester
 		    this.pushButton1.LayoutShape = VisBox.VisElement.Shape.Ellipse;
 		    this.pushButton1.Location = new System.Drawing.Point(12, 55);
 		    this.pushButton1.Name = "pushButton1";
+		    this.pushButton1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton1.PushButtonManager = this.pushButtonManager1;
 		    this.pushButton1.Size = new System.Drawing.Size(32, 32);
 		    this.pushButton1.TabIndex = 6;
@@ -249,6 +255,7 @@ namespace tester
 		    this.pushButton2.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.pushButton2.Location = new System.Drawing.Point(47, 55);
 		    this.pushButton2.Name = "pushButton2";
+		    this.pushButton2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton2.PushButtonManager = this.pushButtonManager1;
 		    this.pushButton2.Size = new System.Drawing.Size(32, 32);
 		    this.pushButton2.TabIndex = 7;
@@ -262,6 +269,7 @@ namespace tester
 		    this.pushButton3.ColorButton = System.Drawing.SystemColors.Control;
 		    this.pushButton3.Location = new System.Drawing.Point(85, 55);
 		    this.pushButton3.Name = "pushButton3";
+		    this.pushButton3.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton3.PushButtonManager = this.pushButtonManager2;
 		    this.pushButton3.Size = new System.Drawing.Size(67, 32);
 		    this.pushButton3.TabIndex = 8;
@@ -274,6 +282,7 @@ namespace tester
 		    this.pushButton6.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
 		    this.pushButton6.Location = new System.Drawing.Point(85, 93);
 		    this.pushButton6.Name = "pushButton6";
+		    this.pushButton6.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton6.PushButtonManager = this.pushButtonManager2;
 		    this.pushButton6.Size = new System.Drawing.Size(67, 32);
 		    this.pushButton6.TabIndex = 11;
@@ -287,6 +296,7 @@ namespace tester
 		    this.pushButton7.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.pushButton7.Location = new System.Drawing.Point(12, 93);
 		    this.pushButton7.Name = "pushButton7";
+		    this.pushButton7.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton7.Size = new System.Drawing.Size(67, 32);
 		    this.pushButton7.TabIndex = 10;
 		    this.pushButton7.Text = null;
@@ -301,6 +311,7 @@ namespace tester
 		    this.pushButton8.LayoutShape = VisBox.VisElement.Shape.Ellipse;
 		    this.pushButton8.Location = new System.Drawing.Point(12, 131);
 		    this.pushButton8.Name = "pushButton8";
+		    this.pushButton8.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton8.Size = new System.Drawing.Size(67, 32);
 		    this.pushButton8.TabIndex = 13;
 		    this.pushButton8.Text = "Test 123";
@@ -313,6 +324,7 @@ namespace tester
 		    this.pushButton9.LayoutShape = VisBox.VisElement.Shape.Ellipse;
 		    this.pushButton9.Location = new System.Drawing.Point(85, 131);
 		    this.pushButton9.Name = "pushButton9";
+		    this.pushButton9.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton9.Size = new System.Drawing.Size(67, 32);
 		    this.pushButton9.TabIndex = 14;
 		    this.pushButton9.Text = "Test 123";
@@ -323,6 +335,7 @@ namespace tester
 		    this.lamp2.BorderWidth = 2F;
 		    this.lamp2.Location = new System.Drawing.Point(123, 3);
 		    this.lamp2.Name = "lamp2";
+		    this.lamp2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp2.Size = new System.Drawing.Size(32, 32);
 		    this.lamp2.TabIndex = 15;
 		    this.lamp2.Text = null;
@@ -334,6 +347,7 @@ namespace tester
 		    this.zipBar2.LayoutDirection = VisBox.VisElement.Direction.Vertical;
 		    this.zipBar2.Location = new System.Drawing.Point(158, 3);
 		    this.zipBar2.Name = "zipBar2";
+		    this.zipBar2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar2.Parts = 11;
 		    this.zipBar2.Size = new System.Drawing.Size(23, 161);
 		    this.zipBar2.TabIndex = 16;
@@ -349,6 +363,7 @@ namespace tester
 		    this.lamp3.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.lamp3.Location = new System.Drawing.Point(47, 3);
 		    this.lamp3.Name = "lamp3";
+		    this.lamp3.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp3.Size = new System.Drawing.Size(32, 32);
 		    this.lamp3.TabIndex = 17;
 		    this.lamp3.Text = null;
@@ -362,6 +377,7 @@ namespace tester
 		    this.lamp4.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.lamp4.Location = new System.Drawing.Point(85, 3);
 		    this.lamp4.Name = "lamp4";
+		    this.lamp4.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp4.Size = new System.Drawing.Size(32, 32);
 		    this.lamp4.TabIndex = 18;
 		    this.lamp4.Text = null;
@@ -373,6 +389,7 @@ namespace tester
 		    this.zipBar3.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.zipBar3.Location = new System.Drawing.Point(216, 141);
 		    this.zipBar3.Name = "zipBar3";
+		    this.zipBar3.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar3.Parts = 2;
 		    this.zipBar3.Size = new System.Drawing.Size(131, 23);
 		    this.zipBar3.TabIndex = 19;
@@ -386,6 +403,7 @@ namespace tester
 		    this.zipBar4.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.zipBar4.Location = new System.Drawing.Point(216, 112);
 		    this.zipBar4.Name = "zipBar4";
+		    this.zipBar4.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar4.Parts = 3;
 		    this.zipBar4.Size = new System.Drawing.Size(131, 23);
 		    this.zipBar4.TabIndex = 20;
@@ -399,6 +417,7 @@ namespace tester
 		    this.zipBar5.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.zipBar5.Location = new System.Drawing.Point(216, 83);
 		    this.zipBar5.Name = "zipBar5";
+		    this.zipBar5.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar5.Parts = 4;
 		    this.zipBar5.Size = new System.Drawing.Size(131, 23);
 		    this.zipBar5.TabIndex = 21;
@@ -412,6 +431,7 @@ namespace tester
 		    this.zipBar6.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.zipBar6.Location = new System.Drawing.Point(216, 54);
 		    this.zipBar6.Name = "zipBar6";
+		    this.zipBar6.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar6.Parts = 5;
 		    this.zipBar6.Size = new System.Drawing.Size(131, 23);
 		    this.zipBar6.TabIndex = 22;
@@ -425,6 +445,7 @@ namespace tester
 		    this.zipBar10.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.zipBar10.Location = new System.Drawing.Point(187, 170);
 		    this.zipBar10.Name = "zipBar10";
+		    this.zipBar10.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar10.Parts = 20;
 		    this.zipBar10.Size = new System.Drawing.Size(160, 23);
 		    this.zipBar10.TabIndex = 26;
@@ -447,6 +468,7 @@ namespace tester
 		    this.displaySegment1.Location = new System.Drawing.Point(350, 3);
 		    this.displaySegment1.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment1.Name = "displaySegment1";
+		    this.displaySegment1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.displaySegment1.Scale = 1F;
 		    this.displaySegment1.Segments = "10000000";
 		    this.displaySegment1.ShowDot = true;
@@ -462,6 +484,7 @@ namespace tester
 		    this.displaySegment2.Location = new System.Drawing.Point(382, 3);
 		    this.displaySegment2.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment2.Name = "displaySegment2";
+		    this.displaySegment2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.displaySegment2.Scale = 1F;
 		    this.displaySegment2.ShowDot = true;
 		    this.displaySegment2.Size = new System.Drawing.Size(32, 48);
@@ -476,6 +499,7 @@ namespace tester
 		    this.displaySegment3.Location = new System.Drawing.Point(414, 3);
 		    this.displaySegment3.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment3.Name = "displaySegment3";
+		    this.displaySegment3.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.displaySegment3.Scale = 1F;
 		    this.displaySegment3.ShowDot = true;
 		    this.displaySegment3.Size = new System.Drawing.Size(32, 48);
@@ -490,6 +514,7 @@ namespace tester
 		    this.displaySegment4.Location = new System.Drawing.Point(446, 3);
 		    this.displaySegment4.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment4.Name = "displaySegment4";
+		    this.displaySegment4.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.displaySegment4.Scale = 1F;
 		    this.displaySegment4.ShowDot = true;
 		    this.displaySegment4.Size = new System.Drawing.Size(32, 48);
@@ -504,6 +529,7 @@ namespace tester
 		    this.displaySegment5.Location = new System.Drawing.Point(478, 3);
 		    this.displaySegment5.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment5.Name = "displaySegment5";
+		    this.displaySegment5.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.displaySegment5.Scale = 1F;
 		    this.displaySegment5.ShowDot = true;
 		    this.displaySegment5.Size = new System.Drawing.Size(32, 48);
@@ -518,6 +544,7 @@ namespace tester
 		    this.displaySegment6.Location = new System.Drawing.Point(510, 3);
 		    this.displaySegment6.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment6.Name = "displaySegment6";
+		    this.displaySegment6.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.displaySegment6.Scale = 1F;
 		    this.displaySegment6.ShowDot = true;
 		    this.displaySegment6.Size = new System.Drawing.Size(32, 48);
@@ -533,6 +560,7 @@ namespace tester
 		    this.display14Segment1.Location = new System.Drawing.Point(350, 116);
 		    this.display14Segment1.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment1.Name = "display14Segment1";
+		    this.display14Segment1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment1.Scale = 1F;
 		    this.display14Segment1.Segments = "000000000000000";
 		    this.display14Segment1.ShowDot = true;
@@ -549,6 +577,7 @@ namespace tester
 		    this.display14Segment2.Location = new System.Drawing.Point(382, 116);
 		    this.display14Segment2.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment2.Name = "display14Segment2";
+		    this.display14Segment2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment2.Scale = 1F;
 		    this.display14Segment2.Segments = "000000000000000";
 		    this.display14Segment2.ShowDot = true;
@@ -565,6 +594,7 @@ namespace tester
 		    this.display14Segment3.Location = new System.Drawing.Point(414, 116);
 		    this.display14Segment3.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment3.Name = "display14Segment3";
+		    this.display14Segment3.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment3.Scale = 1F;
 		    this.display14Segment3.Segments = "000000000000000";
 		    this.display14Segment3.ShowDot = true;
@@ -581,6 +611,7 @@ namespace tester
 		    this.display14Segment4.Location = new System.Drawing.Point(446, 116);
 		    this.display14Segment4.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment4.Name = "display14Segment4";
+		    this.display14Segment4.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment4.Scale = 1F;
 		    this.display14Segment4.Segments = "000000000000000";
 		    this.display14Segment4.ShowDot = true;
@@ -597,6 +628,7 @@ namespace tester
 		    this.display14Segment5.Location = new System.Drawing.Point(478, 116);
 		    this.display14Segment5.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment5.Name = "display14Segment5";
+		    this.display14Segment5.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment5.Scale = 1F;
 		    this.display14Segment5.Segments = "000000000000000";
 		    this.display14Segment5.ShowDot = true;
@@ -613,6 +645,7 @@ namespace tester
 		    this.display14Segment6.Location = new System.Drawing.Point(350, 164);
 		    this.display14Segment6.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment6.Name = "display14Segment6";
+		    this.display14Segment6.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment6.Scale = 1F;
 		    this.display14Segment6.Segments = "000000000000000";
 		    this.display14Segment6.ShowDot = true;
@@ -629,6 +662,7 @@ namespace tester
 		    this.display14Segment7.Location = new System.Drawing.Point(382, 164);
 		    this.display14Segment7.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment7.Name = "display14Segment7";
+		    this.display14Segment7.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment7.Scale = 1F;
 		    this.display14Segment7.Segments = "000000000000000";
 		    this.display14Segment7.ShowDot = true;
@@ -645,6 +679,7 @@ namespace tester
 		    this.display14Segment8.Location = new System.Drawing.Point(414, 164);
 		    this.display14Segment8.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment8.Name = "display14Segment8";
+		    this.display14Segment8.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment8.Scale = 1F;
 		    this.display14Segment8.Segments = "000000000000000";
 		    this.display14Segment8.ShowDot = true;
@@ -661,6 +696,7 @@ namespace tester
 		    this.display14Segment9.Location = new System.Drawing.Point(446, 164);
 		    this.display14Segment9.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment9.Name = "display14Segment9";
+		    this.display14Segment9.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment9.Scale = 1F;
 		    this.display14Segment9.Segments = "000000000000000";
 		    this.display14Segment9.ShowDot = true;
@@ -677,6 +713,7 @@ namespace tester
 		    this.display14Segment10.Location = new System.Drawing.Point(478, 164);
 		    this.display14Segment10.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14Segment10.Name = "display14Segment10";
+		    this.display14Segment10.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14Segment10.Scale = 1F;
 		    this.display14Segment10.Segments = "000000000000000";
 		    this.display14Segment10.ShowDot = true;
@@ -694,6 +731,7 @@ namespace tester
 		    this.display14SegmentLoading.Location = new System.Drawing.Point(513, 116);
 		    this.display14SegmentLoading.Margin = new System.Windows.Forms.Padding(0);
 		    this.display14SegmentLoading.Name = "display14SegmentLoading";
+		    this.display14SegmentLoading.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.display14SegmentLoading.Scale = 1F;
 		    this.display14SegmentLoading.Segments = "100000000000000";
 		    this.display14SegmentLoading.Size = new System.Drawing.Size(32, 48);
@@ -708,6 +746,7 @@ namespace tester
 		    this.analogMeter1.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.analogMeter1.Location = new System.Drawing.Point(350, 54);
 		    this.analogMeter1.Name = "analogMeter1";
+		    this.analogMeter1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.analogMeter1.Parts = 11;
 		    this.analogMeter1.Size = new System.Drawing.Size(95, 58);
 		    this.analogMeter1.TabIndex = 45;
@@ -721,6 +760,7 @@ namespace tester
 		    this.analogMeter2.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.analogMeter2.Location = new System.Drawing.Point(447, 54);
 		    this.analogMeter2.Name = "analogMeter2";
+		    this.analogMeter2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.analogMeter2.Parts = 11;
 		    this.analogMeter2.Size = new System.Drawing.Size(95, 58);
 		    this.analogMeter2.TabIndex = 46;
@@ -731,6 +771,7 @@ namespace tester
 		    // 
 		    this.switch1.Location = new System.Drawing.Point(513, 164);
 		    this.switch1.Name = "switch1";
+		    this.switch1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.switch1.Size = new System.Drawing.Size(32, 48);
 		    this.switch1.TabIndex = 47;
 		    this.switch1.Text = "switch1";
@@ -739,6 +780,7 @@ namespace tester
 		    // 
 		    this.controlKnob1.Location = new System.Drawing.Point(216, 3);
 		    this.controlKnob1.Name = "controlKnob1";
+		    this.controlKnob1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.controlKnob1.Size = new System.Drawing.Size(46, 46);
 		    this.controlKnob1.TabIndex = 48;
 		    this.controlKnob1.Text = "controlKnob1";
@@ -753,6 +795,7 @@ namespace tester
 		    this.lcdDisplay1.Cols = 14;
 		    this.lcdDisplay1.Location = new System.Drawing.Point(3, 199);
 		    this.lcdDisplay1.Name = "lcdDisplay1";
+		    this.lcdDisplay1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lcdDisplay1.Rows = 2;
 		    this.lcdDisplay1.Size = new System.Drawing.Size(344, 88);
 		    this.lcdDisplay1.TabIndex = 49;
@@ -777,19 +820,19 @@ namespace tester
 		    // 
 		    // plot1
 		    // 
-		    axisLimits1.AutoscaleMargin = 0F;
-		    axisLimits1.Max = 200D;
-		    axisLimits1.Min = 0D;
-		    this.plot1.AxisLimitsX = axisLimits1;
-		    axisLimits2.AutoscaleMargin = 0F;
-		    axisLimits2.Max = 0D;
-		    axisLimits2.Min = 0D;
-		    this.plot1.AxisLimitsY = axisLimits2;
-		    axisMargin1.Bottom = 0;
-		    axisMargin1.Left = 0;
-		    axisMargin1.Right = 0;
-		    axisMargin1.Top = 0;
-		    this.plot1.AxisMargin = axisMargin1;
+		    axisLimits7.AutoscaleMargin = 0F;
+		    axisLimits7.Max = 200D;
+		    axisLimits7.Min = 0D;
+		    this.plot1.AxisLimitsX = axisLimits7;
+		    axisLimits8.AutoscaleMargin = 0F;
+		    axisLimits8.Max = 0D;
+		    axisLimits8.Min = 0D;
+		    this.plot1.AxisLimitsY = axisLimits8;
+		    axisMargin4.Bottom = 0;
+		    axisMargin4.Left = 0;
+		    axisMargin4.Right = 0;
+		    axisMargin4.Top = 0;
+		    this.plot1.AxisMargin = axisMargin4;
 		    this.plot1.BackColor = System.Drawing.Color.Gainsboro;
 		    this.plot1.BackgroundColor = System.Drawing.Color.Bisque;
 		    this.plot1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("plot1.BackgroundImage")));
@@ -799,6 +842,7 @@ namespace tester
 		    this.plot1.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
 		    this.plot1.Location = new System.Drawing.Point(548, 3);
 		    this.plot1.Name = "plot1";
+		    this.plot1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.plot1.Size = new System.Drawing.Size(242, 103);
 		    this.plot1.TabIndex = 52;
 		    this.plot1.Text = "plot1";
@@ -821,6 +865,7 @@ namespace tester
 		    this.zipBar7.LayoutDirection = VisBox.VisElement.Direction.Vertical;
 		    this.zipBar7.Location = new System.Drawing.Point(187, 3);
 		    this.zipBar7.Name = "zipBar7";
+		    this.zipBar7.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.zipBar7.Parts = 20;
 		    this.zipBar7.Size = new System.Drawing.Size(23, 161);
 		    this.zipBar7.TabIndex = 54;
@@ -838,76 +883,77 @@ namespace tester
 		    // 
 		    // treeDetailsView1
 		    // 
-		    treeDetailsViewColumnItem1.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem1.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem1.Text = "Name";
-		    treeDetailsViewColumnItem1.Width = 75;
-		    treeDetailsViewColumnItem2.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem2.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem2.Text = "Type";
-		    treeDetailsViewColumnItem2.Width = 75;
-		    treeDetailsViewColumnItem3.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem3.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem3.Text = "Comment";
-		    treeDetailsViewColumnItem3.Width = 150;
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem1);
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem2);
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem3);
+		    treeDetailsViewColumnItem10.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem10.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem10.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem10.Text = "Name";
+		    treeDetailsViewColumnItem10.Width = 75;
+		    treeDetailsViewColumnItem11.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem11.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem11.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem11.Text = "Type";
+		    treeDetailsViewColumnItem11.Width = 75;
+		    treeDetailsViewColumnItem12.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem12.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem12.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem12.Text = "Comment";
+		    treeDetailsViewColumnItem12.Width = 150;
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem10);
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem11);
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem12);
 		    this.treeDetailsView1.Dock = System.Windows.Forms.DockStyle.Right;
 		    this.treeDetailsView1.Location = new System.Drawing.Point(919, 0);
 		    this.treeDetailsView1.Name = "treeDetailsView1";
-		    treeDetailsViewItem1.Collapsed = false;
-		    treeDetailsViewItem1.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem1.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem2.Collapsed = false;
-		    treeDetailsViewItem2.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem2.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem1.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem1.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem1.Text = "uint16_t";
-		    treeDetailsViewItem2.Subitems.Add(treeDetailsViewSubItem1);
-		    treeDetailsViewItem2.Text = "Sync";
-		    treeDetailsViewItem3.Collapsed = false;
-		    treeDetailsViewItem3.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem3.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem2.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem2.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem2.Text = "uint16_t";
-		    treeDetailsViewItem3.Subitems.Add(treeDetailsViewSubItem2);
-		    treeDetailsViewItem3.Text = "MsgId";
-		    treeDetailsViewItem4.Collapsed = false;
-		    treeDetailsViewItem4.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem4.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem4.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem3.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem3.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem3.Text = "uint32_t";
-		    treeDetailsViewItem4.Subitems.Add(treeDetailsViewSubItem3);
-		    treeDetailsViewItem4.Text = "Flags";
-		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem2);
-		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem3);
-		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem4);
-		    treeDetailsViewItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem4.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem4.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem4.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem4.Text = null;
-		    treeDetailsViewSubItem5.Font = new System.Drawing.Font("Consolas", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-		    treeDetailsViewSubItem5.ForeColor = System.Drawing.Color.SteelBlue;
-		    treeDetailsViewSubItem5.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem5.Text = "This is a header";
-		    treeDetailsViewItem1.Subitems.Add(treeDetailsViewSubItem4);
-		    treeDetailsViewItem1.Subitems.Add(treeDetailsViewSubItem5);
-		    treeDetailsViewItem1.Text = "Header";
-		    this.treeDetailsView1.Nodes.Add(treeDetailsViewItem1);
+		    treeDetailsViewItem13.Collapsed = false;
+		    treeDetailsViewItem13.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem13.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem14.Collapsed = false;
+		    treeDetailsViewItem14.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem14.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem14.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem16.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem16.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem16.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem16.Text = "uint16_t";
+		    treeDetailsViewItem14.Subitems.Add(treeDetailsViewSubItem16);
+		    treeDetailsViewItem14.Text = "Sync";
+		    treeDetailsViewItem15.Collapsed = false;
+		    treeDetailsViewItem15.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem15.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem15.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem17.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem17.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem17.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem17.Text = "uint16_t";
+		    treeDetailsViewItem15.Subitems.Add(treeDetailsViewSubItem17);
+		    treeDetailsViewItem15.Text = "MsgId";
+		    treeDetailsViewItem16.Collapsed = false;
+		    treeDetailsViewItem16.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem16.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem16.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem18.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem18.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem18.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem18.Text = "uint32_t";
+		    treeDetailsViewItem16.Subitems.Add(treeDetailsViewSubItem18);
+		    treeDetailsViewItem16.Text = "Flags";
+		    treeDetailsViewItem13.Nodes.Add(treeDetailsViewItem14);
+		    treeDetailsViewItem13.Nodes.Add(treeDetailsViewItem15);
+		    treeDetailsViewItem13.Nodes.Add(treeDetailsViewItem16);
+		    treeDetailsViewItem13.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem19.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem19.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem19.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem19.Text = null;
+		    treeDetailsViewSubItem20.Font = new System.Drawing.Font("Consolas", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+		    treeDetailsViewSubItem20.ForeColor = System.Drawing.Color.SteelBlue;
+		    treeDetailsViewSubItem20.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem20.Text = "This is a header";
+		    treeDetailsViewItem13.Subitems.Add(treeDetailsViewSubItem19);
+		    treeDetailsViewItem13.Subitems.Add(treeDetailsViewSubItem20);
+		    treeDetailsViewItem13.Text = "Header";
+		    this.treeDetailsView1.Nodes.Add(treeDetailsViewItem13);
+		    this.treeDetailsView1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.treeDetailsView1.Size = new System.Drawing.Size(107, 287);
 		    this.treeDetailsView1.TabIndex = 56;
 		    this.treeDetailsView1.Text = "TreeDetailsView1";
@@ -930,12 +976,26 @@ namespace tester
 		    this.lblPlotDataCursor.TabIndex = 58;
 		    this.lblPlotDataCursor.Text = "label4";
 		    // 
+		    // lamp5
+		    // 
+		    this.lamp5.BackColor = System.Drawing.SystemColors.Control;
+		    this.lamp5.BorderWidth = 2F;
+		    this.lamp5.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
+		    this.lamp5.Location = new System.Drawing.Point(548, 112);
+		    this.lamp5.Name = "lamp5";
+		    this.lamp5.PaddingInner = new System.Windows.Forms.Padding(0);
+		    this.lamp5.Size = new System.Drawing.Size(96, 33);
+		    this.lamp5.TabIndex = 59;
+		    this.lamp5.Text = "Test123456";
+		    this.lamp5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+		    // 
 		    // MainForm
 		    // 
 		    this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 		    this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 		    this.BackColor = System.Drawing.SystemColors.Control;
 		    this.ClientSize = new System.Drawing.Size(1026, 327);
+		    this.Controls.Add(this.lamp5);
 		    this.Controls.Add(this.lblPlotDataCursor);
 		    this.Controls.Add(this.label3);
 		    this.Controls.Add(this.treeDetailsView1);

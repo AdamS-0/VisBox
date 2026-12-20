@@ -97,7 +97,7 @@ namespace VisBox {
 		
 		void PushButtonPaint(object sender, PaintEventArgs e) {
 			
-			Rectangle r1 = GetInnerSpace();
+			Rectangle r1 = GetInnerRectToDraw();
 			Rectangle rect = r1;
 			
 			if( _shape == Shape.Rectangle ) {

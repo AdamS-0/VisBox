@@ -76,21 +76,21 @@ namespace VisBox {
         
         pixelsLimits getPixelsLimitsX() {
             /* From left to right */
-            int xBase =          _handleWid + Padding.Left  + Padding2.Left ;
-            int xEnd = Width - ( _handleWid + Padding.Right + Padding2.Right + 1 );
+            int xBase =          _handleWid + Padding.Left  + PaddingInner.Left ;
+            int xEnd = Width - ( _handleWid + Padding.Right + PaddingInner.Right + 1 );
             return new pixelsLimits(xBase, xEnd);
         }
         
         pixelsLimits getPixelsLimitsY() {
-            int yBase   = Height - ( _handleWid + Padding.Bottom + Padding2.Bottom + 1 );
-            int yEnd    =            _handleWid + Padding.Top    + Padding2.Top;
+            int yBase   = Height - ( _handleWid + Padding.Bottom + PaddingInner.Bottom + 1 );
+            int yEnd    =            _handleWid + Padding.Top    + PaddingInner.Top;
             return new pixelsLimits(yBase, yEnd);
         }
         
         void ZipBarPaint(object sender, PaintEventArgs e) {
             Pen p1 = new Pen( _colorLine );
             
-            Rectangle rect = GetInnerSpace();
+            Rectangle rect = GetInnerRectToDraw();
             
             if ( rect.Width <= (3*_handleWid)/2 ) _handleWid = (3*rect.Width)/2;
             else _handleWid = _handleWidOrg;

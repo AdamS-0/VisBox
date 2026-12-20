@@ -55,7 +55,7 @@ namespace VisBox {
 		
 		void SwitchMouseDown(object sender, MouseEventArgs e) {
 			bool downClick = false;
-			Rectangle rect = GetInnerSpace();
+			Rectangle rect = GetInnerRectToDraw();
 			if( 2*(e.Location.Y) > 2*rect.Y + rect.Height ) downClick = true;
 			
 			if( _state == downClick ) Toggle();
@@ -69,7 +69,7 @@ namespace VisBox {
 		
 		void SwitchPaint(object sender, PaintEventArgs e) {
 			
-			Rectangle rect = GetInnerSpace();
+			Rectangle rect = GetInnerRectToDraw();
 			
 			PointF relCenter = new PointF( rect.X + rect.Width/2, rect.Y + rect.Height/2 );
 			

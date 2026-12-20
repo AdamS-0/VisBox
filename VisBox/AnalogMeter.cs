@@ -48,8 +48,9 @@ namespace VisBox {
         }
 		
         void AnalogMeterPaint ( object sender, PaintEventArgs e ) {
-            Rectangle r1 = GetInnerSpace();
+            Rectangle r1 = GetInnerRectToDraw();
 			
+            r1.Width -= 1;
             r1.Height -= 4;
 			
             float R = r1.Height - 3;

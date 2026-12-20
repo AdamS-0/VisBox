@@ -183,7 +183,7 @@ namespace VisBox
 		
 		void LCDDisplayPaint(object sender, PaintEventArgs e) {
 			
-			Rectangle r1 = GetInnerSpace();
+			Rectangle r1 = GetInnerRectToDraw();
 			PointF relCent = new PointF(10, 10); //r1.X + r1.Width/2, r1.Y + r1.Height/2 
 			
 			float dx = 6*LCD5x8Char.blockSize + 5*LCD5x8Char.space;

@@ -53,7 +53,7 @@ namespace VisBox {
 		}
 		
 		void BarPaint(object sender, PaintEventArgs e) {
-			Rectangle r1 = GetInnerSpace();
+			Rectangle r1 = GetInnerRectToDraw();
 			
 			r1.Width += -1 + (int)( _borderWidth );
 			r1.Height += -1 + (int)( _borderWidth );
