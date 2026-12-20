@@ -106,9 +106,9 @@ namespace VisBox {
 		public float Value {
 			get { return _value; }
 			set {
-				if( value >= 0 && value <= 1.0f ) _value = value;
-				else if( value < 0 ) _value = 1 - ( value % 1 );
-				else _value = value % 1;
+			    if      ( value >= 0 && value <= 1.0f ) { _value = value; }
+				else if ( value < 0 )                   { _value = 0.0f; }
+				else                                    { _value = 1.0f; }
 				this.Invalidate();
 				OnValueChanged( new EventArgs() );
 			}

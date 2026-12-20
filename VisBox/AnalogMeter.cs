@@ -17,8 +17,6 @@ namespace VisBox {
     /// </summary>
     public partial class AnalogMeter : VisElement {
 		
-		
-		
         private int _parts = 10;
         public int Parts {
             get { return _parts; }
@@ -32,13 +30,11 @@ namespace VisBox {
             set { _colorLine = value; }
         }
 		
-		
         private Color _colorArrow = Color.FromArgb( 255, 20, 20, 255 );
         public Color ColorArrow {
             get { return _colorArrow; }
             set { _colorArrow = value; }
         }
-		
 		
         private Shape _shape = Shape.Rectangle;
         [DefaultValue( typeof(Shape), "Rectangle")]
@@ -47,16 +43,9 @@ namespace VisBox {
             set { _shape = value; }
         }
 		
-		
-		
-		
-		
         public AnalogMeter() {
-			
             InitializeComponent();
         }
-		
-		
 		
         void AnalogMeterPaint ( object sender, PaintEventArgs e ) {
             Rectangle r1 = GetInnerSpace();
@@ -71,10 +60,6 @@ namespace VisBox {
             float dr = 0.8f, dra = 0.95f;
 			
             PointF relCenter = new PointF(r1.X + (float)r1.Width / 2, r1.Y + (float)r1.Height);
-			
-//			e.Graphics.DrawArc( new Pen( _colorLine ), r1.X, r1.Y, r1.Width, 2*r1.Height,
-//				angleStart, angleLen );
-			
 			
             for ( int i = 0; i < _parts; i++ ) {
                 angle = ( (float)angleLen * i ) / ( _parts - 1 );
@@ -94,7 +79,6 @@ namespace VisBox {
                 e.Graphics.DrawLine( new Pen(_colorLine), x1, y1, x2, y2 );
             }
 			
-            //float val = (_value - _minimum)/( _maximum - _minimum );
             float val = _value;
 			
             x1 = (float)Math.Cos( ( Math.PI * ( angleStart + val * angleLen ) ) / 180 );
@@ -104,22 +88,19 @@ namespace VisBox {
             y2 = (float)Math.Sin( ( Math.PI * ( angleStart + val * angleLen + 90 ) ) / 180 );
 			
 			
-            PointF[] arrow = new PointF[]
-            {
-                new PointF(a * dra * R * x1, dra * R * y1), new PointF(R2 * x2, R2 * y2), new PointF(-R2 * x2, -R2 * y2)
+            PointF[] arrow = new PointF[] {
+                new PointF(a * dra * R * x1, dra * R * y1),
+                new PointF(R2 * x2, R2 * y2),
+                new PointF(-R2 * x2, -R2 * y2)
             };
 			
             for ( int i = 0; i < arrow.Length; i++ ) {
-                arrow [ i ].X += relCenter.X;
-                arrow [ i ].Y += relCenter.Y;
+                arrow[i].X += relCenter.X;
+                arrow[i].Y += relCenter.Y;
             }
 			
             e.Graphics.FillPolygon( new SolidBrush(_colorArrow), arrow );
-			
         }
-		
-		
-		
     }
 }
 

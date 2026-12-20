@@ -15,14 +15,11 @@ using System.Windows.Forms;
 namespace VisBox {
 	
 	public partial class ControlKnob : VisElement {
-		
 		private bool mouseDown = false;
 		Color cUpZew1;
 		Color cDownZew1;
 		Color cUpWew1;
 		Color cDownWew1;
-		
-		
 		
 		private float _increment = 0.05f;
 		[DefaultValue(typeof(float), "0.05")]
@@ -39,8 +36,6 @@ namespace VisBox {
 			set { _colorPointer = value; }
 		}
 		
-		
-		
 		public ControlKnob() {
 			InitializeComponent();
 			
@@ -52,12 +47,6 @@ namespace VisBox {
 			cDownWew1 = cDownWew;
 		}
 		
-		
-		
-		
-		
-		
-		
 		void ControlKnobPaint(object sender, PaintEventArgs e) {
 			Rectangle r1 = GetInnerSpace();
 			
@@ -66,7 +55,6 @@ namespace VisBox {
 			
 			r1.X -= (int)( _borderWidth / 2 );
 			r1.Y -= (int)( _borderWidth / 2 );
-			
 			
 			e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 			e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), r1 );
@@ -98,8 +86,6 @@ namespace VisBox {
 			
 			e.Graphics.FillEllipse( new SolidBrush( BackColor ), r1 );
 			
-			
-			
 			PointF relCenter = new PointF( r1.X + r1.Width/2, r1.Y + r1.Height/2 );
 			PointF Radius = new PointF(0, 0);
 			PointF radius = new PointF(0, 0);
@@ -109,7 +95,6 @@ namespace VisBox {
 			float dr = 0.5f;
 			
 			float angle = _value*2*(float)Math.PI;
-			
 			
 			Radius.X = a*R*(float)Math.Cos( angle );
 			radius.X = dr*Radius.X;
@@ -124,42 +109,33 @@ namespace VisBox {
 		}
 		
 		private void MouseWheelHandler(object sender, System.Windows.Forms.MouseEventArgs e) {
-			if (e.Delta > 0) Value += _increment;
-			if (e.Delta < 0) Value -= _increment;
+			MouseWheeled(e.Delta);
 		}
 		
-		
-		
-		
+        public void MouseWheeled(int delta) {
+		    if (delta > 0) { Value += _increment; }
+		    if (delta < 0) { Value -= _increment; }
+        }
 		
 		void ZipBarMouseDown(object sender, MouseEventArgs e) { mouseDown = true; }
 		
 		void ZipBarMouseUp(object sender, MouseEventArgs e) { mouseDown = false; }
 		
 		void ControlKnobMouseMove(object sender, MouseEventArgs e) {
+		    if( !mouseDown ) { return; }
+			Rectangle r1 = GetInnerSpace();
 			
-			if( mouseDown ) {
-				Rectangle r1 = GetInnerSpace();
-				
-				r1.Width -= 4;
-				r1.Height -= 4;
-				
-				r1.X += 2;
-				r1.Y += 2;
-				
-				PointF relCenter = new PointF( r1.X + r1.Width/2, r1.Y + r1.Height/2 );
-				
-				PointF relMouse = new PointF( e.X - relCenter.X, e.Y - relCenter.Y );
-				
-				float angle = (float)Math.Atan2( relMouse.Y, relMouse.X ) + (float)Math.PI;
-				angle = angle/(2*(float)Math.PI) + 0.5f;
-				
-				Value = angle;
-				
-			}
+			r1.Width -= 4;
+			r1.Height -= 4;
 			
+			r1.X += 2;
+			r1.Y += 2;
+			
+			PointF relCenter = new PointF( r1.X + r1.Width/2, r1.Y + r1.Height/2 );
+			PointF relMouse = new PointF( e.X - relCenter.X, e.Y - relCenter.Y );
+			float angle = (float)Math.Atan2( relMouse.Y, relMouse.X ) + (float)Math.PI;
+			Value = angle/(2*(float)Math.PI) + 0.5f;
 		}
-		
 		
 	}
 }
