@@ -176,6 +176,8 @@ namespace VisBox {
             gridX.GridOn = true;
         }
         
+        public Rectangle GetCanvasSizePx() { return canvas; }
+        
         bool _requiredRefreshByChartParts = false;
         void requiredRefresh(object sender) {
             if ( RequiredRefresh != null ) { RequiredRefresh( sender ); }
