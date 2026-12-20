@@ -134,7 +134,9 @@ namespace VisBox {
 			PointF relCenter = new PointF( r1.X + r1.Width/2, r1.Y + r1.Height/2 );
 			PointF relMouse = new PointF( e.X - relCenter.X, e.Y - relCenter.Y );
 			float angle = (float)Math.Atan2( relMouse.Y, relMouse.X ) + (float)Math.PI;
-			Value = angle/(2*(float)Math.PI) + 0.5f;
+			float value = angle/(2*(float)Math.PI) + 0.5f;
+			if ( value > 1 ) { value -= 1; }
+			Value = value;
 		}
 		
 	}
