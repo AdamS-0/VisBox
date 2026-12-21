@@ -15,13 +15,12 @@ namespace VisBox {
 	
 	public partial class Display14Segment : DisplaySegment {
 		
-		
 		public override string Segments {
 			get { return _segments; }
 			set {
 				_segments = value;
-				if( _segments.Length == 8 ) _segments += "0" + _segments[6];
-				while( _segments.Length < 15 ) _segments += "0";
+				if ( _segments.Length == 8 ) { _segments += "0" + _segments[6]; }
+				while ( _segments.Length < 15 ) { _segments += "0"; }
 				Invalidate();
 			}
 		}
@@ -38,7 +37,7 @@ namespace VisBox {
 		
 		// , " :000000000000000"
 		// dot, A, B, C, D, E, F, G, H, I, J, K, L, M, N 
-		protected string[] _chars14 = {
+		protected readonly static string[] _chars14 = {
 			" :000000000000000", "0:011111100001010", "1:001100000000010",
 			"2:011010000101000", "3:011110000100000", "4:001100110100000", // 2:11011010100000
 			"5:010110000100100", "6:010111110100000", "7:010000000010010", // 5:10110110100000 7:011100000000000
@@ -57,17 +56,13 @@ namespace VisBox {
 		};
 		
 		protected PointF[] _segHorDiv2Org;
-		
-		
 		protected PointF[] _segDiagonalOrg = {
 			new PointF( -4f, -11f ), new PointF( -4f, -7f ),
 			new PointF( 4f, 11f ), new PointF( 4f, 7f )
 		};
 		
-		
 		public Display14Segment() {
 			InitializeComponent();
-			
 			_colorOn = Color.FromArgb( 128, 254, 2 );
 			
 			// A, B, C, D, E, F, G, H, I, J, K, L, M, N
@@ -107,67 +102,43 @@ namespace VisBox {
 				new PointF( 0.8f*_segWidDiv2_2/2, 0.5f*_segWidDiv2_2 )
 			};
 			
-			
 			_chars = _chars14;
 		}
-		
-		
-		
-		
-		
 		
 		public override void ShowChar( char c, bool showDotNow = false ) {
 			string code = _segments, codei;
 			
-			
-			if( _lastChar != c ) {
-				for( int i = 0; i < _chars.Length; i++ ) {
+			if ( _lastChar != c ) {
+				for ( int i = 0; i < _chars.Length; i++ ) {
 					codei = _chars[i];
-					if( codei.StartsWith( c.ToString().ToLower() ) ) {
+					if ( codei.StartsWith( c.ToString().ToLower() ) ) {
 						code = codei.Substring( 2 );
 						break;
 					}
 				}
 				
-				if( code.Length == 8 ) code += "0" + code[7];
-				
+			    if ( code.Length == 8 ) { code += "0" + code[7]; }
 			}
 			
-			if( lastDot != showDotNow ) {
+			if ( lastDot != showDotNow ) {
 				char [] codeA = code.ToCharArray();
 				codeA[0] = showDotNow ? '1' : '0';
 				
 				code = new string( codeA );
 			}
 			
-			if( _lastChar != c || lastDot != showDotNow ) {
-				while( code.Length < 15 ) code += "0";
+			if ( ( _lastChar != c ) || ( lastDot != showDotNow ) ) {
+			    while ( code.Length < 15 ) { code += "0"; }
 				
 				Segments = code;
 				_lastChar = c;
 			}
 		}
 		
-		
-		
-		
-		
-		
-		
-//		bool GetOneSeg( char c ) {
-//			return c == '0' ? false : true;
-//		}
-		
 		protected override void OnPaint( PaintEventArgs e ) {
 			base.OnPaint( e );
-			try {
-				SegmentDisplayPaint( this, e );
-			} catch {}
+			try { SegmentDisplayPaint( this, e ); } catch {}
 		}
-		
-		
-		
-		
 		
 		// ----A----
 		// |\  |  /|
@@ -180,7 +151,6 @@ namespace VisBox {
 		// ----D----
 		void SegmentDisplayPaint(object sender, PaintEventArgs e) {
 			Rectangle rect = GetInnerRectToDraw();
-			
 			_center = new Point( rect.X + rect.Width/2, rect.Y + rect.Height/2 );
 			
 			// G
@@ -207,59 +177,38 @@ namespace VisBox {
 			
 			// N
 			DrawDiagonalSegment( e.Graphics, GetOneSeg( _segments[14] ), _scale*_segWidDiv2/2, _scale*_segWidDiv2 );
-			
-			
-			
-			
-//			// | L
-//			DrawVerticalSegment( e.Graphics, GetOneSeg( _segments[5] ), -_scale*_segWidDiv2, -_scale*_segWidDiv2 );
-//			DrawVerticalSegment( e.Graphics, GetOneSeg( _segments[4] ), -_scale*_segWidDiv2, _scale*_segWidDiv2 );
-//			
-//			// | R
-//			DrawVerticalSegment( e.Graphics, GetOneSeg( _segments[1] ), _scale*_segWidDiv2, -_scale*_segWidDiv2 );
-//			DrawVerticalSegment( e.Graphics, GetOneSeg( _segments[2] ), _scale*_segWidDiv2, _scale*_segWidDiv2 );
-//			//e.Graphics.FillRectangle( new SolidBrush( Color.Red ), 10, 10, 100, 100 );
 		}
-		
 		
 		private void DrawHorizontalDiv2Segment( Graphics graph, bool segState, float x, float y ) {
 			DrawHorizontalDiv2Segment( graph, segState, (int)x, (int)y );
 		}
+		
 		private void DrawHorizontalDiv2Segment( Graphics graph, bool segState, int x, int y ) {
-			
 			Point relCent = new Point( _center.X + x, _center.Y + y );
-			
 			PointF[] _segHorPoints = new PointF[6];
 			
-			for( int i = 0; i < 6; i++ ) {
+			for ( int i = 0; i < 6; i++ ) {
 				_segHorPoints[i].X = relCent.X + _scale*_segHorDiv2Org[i].X;
 				_segHorPoints[i].Y = relCent.Y + _scale*_segHorDiv2Org[i].Y;
 			}
 			
 			graph.FillPolygon( new SolidBrush( segState ? _colorOn : _colorOff ), _segHorPoints );
-			
 		}
-		
 		
 		private void DrawDiagonalSegment( Graphics graph, bool segState, float x, float y, int YCoef = 1 ) {
 			DrawDiagonalSegment( graph, segState, (int)x, (int)y, YCoef );
 		}
+		
 		private void DrawDiagonalSegment( Graphics graph, bool segState, int x, int y, int YCoef = 1 ) {
-			
 			Point relCent = new Point( _center.X + x, _center.Y + y );
-			
 			PointF[] _segVerPoints = new PointF[ _segDiagonalOrg.Length ];
 			
-			for( int i = 0; i < _segDiagonalOrg.Length; i++ ) {
+			for ( int i = 0; i < _segDiagonalOrg.Length; i++ ) {
 				_segVerPoints[i].X = relCent.X + _scale*_segDiagonalOrg[i].X;
 				_segVerPoints[i].Y = relCent.Y + YCoef*_scale*_segDiagonalOrg[i].Y;
 			}
 			
 			graph.FillPolygon( new SolidBrush( segState ? _colorOn : _colorOff ), _segVerPoints );
-			
 		}
-		
-		
-		
 	}
 }

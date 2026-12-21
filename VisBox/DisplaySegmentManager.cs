@@ -14,38 +14,22 @@ using System.Windows.Forms;
 namespace VisBox {
 	
 	public class DisplaySegmentManager : System.ComponentModel.Component {
-		
-		
-//		[EditorBrowsable(EditorBrowsableState.Always)]
-//		[Browsable(true)]
-//		[DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-//		[Bindable(true)]
-		
 		public List<DisplaySegment> Displays = new List<DisplaySegment>();
 		
-		public DisplaySegmentManager() {
-			
-			
-		}
-		
+		public DisplaySegmentManager() { }
 		
 		public void ShowString( string msg ) {
 			int j = 0;
-			for( int i = 0; i < msg.Length && j < Displays.Count; i++, j++ ) {
+			for ( int i = 0; ( i < msg.Length ) && ( j < Displays.Count ); i++, j++ ) {
 				bool showDot = false;
 				
-				if( i + 1 < msg.Length ) {
-					if( msg[i + 1] == '.' || msg[i + 1] == ',' ) {
-						showDot = true;
-					}
+				if ( i + 1 < msg.Length ) {
+                    showDot |= msg[i + 1] == '.' || msg[i + 1] == ',';
 				}
 				
 				Displays[j].ShowChar( msg[i], showDot );
-				if( showDot ) i++;
+				if ( showDot ) { i++; }
 			}
-			
 		}
-		
-		
 	}
 }

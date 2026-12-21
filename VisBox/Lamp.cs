@@ -13,7 +13,7 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace VisBox {
-
+	
 	/// <summary>
 	/// Description of Lamp.
 	/// </summary>
@@ -25,24 +25,35 @@ namespace VisBox {
 			Button btn1 = new Button();
 		}
 		
-		void LampPaint(object sender, PaintEventArgs e) {
-	        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-	        Rectangle rectInner = GetInnerRectToDraw();
-	        Graphics gr = e.Graphics;
+	    protected override void redrawStaticBackground( ref Graphics gr ) {
+	        base.redrawStaticBackground( ref gr );
+            gr.SmoothingMode = SmoothingMode.AntiAlias;
+            Rectangle rectInner = GetInnerRectToDraw();
             Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
-
+            
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 1;
             
-            e.Graphics.FillEllipse( new SolidBrush( _colorBorder ), rectToDraw );
+            gr.FillEllipse( new SolidBrush( _colorBorder ), rectToDraw );
+	    }
+	    
+	    protected override void redrawDynamic( ref Graphics gr ) {
+	        base.redrawDynamic( ref gr );
+	        Rectangle rectInner = GetInnerRectToDraw();
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+            
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 1;
+            
             rectToDraw.Width  -= (int)( 2*_borderWidth );
             rectToDraw.Height -= (int)( 2*_borderWidth );
             
             rectToDraw.X += (int)( _borderWidth );
             rectToDraw.Y += (int)( _borderWidth );
-            e.Graphics.FillEllipse( new SolidBrush( _state ? _colorOn : _colorOff ), rectToDraw );
+            gr.SmoothingMode = SmoothingMode.AntiAlias;
+            gr.FillEllipse( new SolidBrush( _state ? _colorOn : _colorOff ), rectToDraw );
             DrawTextOn(ref gr, rectInner);
-	    }
+        }
         
 	}
 }

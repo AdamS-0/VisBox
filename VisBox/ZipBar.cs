@@ -19,11 +19,8 @@ namespace VisBox {
     /// Description of ZipBar.
     /// </summary>
     public partial class ZipBar : VisElement {
-        
         private bool mouseDown = false;
-        
         private int _valueInt = 0;
-        
         private int _parts = 10;
         public int Parts {
             get { return _parts; }
@@ -53,8 +50,6 @@ namespace VisBox {
             set { _colorLine = value; }
         }
         
-        
-        
         private Color _colorHandle = Color.Gainsboro;
         [DefaultValue(typeof(Color), "Gainsboro")]
         public Color ColorHandle {
@@ -62,10 +57,8 @@ namespace VisBox {
             set { _colorHandle = value; }
         }
         
-        
         private int _handleWid = 5, _handleWidOrg = 5;
         private int _handleHei = 8, _handleHeiOrg = 8;
-        
         
         public ZipBar() {
             InitializeComponent();
@@ -73,12 +66,10 @@ namespace VisBox {
             _borderWidth = 2;
         }
         
-        
         pixelsLimits getPixelsLimitsX(Rectangle rectToDraw) {
             /* From left to right */
             int xBase = rectToDraw.X + _handleWid + 1;
             int xEnd = rectToDraw.X + rectToDraw.Width - ( _handleWid + 2 );
-            
             return new pixelsLimits(xBase, xEnd);
         }
         
@@ -104,7 +95,7 @@ namespace VisBox {
             if ( rectToDraw.Height <= (3*_handleHei)/2 ) { _handleHei = (3*rectToDraw.Height)/2; }
             else { _handleHei = _handleHeiOrg; }
             
-            if ( _parts <= 1 ) _parts = 2;
+            if ( _parts <= 1 ) { _parts = 2; }
             
             float x = 0, y = rectToDraw.Y + rectToDraw.Height/2;
             
@@ -182,13 +173,11 @@ namespace VisBox {
             e.Graphics.FillRectangle( new SolidBrush( _colorHandle ), r1 );
         }
         
-        
-        
         private void ZipBarMouseWheelHandler(object sender, System.Windows.Forms.MouseEventArgs e) {
             Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(forceSqare: false);
             int dValue = 0;
-            if (e.Delta > 0) dValue = +1;
-            if (e.Delta < 0) dValue = -1;
+            if ( e.Delta > 0 ) { dValue = +1; }
+            if ( e.Delta < 0 ) { dValue = -1; }
             
             float val = Value;
             int pixelsTotal = 0;
@@ -258,8 +247,6 @@ namespace VisBox {
             else if ( val > 1 ) { val = 1; }
             Value = val;
         }
-        
-        
     }
     
     public class pixelsLimits {
@@ -271,117 +258,3 @@ namespace VisBox {
         }
     }
 }
-
-
-
-
-
-/*
-void ZipBarPaint(object sender, PaintEventArgs e) {
-            Pen p1 = new Pen( _colorLine );
-            
-            Rectangle rect = GetInnerSpace();
-            
-            if ( rect.Width <= (3*_handleWid)/2 ) _handleWid = (3*rect.Width)/2;
-            else _handleWid = _handleWidOrg;
-            if ( rect.Height <= (3*_handleHei)/2 ) _handleHei = (3*rect.Height)/2;
-            else _handleHei = _handleHeiOrg;
-            
-            //int deltaV = _maximum - _minimum;
-            float deltaV = 1;
-            
-            if ( deltaV <= 0 ) deltaV = 1;
-            if ( _parts <= 1 ) _parts = 2;
-            
-            int x = 0, y = Height/2;
-            int wid = Width - Padding.Left - Padding.Right - Padding2.Left -
-                Padding2.Right - 2 - 2*_handleWid;
-            
-            if ( LayoutDirection == Direction.Horizontal ) {
-                e.Graphics.DrawLine( p1, 1 + Padding.Left + Padding2.Left + _handleWid, y,
-                    1 + Padding.Left + Padding2.Left + _handleWid + wid, y );
-                
-                for ( int i = 0; i < _parts; i++ ) {
-                    x = 1 + _handleWid + Padding2.Left + Padding.Left + ( i * wid )/( _parts - 1 );
-                    e.Graphics.DrawLine( p1, x, y - 4, x, y + 4 );
-                }
-                
-                x = 1 + _handleWid + Padding.Left + Padding2.Left + ( ( _value - _minimum ) * wid )/( deltaV );
-                //e.Graphics.FillRectangle( new SolidBrush( _colorHandle ),
-                //    x - handleWid, y - handleHei, 2*handleWid, 2*handleHei );
-                
-                DrawHandle( e,
-                    new Rectangle( x - _handleWid, y - _handleHei, 2*_handleWid, 2*_handleHei ) );
-                
-            } else {
-                wid = Height - Padding2.Top - Padding2.Bottom - Padding.Top -
-                    Padding.Bottom - 1 - 2*_handleWid;
-                y = Width/2;
-                
-                e.Graphics.DrawLine( p1, y, Height - 1 - Padding.Bottom - Padding2.Bottom - _handleWid,
-                    y, Height - 1 - Padding.Bottom - Padding2.Bottom - _handleWid - wid );
-                
-                for ( int i = 0; i < _parts; i++ ) {
-                    x = Height - ( 1 + _handleWid + Padding.Bottom + Padding2.Bottom + ( i * wid )/( _parts - 1 ) );
-                    e.Graphics.DrawLine( p1, y - 4, x, y + 4, x );
-                }
-                
-                x = Height - ( 1 + _handleWid + Padding.Bottom + Padding2.Bottom + ( ( _value - _minimum ) * wid )/( deltaV ) );
-                
-                //e.Graphics.FillRectangle( new SolidBrush( _colorHandle ),
-                //    y - handleHei, x - handleWid, 2*handleHei, 2*handleWid );
-                
-                DrawHandle( e,
-                    new Rectangle( y - _handleHei, x - _handleWid, 2*_handleHei, 2*_handleWid ) );
-                
-            }
-            
-            
-        }
-        */
-
-
-
-/*
-void ZipBarMouseMove(object sender, MouseEventArgs e) {
-            if ( mouseDown ) {
-                int val = 0;
-                int deltaV = _maximum - _minimum;
-                int dv = 1;
-                int dmv = 0; // odległosć kursora od '_minimum' w pixelach
-                int wid = 1;
-                
-                if ( LayoutDirection == Direction.Horizontal ) {
-                    Point pos = PointToClient( Cursor.Position );
-                    wid = Width - Padding.Left - Padding.Right -
-                        Padding2.Left - Padding2.Right - 2 - 2*_handleWid;
-                    
-                    dmv = ( pos.X - Padding.Left - Padding2.Left - _handleWid );
-                } else {
-                    Point pos = PointToClient( Cursor.Position );
-                    
-                    int x = Width/2;
-                    wid = Height - Padding.Top - Padding.Bottom -
-                        Padding2.Top - Padding2.Bottom - 2 - 2*_handleWid;
-                    
-                    dmv = ( Height - pos.Y - Padding.Bottom - Padding2.Bottom - _handleWid );
-                }
-                
-                dv = wid/( _parts - 1 ); // szerokosć przedziału, w pixlach
-                
-                val = ( dmv * deltaV + _parts ) / wid + _minimum;
-                
-                if ( _fix2Nearby ) {
-                    val = dmv/dv;
-                    dmv = ( ( dmv + dv/2 - val )/dv)*dv;
-                    val = dmv/dv;
-                    
-                    val = ( val * deltaV )/( _parts - 1 ) + _minimum;
-                }
-                
-                Value = val;
-                
-                OnValueChanged( EventArgs.Empty );
-            }
-        }
-        */

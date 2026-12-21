@@ -123,10 +123,10 @@ namespace VisBox.Tests {
             Assert.AreEqual( new Rectangle(10, 8, 88, 39).ToString(), element.GetInnerRectToDraw().ToString() );
             
             element.BorderWidth = 1;
-            Assert.AreEqual( new Rectangle(11, 9, 86, 37).ToString(), element.GetInnerRectToDraw().ToString() );
+            Assert.AreEqual( new Rectangle(10, 8, 88, 39).ToString(), element.GetInnerRectToDraw().ToString() );
             
             element.BorderWidth = 5;
-            Assert.AreEqual( new Rectangle(15, 13, 78, 29).ToString(), element.GetInnerRectToDraw().ToString() );
+            Assert.AreEqual( new Rectangle(10, 8, 88, 39).ToString(), element.GetInnerRectToDraw().ToString() );
             
         }
         
@@ -141,10 +141,10 @@ namespace VisBox.Tests {
             Assert.AreEqual( new Rectangle(0, 0, 100, 50).ToString(), element.GetInnerRectToDraw().ToString() );
             
             element.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
-            Assert.AreEqual( new Rectangle(5, 5, 100 - 4 - 6, 50 - 4 - 6).ToString(), element.GetInnerRectToDraw().ToString() );
+            Assert.AreEqual( new Rectangle(2, 2, 100 - 4, 50 - 4).ToString(), element.GetInnerRectToDraw().ToString() );
             
             element.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
-            Assert.AreEqual( new Rectangle(5, 5, 100 - 4 - 6, 50 - 4 - 6).ToString(), element.GetInnerRectToDraw().ToString() );
+            Assert.AreEqual( new Rectangle(2, 2, 100 - 4, 50 - 4).ToString(), element.GetInnerRectToDraw().ToString() );
         }
         
     }

@@ -14,25 +14,20 @@ namespace VisBox {
 		
 		System.Collections.Generic.List<PushButton> _buttons = new System.Collections.Generic.List<PushButton>();
 		
-		public PushButtonManager() {
-			
-		}
+		public PushButtonManager() { }
 		
 		public void AddButton( PushButton pBtn ) {
 			int id = -1;
 			try { id = _buttons.FindIndex( x => x == pBtn ); } catch {}
 			
-			if( id == -1 ) _buttons.Add( pBtn );
+			if ( id == -1 ) { _buttons.Add( pBtn ); }
 		}
 		
 		public void OneElementChanged( PushButton pBtn ) {
 			bool btnState = pBtn.State;
 			
-			foreach( PushButton btn in _buttons )
-				btn.State = false;
-			
+			foreach ( PushButton btn in _buttons ) { btn.State = false; }
 			pBtn.State = !btnState;
-			
 		}
 		
 	}

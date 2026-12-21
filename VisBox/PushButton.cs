@@ -14,18 +14,15 @@ using System.Windows.Forms;
 
 namespace VisBox {
 	
-	[DefaultEvent("StateChanged")]
-	
+	[DefaultEvent("StateChanged")]	
 	/// <summary>
 	/// Description of PushButton.
 	/// </summary>
 	public partial class PushButton : VisElement {
-		
-		
-		Color cUpZew1;
-		Color cDownZew1;
-		Color cUpWew1;
-		Color cDownWew1;
+		Color cUpOutter1;
+		Color cDownOutter1;
+		Color cUpInner1;
+		Color cDownInner1;
 		
 		private Shape _shape = Shape.Rectangle;
 		[DefaultValue(typeof(Shape), "Rectangle")]
@@ -48,23 +45,21 @@ namespace VisBox {
 			set { _colorBtn = value; }
 		}
 		
-		
 		protected override void stateChanged(){
-			cUpZew1 = cUpOutter;
-			cDownZew1 = cDownOutter;
-			cUpWew1 = cUpInner;
-			cDownWew1 = cDownInner;
+			cUpOutter1 = cUpOutter;
+			cDownOutter1 = cDownOutter;
+			cUpInner1 = cUpInner;
+			cDownInner1 = cDownInner;
 			
-			if( _state ) {
-				cUpZew1 = cDownOutter;
-				cDownZew1 = cUpOutter;
-				cUpWew1 = cDownInner;
-				cDownWew1 = cUpInner;	
+			if ( _state ) {
+				cUpOutter1 = cDownOutter;
+				cDownOutter1 = cUpOutter;
+				cUpInner1 = cDownInner;
+				cDownInner1 = cUpInner;	
 			}
 			
 			OnStateChanged( EventArgs.Empty );
 		}
-		
 		
 		private PushButtonManager _pBtnManager = null;
 		[DefaultValue(typeof(PushButtonManager), "null")]
@@ -73,34 +68,29 @@ namespace VisBox {
 			set { _pBtnManager = value; _pBtnManager.AddButton( this ); }
 		}
 		
-		
-		
-		
 		public PushButton() {
 			InitializeComponent();
-			cUpZew1 = cUpOutter;
-			cDownZew1 = cDownOutter;
-			cUpWew1 = cUpInner;
-			cDownWew1 = cDownInner;
+			cUpOutter1 = cUpOutter;
+			cDownOutter1 = cDownOutter;
+			cUpInner1 = cUpInner;
+			cDownInner1 = cDownInner;
 			
-			if( _state ) {
-				cUpZew1 = cDownOutter;
-				cDownZew1 = cUpOutter;
-				cUpWew1 = cDownInner;
-				cDownWew1 = cUpInner;	
+			if ( _state ) {
+				cUpOutter1 = cDownOutter;
+				cDownOutter1 = cUpOutter;
+				cUpInner1 = cDownInner;
+				cDownInner1 = cUpInner;	
 			}
 		}
-		
 		
 		private delegate void drawFunc( Brush b, Rectangle r );
 		private event drawFunc DrawFunc;
 		
 		void PushButtonPaint(object sender, PaintEventArgs e) {
-			
 			Rectangle r1 = GetInnerRectToDraw();
 			Rectangle rect = r1;
 			
-			if( _shape == Shape.Rectangle ) {
+			if ( _shape == Shape.Rectangle ) {
 				e.Graphics.SmoothingMode = SmoothingMode.None;
 				e.Graphics.DrawRectangle( new Pen( _colorBorder, _borderWidth ), r1 );
 				
@@ -112,7 +102,6 @@ namespace VisBox {
 				r1.X -= (int)( _borderWidth / 2 );
 				r1.Y -= (int)( _borderWidth / 2 );
 				
-				
 				e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 				e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), r1 );
 				
@@ -120,24 +109,24 @@ namespace VisBox {
 			}
 			
 			/* Common code for any shape */
-			DrawFunc( new SolidBrush( cUpZew1 ), r1 );
+			DrawFunc( new SolidBrush( cUpOutter1 ), r1 );
 			
 			r1.Width -= 1;
 			r1.Height -= 1;
 			
-			DrawFunc( new SolidBrush( cDownZew1 ), r1 );
+			DrawFunc( new SolidBrush( cDownOutter1 ), r1 );
 			
 			r1.X += 1;
 			r1.Y += 1;
 			r1.Width -= 1;
 			r1.Height -= 1;
 			
-			DrawFunc( new SolidBrush( cUpWew1 ), r1 );
+			DrawFunc( new SolidBrush( cUpInner1 ), r1 );
 			
 			r1.Width -= 1;
 			r1.Height -= 1;
 			
-			DrawFunc( new SolidBrush( cDownWew1 ), r1 );
+			DrawFunc( new SolidBrush( cDownInner1 ), r1 );
 			
 			r1.X += 1;
 			r1.Y += 1;
@@ -153,7 +142,7 @@ namespace VisBox {
 			if ( _state ) {
 			    int deltaX = 2;
 			    int deltaY = 2;
-			    switch (_shape) {
+			    switch ( _shape ) {
 		            case Shape.Rectangle: deltaX = 2; deltaY = 2; break;
                     case Shape.Ellipse  : deltaX = 1; deltaY = 2; break;
                     default             : deltaX = 0; deltaY = 0; break;
@@ -173,13 +162,10 @@ namespace VisBox {
 		
 		void PushButtonMouseDown(object sender, MouseEventArgs e) {
 			try {
-				if( _pBtnManager != null ) _pBtnManager.OneElementChanged( this );
-				else Toggle();
+		        if ( _pBtnManager != null ) { _pBtnManager.OneElementChanged( this ); }
+		        else { Toggle(); }
 			} catch {}
 		}
-		
-		
-		
 		
 	}
 }

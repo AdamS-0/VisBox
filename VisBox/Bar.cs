@@ -51,30 +51,41 @@ namespace VisBox {
 		public Bar() {
 			InitializeComponent();
 		}
-		
-		void BarPaint(object sender, PaintEventArgs e) {
-			Rectangle rectDrawFull = GetInnerRectToDraw();
-			Rectangle rectDrawBorder = rectDrawFull;
-			rectDrawFull.X += (int)_borderWidth;
-			rectDrawFull.Y += (int)_borderWidth;
-			rectDrawFull.Width -= (int)( 2*_borderWidth );
-			rectDrawFull.Height -= (int)( 2*_borderWidth );
+        
+        protected override void redrawStaticBackground( ref Graphics gr ) {
+            base.redrawStaticBackground( ref gr );
+            Rectangle rectDrawFull = GetInnerRectToDraw();
+            Rectangle rectDrawBorder = rectDrawFull;
+            rectDrawFull.X += (int)_borderWidth;
+            rectDrawFull.Y += (int)_borderWidth;
+            rectDrawFull.Width -= (int)( 2*_borderWidth );
+            rectDrawFull.Height -= (int)( 2*_borderWidth );
             
-			Rectangle rectDraw2Value = rectDrawFull;
-			rectDraw2Value.Width = (int)( _value*(float)( rectDrawFull.Width ) );
-			
-			int round2 = _borderRound;
-			
-			if( rectDraw2Value.Width <= _borderRound ){
-				round2 = rectDraw2Value.Width/2;
-				rectDraw2Value.Height -= 2*round2;
-				rectDraw2Value.Y += round2;
-			}
-			
-			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorBorder ), rectDrawBorder, _borderRound );
-			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorBack ), rectDrawFull, _borderRound );
-			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorFill ), rectDraw2Value, round2 );
-		}
+            gr.FillRoundedRectangle( new SolidBrush( _colorBorder ), rectDrawBorder, _borderRound );
+            gr.FillRoundedRectangle( new SolidBrush( _colorBack ), rectDrawFull, _borderRound );
+        }
+        
+        protected override void redrawDynamic( ref Graphics gr ) {
+            base.redrawDynamic( ref gr );
+            Rectangle rectDrawFull = GetInnerRectToDraw();
+            Rectangle rectDrawBorder = rectDrawFull;
+            rectDrawFull.X += (int)_borderWidth;
+            rectDrawFull.Y += (int)_borderWidth;
+            rectDrawFull.Width -= (int)( 2*_borderWidth );
+            rectDrawFull.Height -= (int)( 2*_borderWidth );
+            
+            Rectangle rectDraw2Value = rectDrawFull;
+            rectDraw2Value.Width = (int)( _value*(float)( rectDrawFull.Width ) );
+            int round2 = _borderRound;
+            
+            if( rectDraw2Value.Width <= _borderRound ){
+                round2 = rectDraw2Value.Width/2;
+                rectDraw2Value.Height -= 2*round2;
+                rectDraw2Value.Y += round2;
+            }
+            
+            gr.FillRoundedRectangle( new SolidBrush( _colorFill ), rectDraw2Value, round2 );
+        }
 		
 	}
 	

@@ -73,7 +73,7 @@ namespace VisBox {
         public TreeDetailsView() {
             InitializeComponent();
             this.ResizeDelay = 300;
-            this.ResizeDelayEnabled = true;
+            this._resizeDelayEnabled = true;
             
             _strFormatNodes.LineAlignment   = StringAlignment.Center;
             _strFormatNodes.Trimming        = StringTrimming.EllipsisCharacter;

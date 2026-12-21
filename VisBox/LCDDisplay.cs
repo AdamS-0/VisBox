@@ -12,14 +12,11 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace VisBox
-{
+namespace VisBox {
 	/// <summary>
 	/// Description of LCDDisplay.
 	/// </summary>
-	public partial class LCDDisplay : VisElement
-	{
-		
+	public partial class LCDDisplay : VisElement {
 		protected Color _blockColorOn = Color.FromArgb(30, 63, 48);
 		[DefaultValue(typeof(Color), "30; 63; 48")]
 		public Color BlockColorOn {
@@ -34,14 +31,12 @@ namespace VisBox
 			set { _blockColorOff = value; }
 		}
 		
-		
 		protected Color _background = Color.FromArgb(135, 173, 52);
 		[DefaultValue(typeof(Color), "135; 173; 52")]
 		public Color Background {
 			get { return _background; }
 			set { _background = value; }
 		}
-		
 		
 		protected int _cols = 8;
 		public int Cols { get { return _cols; } set { _cols = value; updateArray(); } }
@@ -57,9 +52,7 @@ namespace VisBox
 			gr.Dispose();
 			
 			clearOnResize();
-//			Invalidate();
 		}
-		
 		
 		private string _text = "";
 		
@@ -73,96 +66,80 @@ namespace VisBox
 			set { _text = value; Clear(); Print( _text ); }
 		}
 		
-		
-		
 		char _emptyChar = (char)255;
-		
-		
 		Bitmap bckGrndBmp;
-		
 		List<string> _array = new List<string>();
 		List<string> _arrayLast = new List<string>();
-		
 		byte px = 0, py = 0;
 		
-		
 		public void SetCursor( byte x, byte y ) { px = x; y = py; }
-		
 		
 		public void Clear() {
 			updateArray();
 			
-			for( int i = 0; i <_rows; i++ ) {
+			for ( int i = 0; i <_rows; i++ ) {
 				char[] str = _array[i].ToCharArray();
-				for( int j = 0; j < _cols; j++ ) str[j] = ' ';
+				for ( int j = 0; j < _cols; j++ ) { str[j] = ' '; }
 				_array[i] = new string( str );
 			}
 			px = 0; py = 0;
 		}
 		
-		
 		private void clearOnResize() {
-			if( _arrayLast.Count < _rows ) {
-				while( _arrayLast.Count < _rows ) _arrayLast.Add( new string( _emptyChar, _cols ) );
+			if ( _arrayLast.Count < _rows ) {
+				while ( _arrayLast.Count < _rows ) { _arrayLast.Add( new string( _emptyChar, _cols ) ); }
 			}
 			
-			for( int j = 0; j < _rows; j++ ) {
+			for ( int j = 0; j < _rows; j++ ) {
 				_arrayLast[j] = new string( (char)255, _cols );
-				if( _array[j].Length < _cols )
+				if( _array[j].Length < _cols ) {
 					_array[j] += new string( ' ', _cols - _array[j].Length );
+				}
 			}
 		}
-		
-		
-		
 		
 		public void Print( string strIn ) {
 			updateArray();
-		
 			string[] lines = strIn.Split( '\n' );
-			
-			for( int j = 0; j < lines.Length; j++ ) {
+			for ( int j = 0; j < lines.Length; j++ ) {
 				string line = lines[j];
 				char[] str = _array[py].ToCharArray();
 				
-				for( int lid = 0; px < str.Length && px < _cols && lid < line.Length; px++, lid++ )
+				for ( int lid = 0;
+					 ( px < str.Length ) &&
+					 ( px < _cols ) &&
+					 ( lid < line.Length );
+					 px++, lid++ )
+				{
 					str[px] = line[lid];
+				}
 				
 				_array[j] = new string( str );
-				
-				if( j + 1 < lines.Length ) { py++; px = 0; }// if there is another line
+				if ( j + 1 < lines.Length ) { py++; px = 0; }// if there is another line
 			}
-			
 			Invalidate();
 		}
 		
-		
-		
-		
-		
 		void updateArray() {
-			if( _array.Count < _rows ) {
-				while( _array.Count < _rows ) _array.Add( new string( ' ', _cols ) );
-				while( _arrayLast.Count < _rows ) _arrayLast.Add( new string( _emptyChar, _cols ) );
+			if ( _array.Count < _rows ) {
+				while ( _array.Count < _rows ) { _array.Add( new string( ' ', _cols ) ); }
+					while ( _arrayLast.Count < _rows ) { _arrayLast.Add( new string( _emptyChar, _cols ) ); }
 			}
 			
-			for( int j = 0; j < _rows; j++ ) {
-				if( _array[j].Length < _cols ) _array[j] += new string( ' ', _cols - _array[j].Length );
-				if( _arrayLast[j].Length < _cols )
+			for ( int j = 0; j < _rows; j++ ) {
+			if ( _array[j].Length < _cols ) { _array[j] += new string( ' ', _cols - _array[j].Length ); }
+				if ( _arrayLast[j].Length < _cols ) {
 					_arrayLast[j] += new string( _emptyChar, _cols - _arrayLast[j].Length );
+				}
 			}
 		}
-		
 		
 		protected int GetChar(string str, int x, int y) {
 			byte ret = 32;
 			int id = y * _cols + x;
-			
-			if (id < str.Length) ret = (byte)str[id];
-			
+			if ( id < str.Length ) ret = (byte)str[id];
 			return ret;
 		}
-		
 		
 		public LCDDisplay() {
 			InitializeComponent();
@@ -171,51 +148,39 @@ namespace VisBox
 			Graphics gr = Graphics.FromImage( bckGrndBmp );
 			gr.Clear( _background );
 			gr.Dispose();
-			
 			updateArray();
 		}
-		
 		
 		private void LCD_TextChanged(object sender, EventArgs e) {
 			this.Refresh();
 		}
 		
-		
 		void LCDDisplayPaint(object sender, PaintEventArgs e) {
-			
 			Rectangle r1 = GetInnerRectToDraw();
-			PointF relCent = new PointF(10, 10); //r1.X + r1.Width/2, r1.Y + r1.Height/2 
-			
+			PointF relCent = new PointF(10, 10);
 			float dx = 6*LCD5x8Char.blockSize + 5*LCD5x8Char.space;
 			float dy = 9*LCD5x8Char.blockSize + 8*LCD5x8Char.space;
-			
-			
 			Graphics gr = Graphics.FromImage( bckGrndBmp );
 			
-//			gr.Clear( _background );
-			
 			// fill array with missing rows
-			if( _array.Count < _rows ) {
-				while( _array.Count < _rows ) _array.Add( new string( ' ', _cols ) );
-				while( _arrayLast.Count < _rows ) _arrayLast.Add( new string( _emptyChar, _cols ) );
+			if ( _array.Count < _rows ) {
+				while ( _array.Count < _rows ) { _array.Add( new string( ' ', _cols ) ); }
+				while ( _arrayLast.Count < _rows ) { _arrayLast.Add( new string( _emptyChar, _cols ) ); }
 			}
 			
-			for( int j = 0; j < _rows; j++ ) {
+			for ( int j = 0; j < _rows; j++ ) {
 				
 				// fill rows with missing spaces
-				if( _array[j].Length < _cols ) _array[j] += new string( ' ', _cols - _array[j].Length );
-				if( _arrayLast[j].Length < _cols )
+				if ( _array[j].Length < _cols ) { _array[j] += new string( ' ', _cols - _array[j].Length ); }
+				if ( _arrayLast[j].Length < _cols ) {
 					_arrayLast[j] += new string( _emptyChar, _cols - _arrayLast[j].Length );
-				
+				}
 				
 				// if j-th row without changes, just skip it
-				if( _array[j] == _arrayLast[j] ) continue;
-				
-				
-				for( int i = 0; i < _cols; i++ ) {
-					
-					if( i < _arrayLast[j].Length ) {
-						if( _array[j][i] == _arrayLast[j][i] ) continue;
+				if ( _array[j] == _arrayLast[j] ) { continue; }
+				for ( int i = 0; i < _cols; i++ ) {
+					if ( i < _arrayLast[j].Length ) {
+						if ( _array[j][i] == _arrayLast[j][i] ) { continue; }
 					}
 					
 					// here were detected some changes, so we have to update (repaint) this char
@@ -224,31 +189,26 @@ namespace VisBox
 					try {
     					if ( charId >= 32 ) {
     						charId -= 32;
-    						for( int k = 0; k < 5; k++ ) curByte[k] = _chars[ charId, k ];
+    						for ( int k = 0; k < 5; k++ ) { curByte[k] = _chars[ charId, k ]; }
     					} else if ( charId < 8 ) {
-    						for( int k = 0; k < 5; k++ ) curByte[k] = _customChars[ charId, k ];
+							for ( int k = 0; k < 5; k++ ) { curByte[k] = _customChars[ charId, k ]; }
     					}
 					} catch {
-					    for( int k = 0; k < 5; k++ ) curByte[k] = _chars[ 0, k ];
+						for ( int k = 0; k < 5; k++ ) { curByte[k] = _chars[ 0, k ]; }
 					}
 					
 					LCD5x8Char.Draw(gr, curByte,
 						new PointF( relCent.X + dx*i, relCent.Y + dy*j ), _blockColorOn, _blockColorOff);
 					
 				}
-				
 				_arrayLast[j] = _array[j];
 			}
-			
 			gr.Dispose();
-			
 			BackgroundImage = bckGrndBmp;
 			
-			
 			//	
-			if( bckGrndBmp != null && FlatStyle != VisFlatStyle.Flat ) {
+			if ( bckGrndBmp != null && FlatStyle != VisFlatStyle.Flat ) {
 				Bitmap myBitmap = (Bitmap)bckGrndBmp;
-				
 				Rectangle r2 = new Rectangle( Padding.Left, Padding.Top,
 					Width - Padding.Left - Padding.Right + 1, Height - Padding.Bottom - Padding.Top + 1 );
 				
@@ -264,41 +224,7 @@ namespace VisBox
 			} else {
 				e.Graphics.DrawImage( bckGrndBmp, 0, 0 );
 			}
-			
-			
-			
-			/*
-			Rectangle r1 = GetInnerSpace();
-			
-			PointF relCent = new PointF(10, 10); //r1.X + r1.Width/2, r1.Y + r1.Height/2 
-			
-			e.Graphics.FillRectangle(new SolidBrush(_background), r1); //_background
-			
-			float dx = 6*LCD5x8Char.blockSize + 5*LCD5x8Char.space;
-			float dy = 9*LCD5x8Char.blockSize + 8*LCD5x8Char.space;
-			
-			for( int j = 0; j < _rows; j++ ) {
-				for( int i = 0; i < _cols; i++ ) {
-					byte[] curByte =  new byte[5];
-					int charId = GetChar(Text, i, j);
-					
-					if ( charId >= 32 ) {
-						charId -= 32;
-						for( int k = 0; k < 5; k++ ) curByte[k] = _chars[ charId, k ];
-					} else if ( charId < 8 ) {
-						for( int k = 0; k < 5; k++ ) curByte[k] = _customChars[ charId, k ];
-					}
-					
-					LCD5x8Char.Draw(e.Graphics, curByte,
-						new PointF( relCent.X + dx*i, relCent.Y + dy*j ), _blockColorOn, _blockColorOff);
-				}
-			}
-			*/
-			
-			
 		}
-		
-		
 		
 		/// <summary>
 		/// Sets id'th character as given pattern (array of bytes, [rowsXcols] 8x5 or 5x8)
@@ -307,25 +233,19 @@ namespace VisBox
 		/// <param name="custChar">Array with custom character</param>
 		/// <param name="n">Size of custChar array, or number of rows (default)</param>
 		public void SetCustomCharacter( byte id, byte[] custChar, byte n = 8 ) {
-			
-			if( n == 8 ) { // 8 bytes
-				for( byte j = 0; j < 5; j++ ) _customChars[id, j] = 0;
-				
-				for( byte i = 0; i < 8; i++ ) {
+			if ( n == 8 ) { // 8 bytes
+				for ( byte j = 0; j < 5; j++ ) { _customChars[id, j] = 0; }
+				for ( byte i = 0; i < 8; i++ ) {
 					byte curByte = custChar[i];
-					for( byte j = 0; j < 5; j++ ) {
+					for ( byte j = 0; j < 5; j++ ) {
 						byte curBit = (byte)( curByte & ( 0x1 << j ) );
 						_customChars[id, 4 - j] |= (byte)( ( ( (byte)curByte >> j ) & 0x1 ) << i );
 					}
 				}
-				
 			} else if ( n == 5 ) {	// 5 bytes
-				for( byte i = 0; i < 5; i++ )
-					_customChars[id, i] = custChar[i];
+				for ( byte i = 0; i < 5; i++ ) { _customChars[id, i] = custChar[i]; }
 			}
-			
 		}
-		
 		
 		public byte[,] _customChars = {
 			{ 0x08, 0x08, 0x2A, 0x1C, 0x08 }, // ->
@@ -338,7 +258,7 @@ namespace VisBox
 			{ 0x00, 0x00, 0x00, 0x00, 0x00 }, // 
 		};
 		
-		static byte[,] _chars = {
+		static readonly byte[,] _chars = {
 			{ 0x00, 0x00, 0x00, 0x00, 0x00 }, // space
 			{ 0x00, 0x00, 0x4F, 0x00, 0x00 }, // !
 			{ 0x00, 0x07, 0x00, 0x07, 0x00 }, // "
@@ -437,44 +357,5 @@ namespace VisBox
 			{ 0x08, 0x1C, 0x2A, 0x08, 0x08 }, // <-
 			{ 0xFF, 0xFF, 0xFF, 0xFF, 0xFF } // full block
 		};
-		
-		
-		
 	}
 }
-
-
-
-/*
-		void LCDDisplayPaint(object sender, PaintEventArgs e)
-		{
-			
-			Rectangle r1 = GetInnerSpace();
-			
-			PointF relCent = new PointF(10, 10); //r1.X + r1.Width/2, r1.Y + r1.Height/2 
-			
-			e.Graphics.FillRectangle(new SolidBrush(_background), r1); //_background
-			
-			float dx = 6*LCD5x8Char.blockSize + 5*LCD5x8Char.space;
-			float dy = 9*LCD5x8Char.blockSize + 8*LCD5x8Char.space;
-			
-			for( int j = 0; j < _rows; j++ ) {
-				for( int i = 0; i < _cols; i++ ) {
-					byte[] curByte =  new byte[5];
-					int charId = GetChar(Text, i, j);
-					
-					if ( charId >= 32 ) {
-						charId -= 32;
-						for( int k = 0; k < 5; k++ ) curByte[k] = _chars[ charId, k ];
-					} else if ( charId < 8 ) {
-						for( int k = 0; k < 5; k++ ) curByte[k] = _customChars[ charId, k ];
-					}
-					
-					LCD5x8Char.Draw(e.Graphics, curByte,
-						new PointF( relCent.X + dx*i, relCent.Y + dy*j ), _blockColorOn, _blockColorOff);
-				}
-			}
-			
-			
-		}
- */

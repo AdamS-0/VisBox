@@ -42,7 +42,6 @@ namespace VisBox
 			// 
 			this.Name = "Lamp";
 			this.Size = new System.Drawing.Size(24, 24);
-			this.Paint += new System.Windows.Forms.PaintEventHandler(this.LampPaint);
 			this.ResumeLayout(false);
 
 		}

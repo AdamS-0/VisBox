@@ -56,69 +56,146 @@ namespace VisBox {
 		}
 		
 		void ControlKnobPaint(object sender, PaintEventArgs e) {
-		    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+//		    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+//            Rectangle rectInner = GetInnerRectToDraw();
+//            Graphics gr = e.Graphics;
+//            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+//            
+//			rectToDraw.Width += -1 + (int)( _borderWidth );
+//			rectToDraw.Height += -1 + (int)( _borderWidth );
+//			
+//			rectToDraw.X -= (int)( _borderWidth / 2 );
+//			rectToDraw.Y -= (int)( _borderWidth / 2 );
+//			
+//			e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+//			e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), rectToDraw );
+//			
+//			e.Graphics.FillEllipse( new SolidBrush( cUpZew1 ), rectToDraw );
+//			
+//			rectToDraw.Width -= 1;
+//			rectToDraw.Height -= 1;
+//			
+//			e.Graphics.FillEllipse( new SolidBrush( cDownZew1 ), rectToDraw );
+//			
+//			rectToDraw.X += 1;
+//			rectToDraw.Y += 1;
+//			rectToDraw.Width -= 1;
+//			rectToDraw.Height -= 1;
+//			
+//			e.Graphics.FillEllipse( new SolidBrush( cUpWew1 ), rectToDraw );
+//			
+//			rectToDraw.Width -= 1;
+//			rectToDraw.Height -= 1;
+//			
+//			e.Graphics.FillEllipse( new SolidBrush( cDownWew1 ), rectToDraw );
+//			
+//			rectToDraw.X += 1;
+//			rectToDraw.Y += 1;
+//			rectToDraw.Width -= 1;
+//			rectToDraw.Height -= 1;
+//			
+//			e.Graphics.FillEllipse( new SolidBrush( BackColor ), rectToDraw );
+//			
+//			PointF relCenter = new PointF( rectToDraw.X + rectToDraw.Width/2, rectToDraw.Y + rectToDraw.Height/2 );
+//			PointF Radius = new PointF(0, 0);
+//			PointF radius = new PointF(0, 0);
+//			
+//			float R = rectToDraw.Height/2;
+//			float a = (float)rectToDraw.Width/( 2*R );
+//			float dr = 0.5f;
+//			
+//			float angle = ( _value + _offset )*2*(float)Math.PI;
+//			
+//			Radius.X = a*R*(float)Math.Cos( angle );
+//			radius.X = dr*Radius.X;
+//			
+//			Radius.Y = R*(float)Math.Sin( angle );
+//			radius.Y = dr*Radius.Y;
+//			
+//			Radius.X += relCenter.X;				radius.X += relCenter.X;
+//			Radius.Y = relCenter.Y + Radius.Y;		radius.Y = relCenter.Y + radius.Y;
+//			
+//			e.Graphics.DrawLine( new Pen( _colorPointer ), radius, Radius );
+//			
+//			DrawTextOn(ref gr, rectInner);
+		}
+		
+		
+        protected override void redrawStaticBackground( ref Graphics gr ) {
+            base.redrawStaticBackground( ref gr );
+            gr.SmoothingMode = SmoothingMode.AntiAlias;
             Rectangle rectInner = GetInnerRectToDraw();
-            Graphics gr = e.Graphics;
             Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
             
-			rectToDraw.Width += -1 + (int)( _borderWidth );
-			rectToDraw.Height += -1 + (int)( _borderWidth );
-			
-			rectToDraw.X -= (int)( _borderWidth / 2 );
-			rectToDraw.Y -= (int)( _borderWidth / 2 );
-			
-			e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-			e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), rectToDraw );
-			
-			e.Graphics.FillEllipse( new SolidBrush( cUpZew1 ), rectToDraw );
-			
-			rectToDraw.Width -= 1;
-			rectToDraw.Height -= 1;
-			
-			e.Graphics.FillEllipse( new SolidBrush( cDownZew1 ), rectToDraw );
-			
-			rectToDraw.X += 1;
-			rectToDraw.Y += 1;
-			rectToDraw.Width -= 1;
-			rectToDraw.Height -= 1;
-			
-			e.Graphics.FillEllipse( new SolidBrush( cUpWew1 ), rectToDraw );
-			
-			rectToDraw.Width -= 1;
-			rectToDraw.Height -= 1;
-			
-			e.Graphics.FillEllipse( new SolidBrush( cDownWew1 ), rectToDraw );
-			
-			rectToDraw.X += 1;
-			rectToDraw.Y += 1;
-			rectToDraw.Width -= 1;
-			rectToDraw.Height -= 1;
-			
-			e.Graphics.FillEllipse( new SolidBrush( BackColor ), rectToDraw );
-			
-			PointF relCenter = new PointF( rectToDraw.X + rectToDraw.Width/2, rectToDraw.Y + rectToDraw.Height/2 );
-			PointF Radius = new PointF(0, 0);
-			PointF radius = new PointF(0, 0);
-			
-			float R = rectToDraw.Height/2;
-			float a = (float)rectToDraw.Width/( 2*R );
-			float dr = 0.5f;
-			
-			float angle = ( _value + _offset )*2*(float)Math.PI;
-			
-			Radius.X = a*R*(float)Math.Cos( angle );
-			radius.X = dr*Radius.X;
-			
-			Radius.Y = R*(float)Math.Sin( angle );
-			radius.Y = dr*Radius.Y;
-			
-			Radius.X += relCenter.X;				radius.X += relCenter.X;
-			Radius.Y = relCenter.Y + Radius.Y;		radius.Y = relCenter.Y + radius.Y;
-			
-			e.Graphics.DrawLine( new Pen( _colorPointer ), radius, Radius );
-			
-			DrawTextOn(ref gr, rectInner);
-		}
+            rectToDraw.Width += -1 + (int)( _borderWidth );
+            rectToDraw.Height += -1 + (int)( _borderWidth );
+            
+            rectToDraw.X -= (int)( _borderWidth / 2 );
+            rectToDraw.Y -= (int)( _borderWidth / 2 );
+            
+            gr.DrawEllipse( new Pen( _colorBorder, _borderWidth ), rectToDraw );
+            gr.FillEllipse( new SolidBrush( cUpZew1 ), rectToDraw );
+            
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 1;
+            
+            gr.FillEllipse( new SolidBrush( cDownZew1 ), rectToDraw );
+            
+            rectToDraw.X += 1;
+            rectToDraw.Y += 1;
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 1;
+            
+            gr.FillEllipse( new SolidBrush( cUpWew1 ), rectToDraw );
+            
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 1;
+            
+            gr.FillEllipse( new SolidBrush( cDownWew1 ), rectToDraw );
+            
+            rectToDraw.X += 1;
+            rectToDraw.Y += 1;
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 1;
+            
+            gr.FillEllipse( new SolidBrush( BackColor ), rectToDraw );
+        }
+        
+        protected override void redrawDynamic( ref Graphics gr ) {
+            base.redrawDynamic( ref gr );
+            gr.SmoothingMode = SmoothingMode.AntiAlias;
+            Rectangle rectInner = GetInnerRectToDraw();
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+            
+            rectToDraw.Width += -5 + (int)( _borderWidth );
+            rectToDraw.Height += -5 + (int)( _borderWidth );
+            
+            rectToDraw.X += 2 - (int)( _borderWidth / 2 );
+            rectToDraw.Y += 2 - (int)( _borderWidth / 2 );
+            
+            PointF relCenter = new PointF( rectToDraw.X + rectToDraw.Width/2, rectToDraw.Y + rectToDraw.Height/2 );
+            PointF Radius = new PointF(0, 0);
+            PointF radius = new PointF(0, 0);
+            
+            float R = rectToDraw.Height/2;
+            float a = (float)rectToDraw.Width/( 2*R );
+            const float dr = 0.5f;
+            
+            float angle = ( _value + _offset )*2*(float)Math.PI;
+            
+            Radius.X = a*R*(float)Math.Cos( angle );
+            radius.X = dr*Radius.X;
+            
+            Radius.Y = R*(float)Math.Sin( angle );
+            radius.Y = dr*Radius.Y;
+            
+            Radius.X += relCenter.X;                radius.X += relCenter.X;
+            Radius.Y = relCenter.Y + Radius.Y;        radius.Y = relCenter.Y + radius.Y;
+            
+            gr.DrawLine( new Pen( _colorPointer ), radius, Radius );
+            
+            DrawTextOn(ref gr, rectInner);
+        }
 		
 		private void MouseWheelHandler(object sender, System.Windows.Forms.MouseEventArgs e) {
 			MouseWheeled(e.Delta);

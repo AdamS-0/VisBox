@@ -44,7 +44,6 @@ namespace VisBox
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.Name = "AnalogMeter";
 			this.Size = new System.Drawing.Size(144, 92);
-			this.Paint += new System.Windows.Forms.PaintEventHandler(this.AnalogMeterPaint);
 			this.ResumeLayout(false);
 
 		}

@@ -59,34 +59,34 @@ namespace VisBox {
 			PointF[] darkPart = new PointF[5];
 			PointF[] whiteLine = new PointF[2];
 			
-			if( _state ) {
-				for( int i = 0; i < _partFull.Length; i++ ) {
+			if ( _state ) {
+				for ( int i = 0; i < _partFull.Length; i++ ) {
 					_pointsUpBase[i] = _partFull[i];
 					_pointsDownBase[i] = _partUp[i];
 					_pointsUpBase[i].Y *= -1;
 				}
 			} else {
-				for( int i = 0; i < _partFull.Length; i++ ) {
+				for ( int i = 0; i < _partFull.Length; i++ ) {
 					_pointsUpBase[i] = _partUp[i];
 					_pointsDownBase[i] = _partFull[i];
 					_pointsUpBase[i].Y *= -1;
 				}
 			}
 			
-			for( int i = 0; i < _pointsUpBase.Length; i++ ) {
+			for ( int i = 0; i < _pointsUpBase.Length; i++ ) {
 				_pointsUp[i].X = relCenter.X + _pointsUpBase[i].X*rectToDraw.Width;
 				_pointsUp[i].Y = relCenter.Y + _pointsUpBase[i].Y*rectToDraw.Height;
 				_pointsDown[i].X = relCenter.X + _pointsDownBase[i].X*rectToDraw.Width;
 				_pointsDown[i].Y = relCenter.Y + _pointsDownBase[i].Y*rectToDraw.Height;
 			}
 			
-			for( int i = 0; i < darkPart.Length; i++ ){
+			for ( int i = 0; i < darkPart.Length; i++ ){
 				darkPart[i] = new PointF( _partDark[i].X, _partDark[i].Y );
 				darkPart[i].X = relCenter.X + darkPart[i].X*rectToDraw.Width;
 				darkPart[i].Y = relCenter.Y + darkPart[i].Y*rectToDraw.Height;
 			}
 			
-			for( int i = 0; i < _whiteLine.Length; i++ ) {
+			for ( int i = 0; i < _whiteLine.Length; i++ ) {
 				whiteLine[i] = new PointF( _whiteLine[i].X, _whiteLine[i].Y );
 				whiteLine[i].X = relCenter.X + whiteLine[i].X*rectToDraw.Width;
 				whiteLine[i].Y = relCenter.Y + whiteLine[i].Y*rectToDraw.Height;
@@ -100,9 +100,5 @@ namespace VisBox {
 			e.Graphics.FillPolygon( new SolidBrush( _ColorStateZero[ _state ? 1 : 0 ] ), _pointsDown );
 			DrawTextOn(ref gr, rectInner);
 		}
-		
-		
-		
-		
 	}
 }

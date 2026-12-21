@@ -43,7 +43,6 @@ namespace VisBox
 			this.BackColor = System.Drawing.Color.Transparent;
 			this.Name = "Bar";
 			this.Size = new System.Drawing.Size(150, 15);
-			this.Paint += new System.Windows.Forms.PaintEventHandler(this.BarPaint);
 			this.ResumeLayout(false);
 
 		}
