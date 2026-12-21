@@ -45,7 +45,7 @@ namespace VisBox {
 			set { _colorBtn = value; }
 		}
 		
-		protected override void stateChanged(){
+		protected override void stateChanged() {
 			cUpOutter1 = cUpOutter;
 			cDownOutter1 = cDownOutter;
 			cUpInner1 = cUpInner;
@@ -70,17 +70,7 @@ namespace VisBox {
 		
 		public PushButton() {
 			InitializeComponent();
-			cUpOutter1 = cUpOutter;
-			cDownOutter1 = cDownOutter;
-			cUpInner1 = cUpInner;
-			cDownInner1 = cDownInner;
-			
-			if ( _state ) {
-				cUpOutter1 = cDownOutter;
-				cDownOutter1 = cUpOutter;
-				cUpInner1 = cDownInner;
-				cDownInner1 = cUpInner;	
-			}
+			stateChanged();
 		}
 		
 		private delegate void drawFunc( Brush b, Rectangle r );
@@ -91,22 +81,24 @@ namespace VisBox {
 			
 			if ( _shape == Shape.Rectangle ) {
 				e.Graphics.SmoothingMode = SmoothingMode.None;
-				e.Graphics.DrawRectangle( new Pen( _colorBorder, _borderWidth ), r1 );
+				e.Graphics.FillRectangle( new SolidBrush( _colorBorder ), r1 );
 				
 				DrawFunc = e.Graphics.FillRectangle;
 			} else {
-				r1.Width += -1 + (int)( _borderWidth );
-				r1.Height += -1 + (int)( _borderWidth );
-				
-				r1.X -= (int)( _borderWidth / 2 );
-				r1.Y -= (int)( _borderWidth / 2 );
-				
+			    r1.Width  -= 1;
+		        r1.Height -= 1;
 				e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-				e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), r1 );
+				e.Graphics.FillEllipse( new SolidBrush( _colorBorder ), r1 );
 				
 				DrawFunc = e.Graphics.FillEllipse;
 			}
 			
+			r1.Width  -= (int)( 2*_borderWidth );
+            r1.Height -= (int)( 2*_borderWidth );
+            
+            r1.X += (int)_borderWidth;
+            r1.Y += (int)_borderWidth;
+            
 			/* Common code for any shape */
 			DrawFunc( new SolidBrush( cUpOutter1 ), r1 );
 			

@@ -68,7 +68,6 @@ namespace VisBox {
 		protected string[] _chars = _charsBase;
 		
 		protected char _lastChar = ' ';
-		protected bool lastDot = false;
 		
 		public DisplaySegment() {
 			InitializeComponent();
@@ -100,17 +99,15 @@ namespace VisBox {
 				}
 			}
 			
-			if ( lastDot != showDotNow ) {
-				char [] codeA = code.ToCharArray();
-				codeA[0] = showDotNow ? '1' : '0';
-				code = new string( codeA );
-			}
+			char [] codeA = code.ToCharArray();
+			codeA[0] = showDotNow ? '1' : '0';
+			code = new string( codeA );
 			
-			if ( ( _lastChar != c ) || ( lastDot != showDotNow ) ) {
+			if ( _lastChar != c ) {
 			    while ( code.Length < 8 ) { code += "0"; }
-				Segments = code;
-				_lastChar = c;
 			}
+			Segments = code;
+			_lastChar = c;
 		}
 		
 		protected bool GetOneSeg( char c ) {
@@ -141,6 +138,9 @@ namespace VisBox {
 			if ( _showDot ) {
 				DrawDot( e.Graphics, GetOneSeg( _segments[ 0 ] ),
 					2*_scale*_segWidDiv2, 2*_scale*_segWidDiv2 );
+			} else {
+			    DrawDot( e.Graphics, false,
+                    2*_scale*_segWidDiv2, 2*_scale*_segWidDiv2 );
 			}
 		}
 		

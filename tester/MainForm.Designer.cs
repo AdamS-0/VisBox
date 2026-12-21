@@ -97,21 +97,21 @@ namespace tester
 		{
 		    this.components = new System.ComponentModel.Container();
 		    System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-		    VisBox.AxisLimits axisLimits7 = new VisBox.AxisLimits();
-		    VisBox.AxisLimits axisLimits8 = new VisBox.AxisLimits();
-		    VisBox.AxisMargin axisMargin4 = new VisBox.AxisMargin();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem10 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem11 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem12 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem13 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem14 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem16 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem15 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem17 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem16 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem18 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem19 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem20 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.AxisLimits axisLimits1 = new VisBox.AxisLimits();
+		    VisBox.AxisLimits axisLimits2 = new VisBox.AxisLimits();
+		    VisBox.AxisMargin axisMargin1 = new VisBox.AxisMargin();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem1 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem2 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem3 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem1 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem2 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem1 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem3 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem2 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem4 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem3 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem4 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem5 = new VisBox.TreeDetailsViewSubItem();
 		    this.lamp1 = new VisBox.Lamp();
 		    this.timer1 = new System.Windows.Forms.Timer(this.components);
 		    this.bar1 = new VisBox.Bar();
@@ -255,9 +255,9 @@ namespace tester
 		    // 
 		    // pushButton3
 		    // 
-		    this.pushButton3.BorderWidth = 4F;
 		    this.pushButton3.ColorBorder = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
 		    this.pushButton3.ColorButton = System.Drawing.SystemColors.Control;
+		    this.pushButton3.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
 		    this.pushButton3.Location = new System.Drawing.Point(85, 55);
 		    this.pushButton3.Name = "pushButton3";
 		    this.pushButton3.PaddingInner = new System.Windows.Forms.Padding(0);
@@ -310,7 +310,7 @@ namespace tester
 		    // pushButton9
 		    // 
 		    this.pushButton9.BackColor = System.Drawing.SystemColors.Control;
-		    this.pushButton9.ColorBorder = System.Drawing.SystemColors.Control;
+		    this.pushButton9.ColorBorder = System.Drawing.Color.Firebrick;
 		    this.pushButton9.ColorButton = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
 		    this.pushButton9.LayoutShape = VisBox.VisElement.Shape.Ellipse;
 		    this.pushButton9.Location = new System.Drawing.Point(85, 131);
@@ -455,7 +455,7 @@ namespace tester
 		    // 
 		    this.displaySegment1.BackColor = System.Drawing.Color.Black;
 		    this.displaySegment1.ColorInner = System.Drawing.Color.Black;
-		    this.displaySegment1.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.displaySegment1.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.displaySegment1.Location = new System.Drawing.Point(350, 3);
 		    this.displaySegment1.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment1.Name = "displaySegment1";
@@ -471,7 +471,7 @@ namespace tester
 		    // 
 		    this.displaySegment2.BackColor = System.Drawing.Color.Black;
 		    this.displaySegment2.ColorInner = System.Drawing.Color.Black;
-		    this.displaySegment2.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.displaySegment2.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.displaySegment2.Location = new System.Drawing.Point(382, 3);
 		    this.displaySegment2.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment2.Name = "displaySegment2";
@@ -486,7 +486,7 @@ namespace tester
 		    // 
 		    this.displaySegment3.BackColor = System.Drawing.Color.Black;
 		    this.displaySegment3.ColorInner = System.Drawing.Color.Black;
-		    this.displaySegment3.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.displaySegment3.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.displaySegment3.Location = new System.Drawing.Point(414, 3);
 		    this.displaySegment3.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment3.Name = "displaySegment3";
@@ -501,7 +501,7 @@ namespace tester
 		    // 
 		    this.displaySegment4.BackColor = System.Drawing.Color.Black;
 		    this.displaySegment4.ColorInner = System.Drawing.Color.Black;
-		    this.displaySegment4.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.displaySegment4.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.displaySegment4.Location = new System.Drawing.Point(446, 3);
 		    this.displaySegment4.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment4.Name = "displaySegment4";
@@ -516,7 +516,7 @@ namespace tester
 		    // 
 		    this.displaySegment5.BackColor = System.Drawing.Color.Black;
 		    this.displaySegment5.ColorInner = System.Drawing.Color.Black;
-		    this.displaySegment5.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.displaySegment5.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.displaySegment5.Location = new System.Drawing.Point(478, 3);
 		    this.displaySegment5.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment5.Name = "displaySegment5";
@@ -531,7 +531,7 @@ namespace tester
 		    // 
 		    this.displaySegment6.BackColor = System.Drawing.Color.Black;
 		    this.displaySegment6.ColorInner = System.Drawing.Color.Black;
-		    this.displaySegment6.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.displaySegment6.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.displaySegment6.Location = new System.Drawing.Point(510, 3);
 		    this.displaySegment6.Margin = new System.Windows.Forms.Padding(0);
 		    this.displaySegment6.Name = "displaySegment6";
@@ -546,7 +546,7 @@ namespace tester
 		    // 
 		    this.display14Segment1.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment1.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment1.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment1.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment1.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment1.Location = new System.Drawing.Point(350, 116);
 		    this.display14Segment1.Margin = new System.Windows.Forms.Padding(0);
@@ -563,7 +563,7 @@ namespace tester
 		    // 
 		    this.display14Segment2.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment2.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment2.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment2.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment2.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment2.Location = new System.Drawing.Point(382, 116);
 		    this.display14Segment2.Margin = new System.Windows.Forms.Padding(0);
@@ -580,7 +580,7 @@ namespace tester
 		    // 
 		    this.display14Segment3.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment3.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment3.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment3.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment3.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment3.Location = new System.Drawing.Point(414, 116);
 		    this.display14Segment3.Margin = new System.Windows.Forms.Padding(0);
@@ -597,7 +597,7 @@ namespace tester
 		    // 
 		    this.display14Segment4.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment4.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment4.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment4.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment4.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment4.Location = new System.Drawing.Point(446, 116);
 		    this.display14Segment4.Margin = new System.Windows.Forms.Padding(0);
@@ -614,7 +614,7 @@ namespace tester
 		    // 
 		    this.display14Segment5.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment5.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment5.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment5.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment5.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment5.Location = new System.Drawing.Point(478, 116);
 		    this.display14Segment5.Margin = new System.Windows.Forms.Padding(0);
@@ -631,7 +631,7 @@ namespace tester
 		    // 
 		    this.display14Segment6.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment6.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment6.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment6.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment6.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment6.Location = new System.Drawing.Point(350, 164);
 		    this.display14Segment6.Margin = new System.Windows.Forms.Padding(0);
@@ -648,7 +648,7 @@ namespace tester
 		    // 
 		    this.display14Segment7.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment7.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment7.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment7.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment7.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment7.Location = new System.Drawing.Point(382, 164);
 		    this.display14Segment7.Margin = new System.Windows.Forms.Padding(0);
@@ -665,7 +665,7 @@ namespace tester
 		    // 
 		    this.display14Segment8.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment8.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment8.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment8.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment8.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment8.Location = new System.Drawing.Point(414, 164);
 		    this.display14Segment8.Margin = new System.Windows.Forms.Padding(0);
@@ -682,7 +682,7 @@ namespace tester
 		    // 
 		    this.display14Segment9.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment9.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment9.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment9.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment9.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment9.Location = new System.Drawing.Point(446, 164);
 		    this.display14Segment9.Margin = new System.Windows.Forms.Padding(0);
@@ -699,7 +699,7 @@ namespace tester
 		    // 
 		    this.display14Segment10.BackColor = System.Drawing.Color.Black;
 		    this.display14Segment10.ColorInner = System.Drawing.Color.Black;
-		    this.display14Segment10.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14Segment10.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14Segment10.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14Segment10.Location = new System.Drawing.Point(478, 164);
 		    this.display14Segment10.Margin = new System.Windows.Forms.Padding(0);
@@ -716,7 +716,7 @@ namespace tester
 		    // 
 		    this.display14SegmentLoading.BackColor = System.Drawing.Color.Black;
 		    this.display14SegmentLoading.ColorInner = System.Drawing.Color.Black;
-		    this.display14SegmentLoading.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+		    this.display14SegmentLoading.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
 		    this.display14SegmentLoading.ColorOn = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(254)))), ((int)(((byte)(2)))));
 		    this.display14SegmentLoading.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.display14SegmentLoading.Location = new System.Drawing.Point(513, 116);
@@ -814,20 +814,20 @@ namespace tester
 		    // 
 		    // plot1
 		    // 
-		    axisLimits7.AutoscaleMargin = 0F;
-		    axisLimits7.Max = 200D;
-		    axisLimits7.Min = 0D;
-		    this.plot1.AxisLimitsX = axisLimits7;
-		    axisLimits8.Autoscale = true;
-		    axisLimits8.AutoscaleMargin = 0F;
-		    axisLimits8.Max = 0D;
-		    axisLimits8.Min = 0D;
-		    this.plot1.AxisLimitsY = axisLimits8;
-		    axisMargin4.Bottom = 0;
-		    axisMargin4.Left = 0;
-		    axisMargin4.Right = 0;
-		    axisMargin4.Top = 0;
-		    this.plot1.AxisMargin = axisMargin4;
+		    axisLimits1.AutoscaleMargin = 0F;
+		    axisLimits1.Max = 200D;
+		    axisLimits1.Min = 0D;
+		    this.plot1.AxisLimitsX = axisLimits1;
+		    axisLimits2.Autoscale = true;
+		    axisLimits2.AutoscaleMargin = 0F;
+		    axisLimits2.Max = 0D;
+		    axisLimits2.Min = 0D;
+		    this.plot1.AxisLimitsY = axisLimits2;
+		    axisMargin1.Bottom = 0;
+		    axisMargin1.Left = 0;
+		    axisMargin1.Right = 0;
+		    axisMargin1.Top = 0;
+		    this.plot1.AxisMargin = axisMargin1;
 		    this.plot1.BackColor = System.Drawing.Color.Gainsboro;
 		    this.plot1.BackgroundColor = System.Drawing.Color.Bisque;
 		    this.plot1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("plot1.BackgroundImage")));
@@ -878,76 +878,76 @@ namespace tester
 		    // 
 		    // treeDetailsView1
 		    // 
-		    treeDetailsViewColumnItem10.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem10.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem10.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem10.Text = "Name";
-		    treeDetailsViewColumnItem10.Width = 75;
-		    treeDetailsViewColumnItem11.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem11.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem11.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem11.Text = "Type";
-		    treeDetailsViewColumnItem11.Width = 75;
-		    treeDetailsViewColumnItem12.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem12.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem12.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem12.Text = "Comment";
-		    treeDetailsViewColumnItem12.Width = 150;
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem10);
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem11);
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem12);
+		    treeDetailsViewColumnItem1.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem1.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem1.Text = "Name";
+		    treeDetailsViewColumnItem1.Width = 75;
+		    treeDetailsViewColumnItem2.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem2.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem2.Text = "Type";
+		    treeDetailsViewColumnItem2.Width = 75;
+		    treeDetailsViewColumnItem3.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem3.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem3.Text = "Comment";
+		    treeDetailsViewColumnItem3.Width = 150;
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem1);
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem2);
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem3);
 		    this.treeDetailsView1.Dock = System.Windows.Forms.DockStyle.Right;
 		    this.treeDetailsView1.Location = new System.Drawing.Point(919, 0);
 		    this.treeDetailsView1.Name = "treeDetailsView1";
-		    treeDetailsViewItem13.Collapsed = false;
-		    treeDetailsViewItem13.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem13.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem14.Collapsed = false;
-		    treeDetailsViewItem14.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem14.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem14.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem16.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem16.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem16.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem16.Text = "uint16_t";
-		    treeDetailsViewItem14.Subitems.Add(treeDetailsViewSubItem16);
-		    treeDetailsViewItem14.Text = "Sync";
-		    treeDetailsViewItem15.Collapsed = false;
-		    treeDetailsViewItem15.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem15.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem15.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem17.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem17.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem17.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem17.Text = "uint16_t";
-		    treeDetailsViewItem15.Subitems.Add(treeDetailsViewSubItem17);
-		    treeDetailsViewItem15.Text = "MsgId";
-		    treeDetailsViewItem16.Collapsed = false;
-		    treeDetailsViewItem16.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem16.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem16.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem18.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem18.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem18.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem18.Text = "uint32_t";
-		    treeDetailsViewItem16.Subitems.Add(treeDetailsViewSubItem18);
-		    treeDetailsViewItem16.Text = "Flags";
-		    treeDetailsViewItem13.Nodes.Add(treeDetailsViewItem14);
-		    treeDetailsViewItem13.Nodes.Add(treeDetailsViewItem15);
-		    treeDetailsViewItem13.Nodes.Add(treeDetailsViewItem16);
-		    treeDetailsViewItem13.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem19.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem19.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem19.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem19.Text = null;
-		    treeDetailsViewSubItem20.Font = new System.Drawing.Font("Consolas", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-		    treeDetailsViewSubItem20.ForeColor = System.Drawing.Color.SteelBlue;
-		    treeDetailsViewSubItem20.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem20.Text = "This is a header";
-		    treeDetailsViewItem13.Subitems.Add(treeDetailsViewSubItem19);
-		    treeDetailsViewItem13.Subitems.Add(treeDetailsViewSubItem20);
-		    treeDetailsViewItem13.Text = "Header";
-		    this.treeDetailsView1.Nodes.Add(treeDetailsViewItem13);
+		    treeDetailsViewItem1.Collapsed = false;
+		    treeDetailsViewItem1.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem1.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem2.Collapsed = false;
+		    treeDetailsViewItem2.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem2.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem1.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem1.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem1.Text = "uint16_t";
+		    treeDetailsViewItem2.Subitems.Add(treeDetailsViewSubItem1);
+		    treeDetailsViewItem2.Text = "Sync";
+		    treeDetailsViewItem3.Collapsed = false;
+		    treeDetailsViewItem3.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem3.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem2.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem2.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem2.Text = "uint16_t";
+		    treeDetailsViewItem3.Subitems.Add(treeDetailsViewSubItem2);
+		    treeDetailsViewItem3.Text = "MsgId";
+		    treeDetailsViewItem4.Collapsed = false;
+		    treeDetailsViewItem4.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem4.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem4.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem3.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem3.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem3.Text = "uint32_t";
+		    treeDetailsViewItem4.Subitems.Add(treeDetailsViewSubItem3);
+		    treeDetailsViewItem4.Text = "Flags";
+		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem2);
+		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem3);
+		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem4);
+		    treeDetailsViewItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem4.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem4.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem4.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem4.Text = null;
+		    treeDetailsViewSubItem5.Font = new System.Drawing.Font("Consolas", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+		    treeDetailsViewSubItem5.ForeColor = System.Drawing.Color.SteelBlue;
+		    treeDetailsViewSubItem5.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem5.Text = "This is a header";
+		    treeDetailsViewItem1.Subitems.Add(treeDetailsViewSubItem4);
+		    treeDetailsViewItem1.Subitems.Add(treeDetailsViewSubItem5);
+		    treeDetailsViewItem1.Text = "Header";
+		    this.treeDetailsView1.Nodes.Add(treeDetailsViewItem1);
 		    this.treeDetailsView1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.treeDetailsView1.Size = new System.Drawing.Size(107, 287);
 		    this.treeDetailsView1.TabIndex = 56;

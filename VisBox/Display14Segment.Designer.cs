@@ -36,15 +36,15 @@ namespace VisBox
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.SuspendLayout();
-			// 
-			// Display14Segment
-			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.Name = "Display14Segment";
-			this.Size = new System.Drawing.Size(32, 48);
-			this.ResumeLayout(false);
+		    this.SuspendLayout();
+		    // 
+		    // Display14Segment
+		    // 
+		    this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+		    this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		    this.ColorOff = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+		    this.Name = "Display14Segment";
+		    this.ResumeLayout(false);
 
 		}
 	}

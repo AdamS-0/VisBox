@@ -94,12 +94,12 @@ namespace VisBox {
 			};
 			
 			_segDiagonalOrg = new PointF[]{
-				new PointF( -0.6f*_segWidDiv2_2/2, -1f*_segWidDiv2_2 ),
-				new PointF( -0.8f*_segWidDiv2_2/2, -1f*_segWidDiv2_2 ),
-				new PointF( -0.8f*_segWidDiv2_2/2, -0.5f*_segWidDiv2_2 ),
-				new PointF( 0.6f*_segWidDiv2_2/2, 1f*_segWidDiv2_2 ),
-				new PointF( 0.8f*_segWidDiv2_2/2, 1f*_segWidDiv2_2 ),
-				new PointF( 0.8f*_segWidDiv2_2/2, 0.5f*_segWidDiv2_2 )
+				new PointF( -0.4f*_segWidDiv2_2/2, -1f*_segWidDiv2_2 ),
+				new PointF( -0.9f*_segWidDiv2_2/2, -1f*_segWidDiv2_2 ),
+				new PointF( -0.9f*_segWidDiv2_2/2, -0.5f*_segWidDiv2_2 ),
+				new PointF( 0.5f*_segWidDiv2_2/2, 1f*_segWidDiv2_2 ),
+				new PointF( 0.9f*_segWidDiv2_2/2, 1f*_segWidDiv2_2 ),
+				new PointF( 0.9f*_segWidDiv2_2/2, 0.3f*_segWidDiv2_2 )
 			};
 			
 			_chars = _chars14;
@@ -120,19 +120,16 @@ namespace VisBox {
 			    if ( code.Length == 8 ) { code += "0" + code[7]; }
 			}
 			
-			if ( lastDot != showDotNow ) {
-				char [] codeA = code.ToCharArray();
-				codeA[0] = showDotNow ? '1' : '0';
-				
-				code = new string( codeA );
+			char [] codeA = code.ToCharArray();
+			codeA[0] = showDotNow ? '1' : '0';
+			
+			code = new string( codeA );
+			if ( _lastChar != c ) {
+			    while ( code.Length < 15 ) { code += "0"; }
 			}
 			
-			if ( ( _lastChar != c ) || ( lastDot != showDotNow ) ) {
-			    while ( code.Length < 15 ) { code += "0"; }
-				
-				Segments = code;
-				_lastChar = c;
-			}
+			Segments = code;
+            _lastChar = c;
 		}
 		
 		protected override void OnPaint( PaintEventArgs e ) {
