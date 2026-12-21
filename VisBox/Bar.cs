@@ -53,28 +53,27 @@ namespace VisBox {
 		}
 		
 		void BarPaint(object sender, PaintEventArgs e) {
-			Rectangle r1 = GetInnerRectToDraw();
-			
-			r1.Width += -1 + (int)( _borderWidth );
-			r1.Height += -1 + (int)( _borderWidth );
-			
-			r1.X -= (int)( _borderWidth / 2 );
-			r1.Y -= (int)( _borderWidth / 2 );
-			
-			Rectangle r2 = r1;
-			r2.Width = (int)( _value*(float)( r1.Width ) );
+			Rectangle rectDrawFull = GetInnerRectToDraw();
+			Rectangle rectDrawBorder = rectDrawFull;
+			rectDrawFull.X += (int)_borderWidth;
+			rectDrawFull.Y += (int)_borderWidth;
+			rectDrawFull.Width -= (int)( 2*_borderWidth );
+			rectDrawFull.Height -= (int)( 2*_borderWidth );
+            
+			Rectangle rectDraw2Value = rectDrawFull;
+			rectDraw2Value.Width = (int)( _value*(float)( rectDrawFull.Width ) );
 			
 			int round2 = _borderRound;
 			
-			if( r2.Width <= _borderRound ){
-				round2 = r2.Width/2;
-				r2.Height -= 2*round2;
-				r2.Y += round2;
+			if( rectDraw2Value.Width <= _borderRound ){
+				round2 = rectDraw2Value.Width/2;
+				rectDraw2Value.Height -= 2*round2;
+				rectDraw2Value.Y += round2;
 			}
 			
-			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorBack ), r1, _borderRound );
-			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorFill ), r2, round2 );
-			e.Graphics.DrawRoundedRectangle( new Pen( _colorBorder, _borderWidth ), r1, _borderRound );
+			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorBorder ), rectDrawBorder, _borderRound );
+			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorBack ), rectDrawFull, _borderRound );
+			e.Graphics.FillRoundedRectangle( new SolidBrush( _colorFill ), rectDraw2Value, round2 );
 		}
 		
 	}

@@ -75,15 +75,18 @@ namespace VisBox {
         
         
         pixelsLimits getPixelsLimitsX() {
+            Rectangle rect2Draw = GetInnerRectToDraw();
             /* From left to right */
-            int xBase =          _handleWid + Padding.Left  + PaddingInner.Left ;
-            int xEnd = Width - ( _handleWid + Padding.Right + PaddingInner.Right + 1 );
+            int xBase = rect2Draw.X + _handleWid;
+            int xEnd = rect2Draw.X + rect2Draw.Width - ( _handleWid + 2 );
+            
             return new pixelsLimits(xBase, xEnd);
         }
         
         pixelsLimits getPixelsLimitsY() {
-            int yBase   = Height - ( _handleWid + Padding.Bottom + PaddingInner.Bottom + 1 );
-            int yEnd    =            _handleWid + Padding.Top    + PaddingInner.Top;
+            Rectangle rect2Draw = GetInnerRectToDraw();
+            int yBase   = rect2Draw.Y + rect2Draw.Height - ( _handleWid + 2 );
+            int yEnd    = rect2Draw.Y + _handleWid;
             return new pixelsLimits(yBase, yEnd);
         }
         
@@ -141,9 +144,7 @@ namespace VisBox {
 
                 /* Due to the rotation of direction, handle.height must be swapped with handle.width */
                 DrawHandle( e, new Rectangle( (int)x - _handleHei, (int)y - _handleWid, 2*_handleHei + 1, 2*_handleWid + 1 ) );
-                
             }
-            
             
         }
         

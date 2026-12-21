@@ -267,7 +267,6 @@ namespace tester
 		void BtnShowPlotWindowClick ( object sender, EventArgs e ) {
 		    Form f1 = new Form();
 		    
-		    
 		    List<double> dataX = new List<double>();
 		    List<double> dataY = new List<double>();
 		    int numberElements = 100;
