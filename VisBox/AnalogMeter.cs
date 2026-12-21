@@ -48,19 +48,21 @@ namespace VisBox {
         }
 		
         void AnalogMeterPaint ( object sender, PaintEventArgs e ) {
-            Rectangle r1 = GetInnerRectToDraw();
+            Graphics gr = e.Graphics;
+            Rectangle rectInner = GetInnerRectToDraw();
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: false);
+            
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 4;
 			
-            r1.Width -= 1;
-            r1.Height -= 4;
-			
-            float R = r1.Height - 3;
-            float R2 = (float)r1.Height / 20;
+            float R = rectToDraw.Height - 3;
+            float R2 = (float)rectToDraw.Height / 20;
             float x1, y1, x2, y2;
             float angleStart = -170, angleLen = 160, angle = 0;
-            float a = (float)r1.Width / ( 2 * R );
+            float a = (float)rectToDraw.Width / ( 2 * R );
             float dr = 0.8f, dra = 0.95f;
 			
-            PointF relCenter = new PointF(r1.X + (float)r1.Width / 2, r1.Y + (float)r1.Height);
+            PointF relCenter = new PointF(rectToDraw.X + (float)rectToDraw.Width / 2, rectToDraw.Y + (float)rectToDraw.Height);
 			
             for ( int i = 0; i < _parts; i++ ) {
                 angle = ( (float)angleLen * i ) / ( _parts - 1 );
@@ -101,6 +103,7 @@ namespace VisBox {
             }
 			
             e.Graphics.FillPolygon( new SolidBrush(_colorArrow), arrow );
+            DrawTextOn(ref gr, rectInner);
         }
     }
 }

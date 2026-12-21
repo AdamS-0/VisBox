@@ -49,10 +49,10 @@ namespace VisBox {
 			
 			this.MouseWheel += MouseWheelHandler;
 			
-			cUpZew1 = cUpZew;
-			cDownZew1 = cDownZew;
-			cUpWew1 = cUpWew;
-			cDownWew1 = cDownWew;
+			cUpZew1 = cUpOutter;
+			cDownZew1 = cDownOutter;
+			cUpWew1 = cUpInner;
+			cDownWew1 = cDownInner;
 		}
 		
 		void ControlKnobPaint(object sender, PaintEventArgs e) {

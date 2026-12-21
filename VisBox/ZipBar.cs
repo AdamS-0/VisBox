@@ -74,41 +74,44 @@ namespace VisBox {
         }
         
         
-        pixelsLimits getPixelsLimitsX() {
-            Rectangle rect2Draw = GetInnerRectToDraw();
+        pixelsLimits getPixelsLimitsX(Rectangle rectToDraw) {
             /* From left to right */
-            int xBase = rect2Draw.X + _handleWid;
-            int xEnd = rect2Draw.X + rect2Draw.Width - ( _handleWid + 2 );
+            int xBase = rectToDraw.X + _handleWid + 1;
+            int xEnd = rectToDraw.X + rectToDraw.Width - ( _handleWid + 2 );
             
             return new pixelsLimits(xBase, xEnd);
         }
         
-        pixelsLimits getPixelsLimitsY() {
-            Rectangle rect2Draw = GetInnerRectToDraw();
-            int yBase   = rect2Draw.Y + rect2Draw.Height - ( _handleWid + 2 );
-            int yEnd    = rect2Draw.Y + _handleWid;
+        pixelsLimits getPixelsLimitsY(Rectangle rectToDraw) {
+            int yBase   = rectToDraw.Y + rectToDraw.Height - ( _handleWid + 2 );
+            int yEnd    = rectToDraw.Y + _handleWid + 1;
             return new pixelsLimits(yBase, yEnd);
         }
         
         void ZipBarPaint(object sender, PaintEventArgs e) {
             Pen p1 = new Pen( _colorLine );
             
-            Rectangle rect = GetInnerRectToDraw();
+            Rectangle rectInner = GetInnerRectToDraw();
+            Graphics gr = e.Graphics;
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: false);
             
-            if ( rect.Width <= (3*_handleWid)/2 ) _handleWid = (3*rect.Width)/2;
-            else _handleWid = _handleWidOrg;
+            if ( rectToDraw.Width <= ( 2*_handleWid + 3 ) ) { rectToDraw.Width = 2*_handleWid + 3; }
+            if ( rectToDraw.Height <= ( 2*_handleHei + 3 ) ) { rectToDraw.Height = 2*_handleHei + 3; }
             
-            if ( rect.Height <= (3*_handleHei)/2 ) _handleHei = (3*rect.Height)/2;
-            else _handleHei = _handleHeiOrg;
+            if ( rectToDraw.Width <= (3*_handleWid)/2 ) { _handleWid = (3*rectToDraw.Width)/2; }
+            else { _handleWid = _handleWidOrg; }
+            
+            if ( rectToDraw.Height <= (3*_handleHei)/2 ) { _handleHei = (3*rectToDraw.Height)/2; }
+            else { _handleHei = _handleHeiOrg; }
             
             if ( _parts <= 1 ) _parts = 2;
             
-            float x = 0, y = Height/2;
+            float x = 0, y = rectToDraw.Y + rectToDraw.Height/2;
             
             if ( LayoutDirection == Direction.Horizontal ) {
-                pixelsLimits xLim = getPixelsLimitsX();
+                pixelsLimits xLim = getPixelsLimitsX(rectToDraw);
                 int pixelsTotal = Math.Abs(xLim.End - xLim.Base);
-                y = Height/2;
+                y = rectToDraw.Y + rectToDraw.Height/2;
                 
                 e.Graphics.DrawLine( p1, xLim.Base, y, xLim.End, y );
                 
@@ -124,9 +127,9 @@ namespace VisBox {
                 
                 DrawHandle( e, new Rectangle( (int)x - _handleWid, (int)y - _handleHei, 2*_handleWid + 1, 2*_handleHei + 1 ) );
             } else {
-                pixelsLimits yLim = getPixelsLimitsY();
+                pixelsLimits yLim = getPixelsLimitsY(rectToDraw);
                 int pixelsTotal = Math.Abs(yLim.End - yLim.Base);
-                x = Width/2;
+                x = rectToDraw.X + rectToDraw.Width/2;
                 
                 /* Draw vertical line */
                 e.Graphics.DrawLine( p1, x, yLim.Base, x, yLim.End );
@@ -145,31 +148,31 @@ namespace VisBox {
                 /* Due to the rotation of direction, handle.height must be swapped with handle.width */
                 DrawHandle( e, new Rectangle( (int)x - _handleHei, (int)y - _handleWid, 2*_handleHei + 1, 2*_handleWid + 1 ) );
             }
-            
+            DrawTextOn(ref gr, rectInner);
         }
         
         
         private void DrawHandle( PaintEventArgs e, Rectangle r1 ) {
             e.Graphics.SmoothingMode = SmoothingMode.None;
             
-            e.Graphics.FillRectangle( new SolidBrush( cUpZew ), r1 );
+            e.Graphics.FillRectangle( new SolidBrush( cUpOutter ), r1 );
             
             r1.Width -= 1;
             r1.Height -= 1;
             
-            e.Graphics.FillRectangle( new SolidBrush( cDownZew ), r1 );
+            e.Graphics.FillRectangle( new SolidBrush( cDownOutter ), r1 );
             
             r1.X += 1;
             r1.Y += 1;
             r1.Width -= 1;
             r1.Height -= 1;
             
-            e.Graphics.FillRectangle( new SolidBrush( cUpWew ), r1 );
+            e.Graphics.FillRectangle( new SolidBrush( cUpInner ), r1 );
             
             r1.Width -= 1;
             r1.Height -= 1;
             
-            e.Graphics.FillRectangle( new SolidBrush( cDownWew ), r1 );
+            e.Graphics.FillRectangle( new SolidBrush( cDownInner ), r1 );
             
             r1.X += 1;
             r1.Y += 1;
@@ -182,6 +185,7 @@ namespace VisBox {
         
         
         private void ZipBarMouseWheelHandler(object sender, System.Windows.Forms.MouseEventArgs e) {
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(forceSqare: false);
             int dValue = 0;
             if (e.Delta > 0) dValue = +1;
             if (e.Delta < 0) dValue = -1;
@@ -191,11 +195,11 @@ namespace VisBox {
             
             if ( LayoutDirection == Direction.Horizontal ) {
                 /* From left to right */
-                pixelsLimits xLim = getPixelsLimitsX();
+                pixelsLimits xLim = getPixelsLimitsX(rectToDraw);
                 pixelsTotal = Math.Abs(xLim.End - xLim.Base);
             } else {
                 /* From bottom to top */
-                pixelsLimits yLim = getPixelsLimitsY();
+                pixelsLimits yLim = getPixelsLimitsY(rectToDraw);
                 pixelsTotal = Math.Abs(yLim.End - yLim.Base);
             }
             
@@ -220,19 +224,19 @@ namespace VisBox {
         
         void ZipBarMouseMove(object sender, MouseEventArgs e) {
             if ( !mouseDown ) { return; }
-            
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(forceSqare: false);
             float val = 0;
             int valPixels = 0, pixelsTotal = 0;
             Point pos = PointToClient( Cursor.Position );
             
             if ( LayoutDirection == Direction.Horizontal ) {
                 /* From left to right */
-                pixelsLimits xLim = getPixelsLimitsX();
+                pixelsLimits xLim = getPixelsLimitsX(rectToDraw);
                 pixelsTotal = Math.Abs(xLim.End - xLim.Base);
                 valPixels = pos.X - xLim.Base;
             } else {
                 /* From bottom to top */
-                pixelsLimits yLim = getPixelsLimitsY();
+                pixelsLimits yLim = getPixelsLimitsY(rectToDraw);
                 pixelsTotal = Math.Abs(yLim.End - yLim.Base);
                 valPixels = yLim.Base - pos.Y;
             }

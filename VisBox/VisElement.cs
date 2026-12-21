@@ -44,11 +44,11 @@ namespace VisBox {
 		    set { _paddingInner = value; }
 		}
 		    
-		protected Color cDownZew = Color.FromArgb( 255, 255, 255, 255 );
-		protected Color cDownWew = Color.FromArgb( 255, 227, 227, 227 );
+		protected Color cDownOutter = Color.FromArgb( 255, 255, 255, 255 );
+		protected Color cDownInner = Color.FromArgb( 255, 227, 227, 227 );
 		
-		protected Color cUpZew = Color.FromArgb( 255, 160, 160, 160 );
-		protected Color cUpWew = Color.FromArgb( 255, 105, 105, 105 );
+		protected Color cUpOutter = Color.FromArgb( 255, 160, 160, 160 );
+		protected Color cUpInner = Color.FromArgb( 255, 105, 105, 105 );
 		
 		[EditorBrowsable(EditorBrowsableState.Always)]
 		[Browsable(true)]
@@ -238,10 +238,16 @@ namespace VisBox {
             if ( Text == null ) { return rect2Draw; }
             if ( Text.Length == 0 ) { return rect2Draw; }
             
-            SizeF textSize = gr.MeasureString(this.Text, Font, PointF.Empty, StringFormat.GenericTypographic);
+            SizeF textSize = gr.MeasureString(this.Text, Font, new SizeF( rectInner.Width, rectInner.Height ),
+                                              StringFormat.GenericTypographic);
             if ( strFormat.LineAlignment != StringAlignment.Center ) {
                 rect2Draw.Height -= (int)textSize.Height;
             }
+            
+            if ( strFormat.Alignment != StringAlignment.Center ) {
+                rect2Draw.Width -= (int)textSize.Width;
+            }
+            
             if ( forceSqare ) {
                 rect2Draw.Width = ( rect2Draw.Width < rect2Draw.Height ) ? rect2Draw.Width : rect2Draw.Height;
                 rect2Draw.Height = rect2Draw.Width;
@@ -260,9 +266,6 @@ namespace VisBox {
                 case StringAlignment.Far    : rect2Draw.X = 0; break;
             }
             rect2Draw.X += rectInner.X;
-            
-            rect2Draw.Width -= 1;
-            rect2Draw.Height -= 1;
             
             return rect2Draw;
 		}
@@ -313,10 +316,10 @@ namespace VisBox {
 				Rectangle r1 = new Rectangle( Padding.Left, Padding.Top,
 					Width - Padding.Left - Padding.Right, Height - Padding.Bottom - Padding.Top );
 				
-				Color cUpZew1 = cUpZew;
-				Color cDownZew1 = cDownZew;
-				Color cUpWew1 = cUpWew;
-				Color cDownWew1 = cDownWew;
+				Color cUpZew1 = cUpOutter;
+				Color cDownZew1 = cDownOutter;
+				Color cUpWew1 = cUpInner;
+				Color cDownWew1 = cDownInner;
 				
 				if( FlatStyle == VisFlatStyle.Collapsed ) {
 					Color c1 = cDownZew1;

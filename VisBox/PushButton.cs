@@ -50,16 +50,16 @@ namespace VisBox {
 		
 		
 		protected override void stateChanged(){
-			cUpZew1 = cUpZew;
-			cDownZew1 = cDownZew;
-			cUpWew1 = cUpWew;
-			cDownWew1 = cDownWew;
+			cUpZew1 = cUpOutter;
+			cDownZew1 = cDownOutter;
+			cUpWew1 = cUpInner;
+			cDownWew1 = cDownInner;
 			
 			if( _state ) {
-				cUpZew1 = cDownZew;
-				cDownZew1 = cUpZew;
-				cUpWew1 = cDownWew;
-				cDownWew1 = cUpWew;	
+				cUpZew1 = cDownOutter;
+				cDownZew1 = cUpOutter;
+				cUpWew1 = cDownInner;
+				cDownWew1 = cUpInner;	
 			}
 			
 			OnStateChanged( EventArgs.Empty );
@@ -78,16 +78,16 @@ namespace VisBox {
 		
 		public PushButton() {
 			InitializeComponent();
-			cUpZew1 = cUpZew;
-			cDownZew1 = cDownZew;
-			cUpWew1 = cUpWew;
-			cDownWew1 = cDownWew;
+			cUpZew1 = cUpOutter;
+			cDownZew1 = cDownOutter;
+			cUpWew1 = cUpInner;
+			cDownWew1 = cDownInner;
 			
 			if( _state ) {
-				cUpZew1 = cDownZew;
-				cDownZew1 = cUpZew;
-				cUpWew1 = cDownWew;
-				cDownWew1 = cUpWew;	
+				cUpZew1 = cDownOutter;
+				cDownZew1 = cUpOutter;
+				cUpWew1 = cDownInner;
+				cDownWew1 = cUpInner;	
 			}
 		}
 		

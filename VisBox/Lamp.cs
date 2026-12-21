@@ -25,23 +25,22 @@ namespace VisBox {
 			Button btn1 = new Button();
 		}
 		
-		
 		void LampPaint(object sender, PaintEventArgs e) {
 	        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 	        Rectangle rectInner = GetInnerRectToDraw();
 	        Graphics gr = e.Graphics;
-            Rectangle rectLamp = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+
+            rectToDraw.Width -= 1;
+            rectToDraw.Height -= 1;
             
-            rectLamp.Width -= 1;
-            rectLamp.Height -= 1;
+            e.Graphics.FillEllipse( new SolidBrush( _colorBorder ), rectToDraw );
+            rectToDraw.Width  -= (int)( 2*_borderWidth );
+            rectToDraw.Height -= (int)( 2*_borderWidth );
             
-            e.Graphics.FillEllipse( new SolidBrush( _colorBorder ), rectLamp );
-            rectLamp.Width  -= (int)( 2*_borderWidth );
-            rectLamp.Height -= (int)( 2*_borderWidth );
-            
-            rectLamp.X += (int)( _borderWidth );
-            rectLamp.Y += (int)( _borderWidth );
-            e.Graphics.FillEllipse( new SolidBrush( _state ? _colorOn : _colorOff ), rectLamp );
+            rectToDraw.X += (int)( _borderWidth );
+            rectToDraw.Y += (int)( _borderWidth );
+            e.Graphics.FillEllipse( new SolidBrush( _state ? _colorOn : _colorOff ), rectToDraw );
             DrawTextOn(ref gr, rectInner);
 	    }
         
