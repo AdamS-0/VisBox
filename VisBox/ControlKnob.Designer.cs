@@ -44,7 +44,6 @@ namespace VisBox
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.Name = "ControlKnob";
 			this.Size = new System.Drawing.Size(48, 48);
-			this.Paint += new System.Windows.Forms.PaintEventHandler(this.ControlKnobPaint);
 			this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.ZipBarMouseDown);
 			this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.ControlKnobMouseMove);
 			this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.ZipBarMouseUp);

@@ -87,8 +87,7 @@ namespace VisBox {
 		private event drawFunc DrawFunc;
 		
 		void PushButtonPaint(object sender, PaintEventArgs e) {
-			Rectangle r1 = GetInnerRectToDraw();
-			Rectangle rect = r1;
+			Rectangle r1 = this.RectInner;
 			
 			if ( _shape == Shape.Rectangle ) {
 				e.Graphics.SmoothingMode = SmoothingMode.None;

@@ -118,7 +118,7 @@ namespace VisBox {
 		}
 		
 		void SegmentDisplayPaint(object sender, PaintEventArgs e) {
-			Rectangle rect = GetInnerRectToDraw();
+			Rectangle rect = this.RectInner;
 			
 			_center = new Point( rect.X + rect.Width/2, rect.Y + rect.Height/2 );
 			

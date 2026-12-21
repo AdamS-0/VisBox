@@ -197,7 +197,7 @@ namespace VisBox {
         
         private void UpdateCanvasSize() {
             try {
-                canvas = GetInnerRectToDraw();
+                canvas = this.RectInner;
                 /* Update Canvas with axisMargins */
                 canvas.X += _axisMargin.Left;
                 canvas.Y += _axisMargin.Top;

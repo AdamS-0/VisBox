@@ -82,9 +82,9 @@ namespace VisBox {
         void ZipBarPaint(object sender, PaintEventArgs e) {
             Pen p1 = new Pen( _colorLine );
             
-            Rectangle rectInner = GetInnerRectToDraw();
+            Rectangle rectInner = this.RectInner;
             Graphics gr = e.Graphics;
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: false);
+            Rectangle rectToDraw = this.RectInner;
             
             if ( rectToDraw.Width <= ( 2*_handleWid + 3 ) ) { rectToDraw.Width = 2*_handleWid + 3; }
             if ( rectToDraw.Height <= ( 2*_handleHei + 3 ) ) { rectToDraw.Height = 2*_handleHei + 3; }
@@ -139,7 +139,7 @@ namespace VisBox {
                 /* Due to the rotation of direction, handle.height must be swapped with handle.width */
                 DrawHandle( e, new Rectangle( (int)x - _handleHei, (int)y - _handleWid, 2*_handleHei + 1, 2*_handleWid + 1 ) );
             }
-            DrawTextOn(ref gr, rectInner);
+            DrawTextOn(ref gr);
         }
         
         
@@ -174,7 +174,7 @@ namespace VisBox {
         }
         
         private void ZipBarMouseWheelHandler(object sender, System.Windows.Forms.MouseEventArgs e) {
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(forceSqare: false);
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             int dValue = 0;
             if ( e.Delta > 0 ) { dValue = +1; }
             if ( e.Delta < 0 ) { dValue = -1; }
@@ -213,7 +213,7 @@ namespace VisBox {
         
         void ZipBarMouseMove(object sender, MouseEventArgs e) {
             if ( !mouseDown ) { return; }
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(forceSqare: false);
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             float val = 0;
             int valPixels = 0, pixelsTotal = 0;
             Point pos = PointToClient( Cursor.Position );

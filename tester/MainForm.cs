@@ -125,7 +125,7 @@ namespace tester
 			dataY [nSampl - 1] = analogMeter1.Value;
 			dataY2[nSampl - 1] = analogMeter2.Value;
             
-			plot1.Draw();
+			plot1.Draw( forceFullRefresh:true );
 			
 			string str = (-iSegMan).ToString( "0000" );
 			string pi = (controlKnob1.Value*100).ToString("+00.00;-00.00") + Math.PI.ToString( "0.0000" );

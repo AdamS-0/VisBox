@@ -54,7 +54,7 @@ namespace VisBox {
         
         protected override void redrawStaticBackground( ref Graphics gr ) {
             base.redrawStaticBackground( ref gr );
-            Rectangle rectDrawFull = GetInnerRectToDraw();
+            Rectangle rectDrawFull = this.RectInner;
             Rectangle rectDrawBorder = rectDrawFull;
             rectDrawFull.X += (int)_borderWidth;
             rectDrawFull.Y += (int)_borderWidth;
@@ -67,7 +67,7 @@ namespace VisBox {
         
         protected override void redrawDynamic( ref Graphics gr ) {
             base.redrawDynamic( ref gr );
-            Rectangle rectDrawFull = GetInnerRectToDraw();
+            Rectangle rectDrawFull = this.RectInner;
             Rectangle rectDrawBorder = rectDrawFull;
             rectDrawFull.X += (int)_borderWidth;
             rectDrawFull.Y += (int)_borderWidth;

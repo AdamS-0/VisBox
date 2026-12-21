@@ -41,15 +41,15 @@ namespace VisBox {
 		
 		void SwitchMouseDown(object sender, MouseEventArgs e) {
 			bool downClick = false;
-			Rectangle rect = GetInnerRectToDraw();
-			if( 2*e.Location.Y > 2*rect.Y + rect.Height ) { downClick = true; }
+			Rectangle rectToDraw = this.RectDrawWithOutText;
+			if( 2*e.Location.Y > ( 2*rectToDraw.Y + rectToDraw.Height ) ) { downClick = true; }
 			if( _state == downClick ) { Toggle(); }
 		}
 		
 		void SwitchPaint(object sender, PaintEventArgs e) {
-			Rectangle rectInner = GetInnerRectToDraw();
+			Rectangle rectInner = this.RectInner;
             Graphics gr = e.Graphics;
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: false);
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             
 			PointF relCenter = new PointF( rectToDraw.X + rectToDraw.Width/2, rectToDraw.Y + rectToDraw.Height/2 );
 			PointF[] _pointsUpBase = new PointF[4];
@@ -98,7 +98,7 @@ namespace VisBox {
 			
 			e.Graphics.FillPolygon( new SolidBrush( _ColorStateOne[ _state ? 1 : 0 ] ), _pointsUp );
 			e.Graphics.FillPolygon( new SolidBrush( _ColorStateZero[ _state ? 1 : 0 ] ), _pointsDown );
-			DrawTextOn(ref gr, rectInner);
+			DrawTextOn(ref gr);
 		}
 	}
 }

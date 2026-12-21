@@ -21,6 +21,7 @@ namespace VisBox {
 	    
 		public Lamp() {
 			InitializeComponent();
+			_forceRectAreaSquare = true;
 			_borderWidth = 2;
 			Button btn1 = new Button();
 		}
@@ -28,8 +29,8 @@ namespace VisBox {
 	    protected override void redrawStaticBackground( ref Graphics gr ) {
 	        base.redrawStaticBackground( ref gr );
             gr.SmoothingMode = SmoothingMode.AntiAlias;
-            Rectangle rectInner = GetInnerRectToDraw();
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+            Rectangle rectInner = this.RectInner;
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 1;
@@ -39,8 +40,8 @@ namespace VisBox {
 	    
 	    protected override void redrawDynamic( ref Graphics gr ) {
 	        base.redrawDynamic( ref gr );
-	        Rectangle rectInner = GetInnerRectToDraw();
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+	        Rectangle rectInner = this.RectInner;
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 1;
@@ -52,7 +53,7 @@ namespace VisBox {
             rectToDraw.Y += (int)( _borderWidth );
             gr.SmoothingMode = SmoothingMode.AntiAlias;
             gr.FillEllipse( new SolidBrush( _state ? _colorOn : _colorOff ), rectToDraw );
-            DrawTextOn(ref gr, rectInner);
+            DrawTextOn(ref gr);
         }
         
 	}

@@ -39,7 +39,7 @@ namespace VisBox {
             base.OnPaint(e);
             penTreeDottedLine.DashStyle = System.Drawing.Drawing2D.DashStyle.Dot;
             
-            Rectangle areaToDraw = GetInnerRectToDraw();
+            Rectangle areaToDraw = this.RectInner;
             gr.SetClip( areaToDraw );
             RectangleF maxClipBounding = gr.ClipBounds;
             

@@ -49,8 +49,8 @@ namespace VisBox {
 		
         protected override void redrawStaticBackground( ref Graphics gr ) {
             base.redrawStaticBackground( ref gr );
-            Rectangle rectInner = GetInnerRectToDraw();
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: false);
+            Rectangle rectInner = this.RectInner;
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 4;
@@ -84,8 +84,8 @@ namespace VisBox {
         
         protected override void redrawDynamic( ref Graphics gr ) {
             base.redrawDynamic( ref gr );
-            Rectangle rectInner = GetInnerRectToDraw();
-            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: false);
+            Rectangle rectInner = this.RectInner;
+            Rectangle rectToDraw = this.RectDrawWithOutText;
             
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 4;
@@ -118,7 +118,7 @@ namespace VisBox {
             }
             
             gr.FillPolygon( new SolidBrush(_colorArrow), arrow );
-            DrawTextOn(ref gr, rectInner);
+            DrawTextOn(ref gr);
         }
     }
 }
