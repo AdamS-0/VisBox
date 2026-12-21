@@ -15,7 +15,6 @@ namespace tester
 		/// </summary>
 		private System.ComponentModel.IContainer components = null;
 		private VisBox.Lamp lamp1;
-		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.Timer timer1;
 		private VisBox.Bar bar1;
 		private VisBox.ZipBar zipBar1;
@@ -73,6 +72,7 @@ namespace tester
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.Label lblPlotDataCursor;
 		private VisBox.Lamp lamp5;
+		private VisBox.ControlKnob controlKnob2;
 		
 		/// <summary>
 		/// Disposes resources used by the form.
@@ -97,23 +97,22 @@ namespace tester
 		{
 		    this.components = new System.ComponentModel.Container();
 		    System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-		    VisBox.AxisLimits axisLimits1 = new VisBox.AxisLimits();
-		    VisBox.AxisLimits axisLimits2 = new VisBox.AxisLimits();
-		    VisBox.AxisMargin axisMargin1 = new VisBox.AxisMargin();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem1 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem2 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem3 = new VisBox.TreeDetailsViewColumnItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem1 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem2 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem1 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem3 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem2 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewItem treeDetailsViewItem4 = new VisBox.TreeDetailsViewItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem3 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem4 = new VisBox.TreeDetailsViewSubItem();
-		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem5 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.AxisLimits axisLimits9 = new VisBox.AxisLimits();
+		    VisBox.AxisLimits axisLimits10 = new VisBox.AxisLimits();
+		    VisBox.AxisMargin axisMargin5 = new VisBox.AxisMargin();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem13 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem14 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewColumnItem treeDetailsViewColumnItem15 = new VisBox.TreeDetailsViewColumnItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem17 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem18 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem21 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem19 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem22 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewItem treeDetailsViewItem20 = new VisBox.TreeDetailsViewItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem23 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem24 = new VisBox.TreeDetailsViewSubItem();
+		    VisBox.TreeDetailsViewSubItem treeDetailsViewSubItem25 = new VisBox.TreeDetailsViewSubItem();
 		    this.lamp1 = new VisBox.Lamp();
-		    this.label1 = new System.Windows.Forms.Label();
 		    this.timer1 = new System.Windows.Forms.Timer(this.components);
 		    this.bar1 = new VisBox.Bar();
 		    this.zipBar1 = new VisBox.ZipBar();
@@ -171,6 +170,7 @@ namespace tester
 		    this.label3 = new System.Windows.Forms.Label();
 		    this.lblPlotDataCursor = new System.Windows.Forms.Label();
 		    this.lamp5 = new VisBox.Lamp();
+		    this.controlKnob2 = new VisBox.ControlKnob();
 		    this.SuspendLayout();
 		    // 
 		    // lamp1
@@ -178,22 +178,13 @@ namespace tester
 		    this.lamp1.BackColor = System.Drawing.SystemColors.Control;
 		    this.lamp1.BorderWidth = 2F;
 		    this.lamp1.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
-		    this.lamp1.Location = new System.Drawing.Point(12, 3);
+		    this.lamp1.Location = new System.Drawing.Point(3, 3);
 		    this.lamp1.Name = "lamp1";
 		    this.lamp1.PaddingInner = new System.Windows.Forms.Padding(0);
-		    this.lamp1.Size = new System.Drawing.Size(32, 32);
+		    this.lamp1.Size = new System.Drawing.Size(43, 44);
 		    this.lamp1.TabIndex = 0;
-		    this.lamp1.Text = null;
+		    this.lamp1.Text = "Lamp1";
 		    this.lamp1.DoubleClick += new System.EventHandler(this.Lamp1DoubleClick);
-		    // 
-		    // label1
-		    // 
-		    this.label1.Location = new System.Drawing.Point(0, 38);
-		    this.label1.Name = "label1";
-		    this.label1.Size = new System.Drawing.Size(67, 23);
-		    this.label1.TabIndex = 1;
-		    this.label1.Text = "Lampka 1";
-		    this.label1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
 		    // 
 		    // timer1
 		    // 
@@ -239,7 +230,7 @@ namespace tester
 		    this.pushButton1.ColorButton = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
 		    this.pushButton1.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.pushButton1.LayoutShape = VisBox.VisElement.Shape.Ellipse;
-		    this.pushButton1.Location = new System.Drawing.Point(12, 55);
+		    this.pushButton1.Location = new System.Drawing.Point(3, 55);
 		    this.pushButton1.Name = "pushButton1";
 		    this.pushButton1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton1.PushButtonManager = this.pushButtonManager1;
@@ -253,7 +244,7 @@ namespace tester
 		    // 
 		    this.pushButton2.ColorButton = System.Drawing.SystemColors.Control;
 		    this.pushButton2.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
-		    this.pushButton2.Location = new System.Drawing.Point(47, 55);
+		    this.pushButton2.Location = new System.Drawing.Point(41, 55);
 		    this.pushButton2.Name = "pushButton2";
 		    this.pushButton2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton2.PushButtonManager = this.pushButtonManager1;
@@ -294,7 +285,7 @@ namespace tester
 		    this.pushButton7.ColorOff = System.Drawing.Color.Green;
 		    this.pushButton7.ColorOn = System.Drawing.Color.Lime;
 		    this.pushButton7.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
-		    this.pushButton7.Location = new System.Drawing.Point(12, 93);
+		    this.pushButton7.Location = new System.Drawing.Point(3, 93);
 		    this.pushButton7.Name = "pushButton7";
 		    this.pushButton7.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton7.Size = new System.Drawing.Size(67, 32);
@@ -309,7 +300,7 @@ namespace tester
 		    this.pushButton8.ColorButton = System.Drawing.SystemColors.Control;
 		    this.pushButton8.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.pushButton8.LayoutShape = VisBox.VisElement.Shape.Ellipse;
-		    this.pushButton8.Location = new System.Drawing.Point(12, 131);
+		    this.pushButton8.Location = new System.Drawing.Point(3, 131);
 		    this.pushButton8.Name = "pushButton8";
 		    this.pushButton8.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.pushButton8.Size = new System.Drawing.Size(67, 32);
@@ -333,7 +324,7 @@ namespace tester
 		    // 
 		    this.lamp2.BackColor = System.Drawing.SystemColors.Control;
 		    this.lamp2.BorderWidth = 2F;
-		    this.lamp2.Location = new System.Drawing.Point(123, 3);
+		    this.lamp2.Location = new System.Drawing.Point(128, 3);
 		    this.lamp2.Name = "lamp2";
 		    this.lamp2.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp2.Size = new System.Drawing.Size(32, 32);
@@ -361,7 +352,7 @@ namespace tester
 		    this.lamp3.ColorOff = System.Drawing.Color.Chocolate;
 		    this.lamp3.ColorOn = System.Drawing.Color.Orange;
 		    this.lamp3.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
-		    this.lamp3.Location = new System.Drawing.Point(47, 3);
+		    this.lamp3.Location = new System.Drawing.Point(52, 3);
 		    this.lamp3.Name = "lamp3";
 		    this.lamp3.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp3.Size = new System.Drawing.Size(32, 32);
@@ -375,7 +366,7 @@ namespace tester
 		    this.lamp4.ColorOff = System.Drawing.Color.DarkGreen;
 		    this.lamp4.ColorOn = System.Drawing.Color.Lime;
 		    this.lamp4.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
-		    this.lamp4.Location = new System.Drawing.Point(85, 3);
+		    this.lamp4.Location = new System.Drawing.Point(90, 3);
 		    this.lamp4.Name = "lamp4";
 		    this.lamp4.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.lamp4.Size = new System.Drawing.Size(32, 32);
@@ -454,7 +445,7 @@ namespace tester
 		    // 
 		    // label2
 		    // 
-		    this.label2.Location = new System.Drawing.Point(272, 12);
+		    this.label2.Location = new System.Drawing.Point(287, 3);
 		    this.label2.Name = "label2";
 		    this.label2.Size = new System.Drawing.Size(60, 23);
 		    this.label2.TabIndex = 27;
@@ -778,12 +769,14 @@ namespace tester
 		    // 
 		    // controlKnob1
 		    // 
+		    this.controlKnob1.FlatStyle = VisBox.VisElement.VisFlatStyle.Popup;
 		    this.controlKnob1.Location = new System.Drawing.Point(216, 3);
 		    this.controlKnob1.Name = "controlKnob1";
+		    this.controlKnob1.Offset = 0.5F;
 		    this.controlKnob1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.controlKnob1.Size = new System.Drawing.Size(46, 46);
 		    this.controlKnob1.TabIndex = 48;
-		    this.controlKnob1.Text = "controlKnob1";
+		    this.controlKnob1.Text = "knob1";
 		    // 
 		    // lcdDisplay1
 		    // 
@@ -821,19 +814,19 @@ namespace tester
 		    // 
 		    // plot1
 		    // 
-		    axisLimits1.AutoscaleMargin = 0F;
-		    axisLimits1.Max = 200D;
-		    axisLimits1.Min = 0D;
-		    this.plot1.AxisLimitsX = axisLimits1;
-		    axisLimits2.AutoscaleMargin = 0F;
-		    axisLimits2.Max = 0D;
-		    axisLimits2.Min = 0D;
-		    this.plot1.AxisLimitsY = axisLimits2;
-		    axisMargin1.Bottom = 0;
-		    axisMargin1.Left = 0;
-		    axisMargin1.Right = 0;
-		    axisMargin1.Top = 0;
-		    this.plot1.AxisMargin = axisMargin1;
+		    axisLimits9.AutoscaleMargin = 0F;
+		    axisLimits9.Max = 200D;
+		    axisLimits9.Min = 0D;
+		    this.plot1.AxisLimitsX = axisLimits9;
+		    axisLimits10.AutoscaleMargin = 0F;
+		    axisLimits10.Max = 0D;
+		    axisLimits10.Min = 0D;
+		    this.plot1.AxisLimitsY = axisLimits10;
+		    axisMargin5.Bottom = 0;
+		    axisMargin5.Left = 0;
+		    axisMargin5.Right = 0;
+		    axisMargin5.Top = 0;
+		    this.plot1.AxisMargin = axisMargin5;
 		    this.plot1.BackColor = System.Drawing.Color.Gainsboro;
 		    this.plot1.BackgroundColor = System.Drawing.Color.Bisque;
 		    this.plot1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("plot1.BackgroundImage")));
@@ -884,76 +877,76 @@ namespace tester
 		    // 
 		    // treeDetailsView1
 		    // 
-		    treeDetailsViewColumnItem1.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem1.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem1.Text = "Name";
-		    treeDetailsViewColumnItem1.Width = 75;
-		    treeDetailsViewColumnItem2.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem2.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem2.Text = "Type";
-		    treeDetailsViewColumnItem2.Width = 75;
-		    treeDetailsViewColumnItem3.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewColumnItem3.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewColumnItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewColumnItem3.Text = "Comment";
-		    treeDetailsViewColumnItem3.Width = 150;
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem1);
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem2);
-		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem3);
+		    treeDetailsViewColumnItem13.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem13.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem13.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem13.Text = "Name";
+		    treeDetailsViewColumnItem13.Width = 75;
+		    treeDetailsViewColumnItem14.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem14.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem14.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem14.Text = "Type";
+		    treeDetailsViewColumnItem14.Width = 75;
+		    treeDetailsViewColumnItem15.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewColumnItem15.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewColumnItem15.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewColumnItem15.Text = "Comment";
+		    treeDetailsViewColumnItem15.Width = 150;
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem13);
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem14);
+		    this.treeDetailsView1.Columns.Add(treeDetailsViewColumnItem15);
 		    this.treeDetailsView1.Dock = System.Windows.Forms.DockStyle.Right;
 		    this.treeDetailsView1.Location = new System.Drawing.Point(919, 0);
 		    this.treeDetailsView1.Name = "treeDetailsView1";
-		    treeDetailsViewItem1.Collapsed = false;
-		    treeDetailsViewItem1.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem1.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem2.Collapsed = false;
-		    treeDetailsViewItem2.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem2.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem1.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem1.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem1.Text = "uint16_t";
-		    treeDetailsViewItem2.Subitems.Add(treeDetailsViewSubItem1);
-		    treeDetailsViewItem2.Text = "Sync";
-		    treeDetailsViewItem3.Collapsed = false;
-		    treeDetailsViewItem3.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem3.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem2.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem2.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem2.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem2.Text = "uint16_t";
-		    treeDetailsViewItem3.Subitems.Add(treeDetailsViewSubItem2);
-		    treeDetailsViewItem3.Text = "MsgId";
-		    treeDetailsViewItem4.Collapsed = false;
-		    treeDetailsViewItem4.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewItem4.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewItem4.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem3.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem3.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem3.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem3.Text = "uint32_t";
-		    treeDetailsViewItem4.Subitems.Add(treeDetailsViewSubItem3);
-		    treeDetailsViewItem4.Text = "Flags";
-		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem2);
-		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem3);
-		    treeDetailsViewItem1.Nodes.Add(treeDetailsViewItem4);
-		    treeDetailsViewItem1.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem4.Font = new System.Drawing.Font("Arial", 10F);
-		    treeDetailsViewSubItem4.ForeColor = System.Drawing.Color.Black;
-		    treeDetailsViewSubItem4.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem4.Text = null;
-		    treeDetailsViewSubItem5.Font = new System.Drawing.Font("Consolas", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-		    treeDetailsViewSubItem5.ForeColor = System.Drawing.Color.SteelBlue;
-		    treeDetailsViewSubItem5.SelectedBackColor = System.Drawing.Color.Gainsboro;
-		    treeDetailsViewSubItem5.Text = "This is a header";
-		    treeDetailsViewItem1.Subitems.Add(treeDetailsViewSubItem4);
-		    treeDetailsViewItem1.Subitems.Add(treeDetailsViewSubItem5);
-		    treeDetailsViewItem1.Text = "Header";
-		    this.treeDetailsView1.Nodes.Add(treeDetailsViewItem1);
+		    treeDetailsViewItem17.Collapsed = false;
+		    treeDetailsViewItem17.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem17.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem18.Collapsed = false;
+		    treeDetailsViewItem18.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem18.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem18.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem21.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem21.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem21.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem21.Text = "uint16_t";
+		    treeDetailsViewItem18.Subitems.Add(treeDetailsViewSubItem21);
+		    treeDetailsViewItem18.Text = "Sync";
+		    treeDetailsViewItem19.Collapsed = false;
+		    treeDetailsViewItem19.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem19.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem19.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem22.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem22.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem22.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem22.Text = "uint16_t";
+		    treeDetailsViewItem19.Subitems.Add(treeDetailsViewSubItem22);
+		    treeDetailsViewItem19.Text = "MsgId";
+		    treeDetailsViewItem20.Collapsed = false;
+		    treeDetailsViewItem20.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewItem20.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewItem20.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem23.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem23.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem23.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem23.Text = "uint32_t";
+		    treeDetailsViewItem20.Subitems.Add(treeDetailsViewSubItem23);
+		    treeDetailsViewItem20.Text = "Flags";
+		    treeDetailsViewItem17.Nodes.Add(treeDetailsViewItem18);
+		    treeDetailsViewItem17.Nodes.Add(treeDetailsViewItem19);
+		    treeDetailsViewItem17.Nodes.Add(treeDetailsViewItem20);
+		    treeDetailsViewItem17.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem24.Font = new System.Drawing.Font("Arial", 10F);
+		    treeDetailsViewSubItem24.ForeColor = System.Drawing.Color.Black;
+		    treeDetailsViewSubItem24.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem24.Text = null;
+		    treeDetailsViewSubItem25.Font = new System.Drawing.Font("Consolas", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+		    treeDetailsViewSubItem25.ForeColor = System.Drawing.Color.SteelBlue;
+		    treeDetailsViewSubItem25.SelectedBackColor = System.Drawing.Color.Gainsboro;
+		    treeDetailsViewSubItem25.Text = "This is a header";
+		    treeDetailsViewItem17.Subitems.Add(treeDetailsViewSubItem24);
+		    treeDetailsViewItem17.Subitems.Add(treeDetailsViewSubItem25);
+		    treeDetailsViewItem17.Text = "Header";
+		    this.treeDetailsView1.Nodes.Add(treeDetailsViewItem17);
 		    this.treeDetailsView1.PaddingInner = new System.Windows.Forms.Padding(0);
 		    this.treeDetailsView1.Size = new System.Drawing.Size(107, 287);
 		    this.treeDetailsView1.TabIndex = 56;
@@ -990,12 +983,24 @@ namespace tester
 		    this.lamp5.Text = "Test123456";
 		    this.lamp5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 		    // 
+		    // controlKnob2
+		    // 
+		    this.controlKnob2.FlatStyle = VisBox.VisElement.VisFlatStyle.Collapsed;
+		    this.controlKnob2.Location = new System.Drawing.Point(548, 151);
+		    this.controlKnob2.Name = "controlKnob2";
+		    this.controlKnob2.Offset = 0F;
+		    this.controlKnob2.PaddingInner = new System.Windows.Forms.Padding(0);
+		    this.controlKnob2.Size = new System.Drawing.Size(61, 68);
+		    this.controlKnob2.TabIndex = 60;
+		    this.controlKnob2.Text = "knob2";
+		    // 
 		    // MainForm
 		    // 
 		    this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 		    this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 		    this.BackColor = System.Drawing.SystemColors.Control;
 		    this.ClientSize = new System.Drawing.Size(1026, 327);
+		    this.Controls.Add(this.controlKnob2);
 		    this.Controls.Add(this.lamp5);
 		    this.Controls.Add(this.lblPlotDataCursor);
 		    this.Controls.Add(this.label3);
@@ -1047,7 +1052,6 @@ namespace tester
 		    this.Controls.Add(this.pushButton1);
 		    this.Controls.Add(this.zipBar1);
 		    this.Controls.Add(this.bar1);
-		    this.Controls.Add(this.label1);
 		    this.Controls.Add(this.lamp1);
 		    this.Location = new System.Drawing.Point(200, 100);
 		    this.Name = "MainForm";

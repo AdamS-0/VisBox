@@ -165,9 +165,6 @@ namespace VisBox {
 			set { _colorBorder = value; }
 		}
 		
-		
-		
-		
 		protected float _borderWidth = 0;
 		[Category("VisBox")]
         [DefaultValue(typeof(float), "0")]
@@ -176,9 +173,14 @@ namespace VisBox {
 			set { _borderWidth = value; this.Invalidate(); }
 		}
 		
-		
-		
-		
+        protected ContentAlignment _textAlignment = ContentAlignment.BottomCenter;
+        [Category("VisBox")]
+        [DefaultValue(typeof(ContentAlignment), "BottomCenter")]
+        [Description("text alignment on a Control")]
+        public ContentAlignment TextAlign {
+            get { return _textAlignment; }
+            set { _textAlignment = value; this.Invalidate(); }
+        }
 		
 		
 		/// <summary>
@@ -219,8 +221,50 @@ namespace VisBox {
                 rectToDraw.Width -= 4;
                 rectToDraw.Height -= 4;
             }
-
+            
 			return rectToDraw;
+		}
+		
+		public Rectangle GetInnerrectToDrawWithOutTextArea(bool forceSqare = false) {
+		    Graphics gr = Graphics.FromImage( new Bitmap(1, 1) );
+		    return GetInnerrectToDrawWithOutTextArea( ref gr, forceSqare );
+		}
+		
+		public Rectangle GetInnerrectToDrawWithOutTextArea(ref Graphics gr, bool forceSqare = false) {
+            Rectangle rectInner = GetInnerRectToDraw();
+            Rectangle rect2Draw = rectInner;
+            StringFormat strFormat = TextAlignmentToStringFormat( this._textAlignment );
+            
+            if ( Text == null ) { return rect2Draw; }
+            if ( Text.Length == 0 ) { return rect2Draw; }
+            
+            SizeF textSize = gr.MeasureString(this.Text, Font, PointF.Empty, StringFormat.GenericTypographic);
+            if ( strFormat.LineAlignment != StringAlignment.Center ) {
+                rect2Draw.Height -= (int)textSize.Height;
+            }
+            if ( forceSqare ) {
+                rect2Draw.Width = ( rect2Draw.Width < rect2Draw.Height ) ? rect2Draw.Width : rect2Draw.Height;
+                rect2Draw.Height = rect2Draw.Width;
+            }
+            
+            switch ( strFormat.LineAlignment ) {
+                case StringAlignment.Near   : rect2Draw.Y = rectInner.Height - rect2Draw.Height; break;
+                case StringAlignment.Center : rect2Draw.Y = ( rectInner.Height - rect2Draw.Height ) / 2; break;
+                case StringAlignment.Far    : rect2Draw.Y = 0; break;
+            }
+            rect2Draw.Y += rectInner.Y;
+            
+            switch ( strFormat.Alignment ) {
+                case StringAlignment.Near   : rect2Draw.X = rectInner.Width - rect2Draw.Width; break;
+                case StringAlignment.Center : rect2Draw.X = ( rectInner.Width - rect2Draw.Width )/ 2; break;
+                case StringAlignment.Far    : rect2Draw.X = 0; break;
+            }
+            rect2Draw.X += rectInner.X;
+            
+            rect2Draw.Width -= 1;
+            rect2Draw.Height -= 1;
+            
+            return rect2Draw;
 		}
 		
 		public int GetScaledValue( int max ) { return (int)GetScaledValue( (float)0, (float)max ); }
@@ -311,7 +355,64 @@ namespace VisBox {
 				e.Graphics.FillRectangle( new SolidBrush( _colorInner ), r1 );
 			}
 		}
-
+		
+		public void DrawTextOn(ref Graphics gr) {
+		    DrawTextOn( ref gr, GetInnerRectToDraw() );
+		}
+		
+		public void DrawTextOn(ref Graphics gr, Rectangle rectInner) {
+		    if ( Text == null ) { return; }
+		    if ( Text.Length == 0 ) { return; }
+            
+		    StringFormat strFormat = TextAlignmentToStringFormat( this._textAlignment );
+            gr.DrawString( this.Text, this.Font, new SolidBrush( this.ForeColor ), rectInner, strFormat);
+		}
+		
+        public StringFormat TextAlignmentToStringFormat(ContentAlignment alignment) {
+            StringFormat strFormat = new StringFormat();
+            strFormat.Alignment = StringAlignment.Center;
+            strFormat.LineAlignment = StringAlignment.Center;
+            
+            switch ( alignment ) {
+                case ContentAlignment.TopLeft       :
+                    strFormat.LineAlignment = StringAlignment.Near;
+                    strFormat.Alignment = StringAlignment.Near;
+                    break;
+                case ContentAlignment.TopCenter     :
+                    strFormat.LineAlignment = StringAlignment.Near;
+                    strFormat.Alignment = StringAlignment.Center;
+                    break;
+                case ContentAlignment.TopRight      :
+                    strFormat.LineAlignment = StringAlignment.Near;
+                    strFormat.Alignment = StringAlignment.Far;
+                    break;
+                case ContentAlignment.MiddleLeft    :
+                    strFormat.LineAlignment = StringAlignment.Center;
+                    strFormat.Alignment = StringAlignment.Near;
+                    break;
+                case ContentAlignment.MiddleCenter  :
+                    strFormat.LineAlignment = StringAlignment.Center;
+                    strFormat.Alignment = StringAlignment.Center;
+                    break;
+                case ContentAlignment.MiddleRight   :
+                    strFormat.LineAlignment = StringAlignment.Center;
+                    strFormat.Alignment = StringAlignment.Far;
+                    break;
+                case ContentAlignment.BottomLeft    :
+                    strFormat.LineAlignment = StringAlignment.Far;
+                    strFormat.Alignment = StringAlignment.Near;
+                    break;
+                case ContentAlignment.BottomCenter  :
+                    strFormat.LineAlignment = StringAlignment.Far;
+                    strFormat.Alignment = StringAlignment.Center;
+                    break;
+                case ContentAlignment.BottomRight   :
+                    strFormat.LineAlignment = StringAlignment.Far;
+                    strFormat.Alignment = StringAlignment.Far;
+                    break;
+            }
+            return strFormat;
+        }
 		
 	}
 }

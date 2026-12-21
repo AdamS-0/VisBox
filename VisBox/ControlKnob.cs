@@ -21,6 +21,14 @@ namespace VisBox {
 		Color cUpWew1;
 		Color cDownWew1;
 		
+		private float _offset = 0.05f;
+        [DefaultValue(typeof(float), "0.05")]
+        [Description("Offset in range <0;1> to draw arrow on a knob")]
+        public float Offset {
+            get { return _offset; }
+            set { _offset = value; }
+        }
+        
 		private float _increment = 0.05f;
 		[DefaultValue(typeof(float), "0.05")]
 		[Description("Smallest value that will be added when MouseWheel detected on this Control")]
@@ -48,53 +56,55 @@ namespace VisBox {
 		}
 		
 		void ControlKnobPaint(object sender, PaintEventArgs e) {
-			Rectangle r1 = GetInnerRectToDraw();
+		    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            Rectangle rectInner = GetInnerRectToDraw();
+            Graphics gr = e.Graphics;
+            Rectangle rectToDraw = GetInnerrectToDrawWithOutTextArea(ref gr, forceSqare: true);
+            
+			rectToDraw.Width += -1 + (int)( _borderWidth );
+			rectToDraw.Height += -1 + (int)( _borderWidth );
 			
-			r1.Width += -1 + (int)( _borderWidth );
-			r1.Height += -1 + (int)( _borderWidth );
-			
-			r1.X -= (int)( _borderWidth / 2 );
-			r1.Y -= (int)( _borderWidth / 2 );
+			rectToDraw.X -= (int)( _borderWidth / 2 );
+			rectToDraw.Y -= (int)( _borderWidth / 2 );
 			
 			e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-			e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), r1 );
+			e.Graphics.DrawEllipse( new Pen( _colorBorder, _borderWidth ), rectToDraw );
 			
-			// wspólny kod
-			e.Graphics.FillEllipse( new SolidBrush( cUpZew1 ), r1 );
+			e.Graphics.FillEllipse( new SolidBrush( cUpZew1 ), rectToDraw );
 			
-			r1.Width -= 1;
-			r1.Height -= 1;
+			rectToDraw.Width -= 1;
+			rectToDraw.Height -= 1;
 			
-			e.Graphics.FillEllipse( new SolidBrush( cDownZew1 ), r1 );
+			e.Graphics.FillEllipse( new SolidBrush( cDownZew1 ), rectToDraw );
 			
-			r1.X += 1;
-			r1.Y += 1;
-			r1.Width -= 1;
-			r1.Height -= 1;
+			rectToDraw.X += 1;
+			rectToDraw.Y += 1;
+			rectToDraw.Width -= 1;
+			rectToDraw.Height -= 1;
 			
-			e.Graphics.FillEllipse( new SolidBrush( cUpWew1 ), r1 );
+			e.Graphics.FillEllipse( new SolidBrush( cUpWew1 ), rectToDraw );
 			
-			r1.Width -= 1;
-			r1.Height -= 1;
+			rectToDraw.Width -= 1;
+			rectToDraw.Height -= 1;
 			
-			e.Graphics.FillEllipse( new SolidBrush( cDownWew1 ), r1 );
+			e.Graphics.FillEllipse( new SolidBrush( cDownWew1 ), rectToDraw );
 			
-			r1.X += 1;
-			r1.Y += 1;
-			r1.Width -= 1;
-			r1.Height -= 1;
+			rectToDraw.X += 1;
+			rectToDraw.Y += 1;
+			rectToDraw.Width -= 1;
+			rectToDraw.Height -= 1;
 			
-			e.Graphics.FillEllipse( new SolidBrush( BackColor ), r1 );
+			e.Graphics.FillEllipse( new SolidBrush( BackColor ), rectToDraw );
 			
-			PointF relCenter = new PointF( r1.X + r1.Width/2, r1.Y + r1.Height/2 );
+			PointF relCenter = new PointF( rectToDraw.X + rectToDraw.Width/2, rectToDraw.Y + rectToDraw.Height/2 );
 			PointF Radius = new PointF(0, 0);
 			PointF radius = new PointF(0, 0);
 			
-			float R = r1.Height/2;
-			float a = (float)r1.Width/( 2*R );
+			float R = rectToDraw.Height/2;
+			float a = (float)rectToDraw.Width/( 2*R );
 			float dr = 0.5f;
 			
-			float angle = _value*2*(float)Math.PI;
+			float angle = ( _value + _offset )*2*(float)Math.PI;
 			
 			Radius.X = a*R*(float)Math.Cos( angle );
 			radius.X = dr*Radius.X;
@@ -106,6 +116,8 @@ namespace VisBox {
 			Radius.Y = relCenter.Y + Radius.Y;		radius.Y = relCenter.Y + radius.Y;
 			
 			e.Graphics.DrawLine( new Pen( _colorPointer ), radius, Radius );
+			
+			DrawTextOn(ref gr, rectInner);
 		}
 		
 		private void MouseWheelHandler(object sender, System.Windows.Forms.MouseEventArgs e) {
@@ -123,7 +135,7 @@ namespace VisBox {
 		
 		void ControlKnobMouseMove(object sender, MouseEventArgs e) {
 		    if( !mouseDown ) { return; }
-			Rectangle r1 = GetInnerRectToDraw();
+			Rectangle r1 = GetInnerrectToDrawWithOutTextArea(forceSqare: true);
 			
 			r1.Width -= 4;
 			r1.Height -= 4;
@@ -134,7 +146,7 @@ namespace VisBox {
 			PointF relCenter = new PointF( r1.X + r1.Width/2, r1.Y + r1.Height/2 );
 			PointF relMouse = new PointF( e.X - relCenter.X, e.Y - relCenter.Y );
 			float angle = (float)Math.Atan2( relMouse.Y, relMouse.X ) + (float)Math.PI;
-			float value = angle/(2*(float)Math.PI) + 0.5f;
+			float value = angle/(2*(float)Math.PI) + 0.5f - _offset;
 			if ( value > 1 ) { value -= 1; }
 			Value = value;
 		}
