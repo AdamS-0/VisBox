@@ -340,6 +340,7 @@ namespace VisBox {
                 _timerResize.Stop();
                 _timerResize.Start();
             }
+            updateRectInner();
         }
         
         private void timerResize_Tick(object sender, EventArgs e) {
