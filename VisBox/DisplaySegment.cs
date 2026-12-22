@@ -13,7 +13,7 @@ using System.Windows.Forms;
 using System.Collections.Generic;
 
 namespace VisBox {
-	
+	[ToolboxBitmap(typeof(DisplaySegment), "imgs.icon_DisplaySegment.bmp")]
 	public partial class DisplaySegment : VisElement {
 		// 50/16
 		// dla horizontal

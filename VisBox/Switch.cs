@@ -13,6 +13,7 @@ using System.Windows.Forms;
 
 namespace VisBox {
 
+    [ToolboxBitmap(typeof(Switch), "imgs.icon_Switch.bmp")]
 	public partial class Switch : VisElement {
 		private Color[] _ColorStateOne = { Color.FromArgb(0, 100, 0), Color.FromArgb(0, 255, 0) };
 		private Color[] _ColorStateZero = { Color.FromArgb(255, 0, 0), Color.FromArgb(127, 0, 0) };

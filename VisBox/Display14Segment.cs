@@ -13,6 +13,7 @@ using System.Windows.Forms;
 
 namespace VisBox {
 	
+    [ToolboxBitmap(typeof(Display14Segment), "imgs.icon_Display14Segment.bmp")]
 	public partial class Display14Segment : DisplaySegment {
 		
 		public override string Segments {

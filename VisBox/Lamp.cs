@@ -17,6 +17,7 @@ namespace VisBox {
 	/// <summary>
 	/// Description of Lamp.
 	/// </summary>
+	[ToolboxBitmap(typeof(Lamp), "imgs.icon_Lamp.bmp")]
 	public partial class Lamp : VisElement {
 	    
 		public Lamp() {

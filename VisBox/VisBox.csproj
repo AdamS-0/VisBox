@@ -193,5 +193,21 @@
       <DependentUpon>ZipBar.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="imgs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="imgs\icon_AnalogMeter.bmp" />
+    <EmbeddedResource Include="imgs\icon_Bar.bmp" />
+    <EmbeddedResource Include="imgs\icon_ControlKnob.bmp" />
+    <EmbeddedResource Include="imgs\icon_Display14Segment.bmp" />
+    <EmbeddedResource Include="imgs\icon_DisplaySegment.bmp" />
+    <EmbeddedResource Include="imgs\icon_Lamp.bmp" />
+    <EmbeddedResource Include="imgs\icon_LCDDisplay.bmp" />
+    <EmbeddedResource Include="imgs\icon_Plot.bmp" />
+    <EmbeddedResource Include="imgs\icon_PushButton.bmp" />
+    <EmbeddedResource Include="imgs\icon_Switch.bmp" />
+    <EmbeddedResource Include="imgs\icon_ZipBar.bmp" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

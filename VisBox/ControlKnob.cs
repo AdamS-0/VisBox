@@ -14,6 +14,7 @@ using System.Windows.Forms;
 
 namespace VisBox {
 	
+    [ToolboxBitmap(typeof(ControlKnob), "imgs.icon_ControlKnob.bmp")]
 	public partial class ControlKnob : VisElement {
 		private bool mouseDown = false;
 		Color cUpZew1;

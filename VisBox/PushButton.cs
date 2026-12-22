@@ -18,6 +18,7 @@ namespace VisBox {
 	/// <summary>
 	/// Description of PushButton.
 	/// </summary>
+	[ToolboxBitmap(typeof(PushButton), "imgs.icon_PushButton.bmp")]
 	public partial class PushButton : VisElement {
 		Color cUpOutter1;
 		Color cDownOutter1;

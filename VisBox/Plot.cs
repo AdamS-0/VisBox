@@ -15,6 +15,7 @@ using System.Windows.Forms;
 
 namespace VisBox {
     
+    [ToolboxBitmap(typeof(Plot), "imgs.icon_Plot.bmp")]
     public partial class Plot : VisElement, IDisposable {
         public delegate void RequiredRefreshEvent(object sender);
         public RequiredRefreshEvent RequiredRefresh;

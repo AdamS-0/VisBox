@@ -16,6 +16,7 @@ namespace VisBox {
 	/// <summary>
 	/// Description of LCDDisplay.
 	/// </summary>
+	[ToolboxBitmap(typeof(LCDDisplay), "imgs.icon_LCDDisplay.bmp")]
 	public partial class LCDDisplay : VisElement {
 		protected Color _blockColorOn = Color.FromArgb(30, 63, 48);
 		[DefaultValue(typeof(Color), "30; 63; 48")]

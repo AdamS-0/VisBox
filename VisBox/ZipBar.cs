@@ -18,6 +18,7 @@ namespace VisBox {
     /// <summary>
     /// Description of ZipBar.
     /// </summary>
+    [ToolboxBitmap(typeof(ZipBar), "imgs.icon_ZipBar.bmp")]
     public partial class ZipBar : VisElement {
         private bool mouseDown = false;
         private int _valueInt = 0;

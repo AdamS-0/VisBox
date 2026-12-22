@@ -17,6 +17,7 @@ namespace VisBox {
 	/// <summary>
 	/// Description of Bar.
 	/// </summary>
+	[ToolboxBitmap(typeof(Bar), "imgs.icon_Bar.bmp")]
 	public partial class Bar : VisElement {
 		
 		private Color _colorFill = Color.DarkGreen;

@@ -15,6 +15,7 @@ namespace VisBox {
     /// <summary>
     /// Description of AnalogMeter.
     /// </summary>
+    [ToolboxBitmap(typeof(AnalogMeter), "imgs.icon_AnalogMeter.bmp")]
     public partial class AnalogMeter : VisElement {
 		
         private int _parts = 10;
