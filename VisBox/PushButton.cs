@@ -66,7 +66,12 @@ namespace VisBox {
 		[DefaultValue(typeof(PushButtonManager), "null")]
 		public PushButtonManager PushButtonManager {
 			get { return _pBtnManager; }
-			set { _pBtnManager = value; _pBtnManager.AddButton( this ); }
+			set {
+			    _pBtnManager = value;
+			    if ( _pBtnManager != null ) {
+			        _pBtnManager.AddButton( this );
+			    }
+			}
 		}
 		
 		public PushButton() {

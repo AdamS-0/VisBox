@@ -47,11 +47,9 @@ namespace VisBox {
 		
 		void LCDDisplayResize(object sender, EventArgs e) {
 			bckGrndBmp = new Bitmap( Width, Height );
-			
 			Graphics gr = Graphics.FromImage( bckGrndBmp );
 			gr.Clear( _background );
 			gr.Dispose();
-			
 			clearOnResize();
 		}
 		
@@ -67,7 +65,7 @@ namespace VisBox {
 			set { _text = value; Clear(); Print( _text ); }
 		}
 		
-		char _emptyChar = (char)255;
+		const char _emptyChar = (char)255;
 		Bitmap bckGrndBmp;
 		List<string> _array = new List<string>();
 		List<string> _arrayLast = new List<string>();
@@ -138,7 +136,7 @@ namespace VisBox {
 		protected int GetChar(string str, int x, int y) {
 			byte ret = 32;
 			int id = y * _cols + x;
-			if ( id < str.Length ) ret = (byte)str[id];
+			if ( id < str.Length ) { ret = (byte)str[id]; }
 			return ret;
 		}
 		
@@ -157,8 +155,6 @@ namespace VisBox {
 		}
 		
 		void LCDDisplayPaint(object sender, PaintEventArgs e) {
-			Rectangle r1 = this.RectInner;
-			PointF relCent = new PointF(10, 10);
 			float dx = 6*LCD5x8Char.blockSize + 5*LCD5x8Char.space;
 			float dy = 9*LCD5x8Char.blockSize + 8*LCD5x8Char.space;
 			Graphics gr = Graphics.FromImage( bckGrndBmp );
@@ -169,24 +165,23 @@ namespace VisBox {
 				while ( _arrayLast.Count < _rows ) { _arrayLast.Add( new string( _emptyChar, _cols ) ); }
 			}
 			
-			for ( int j = 0; j < _rows; j++ ) {
-				
+			for ( int rowId = 0; rowId < _rows; rowId++ ) {
 				// fill rows with missing spaces
-				if ( _array[j].Length < _cols ) { _array[j] += new string( ' ', _cols - _array[j].Length ); }
-				if ( _arrayLast[j].Length < _cols ) {
-					_arrayLast[j] += new string( _emptyChar, _cols - _arrayLast[j].Length );
+				if ( _array[rowId].Length < _cols ) { _array[rowId] += new string( ' ', _cols - _array[rowId].Length ); }
+				if ( _arrayLast[rowId].Length < _cols ) {
+					_arrayLast[rowId] += new string( _emptyChar, _cols - _arrayLast[rowId].Length );
 				}
 				
 				// if j-th row without changes, just skip it
-				if ( _array[j] == _arrayLast[j] ) { continue; }
-				for ( int i = 0; i < _cols; i++ ) {
-					if ( i < _arrayLast[j].Length ) {
-						if ( _array[j][i] == _arrayLast[j][i] ) { continue; }
+				if ( _array[rowId] == _arrayLast[rowId] ) { continue; }
+				for ( int colId = 0; colId < _cols; colId++ ) {
+					if ( colId < _arrayLast[rowId].Length ) {
+						if ( _array[rowId][colId] == _arrayLast[rowId][colId] ) { continue; }
 					}
 					
 					// here were detected some changes, so we have to update (repaint) this char
 					byte[] curByte =  new byte[5];
-					int charId = _array[j][i];
+					int charId = _array[rowId][colId];
 					try {
     					if ( charId >= 32 ) {
     						charId -= 32;
@@ -199,16 +194,14 @@ namespace VisBox {
 					}
 					
 					LCD5x8Char.Draw(gr, curByte,
-						new PointF( relCent.X + dx*i, relCent.Y + dy*j ), _blockColorOn, _blockColorOff);
-					
+						new PointF( 10 + dx*colId, 10 + dy*rowId ), _blockColorOn, _blockColorOff);
 				}
-				_arrayLast[j] = _array[j];
+				_arrayLast[rowId] = _array[rowId];
 			}
 			gr.Dispose();
 			BackgroundImage = bckGrndBmp;
 			
-			//	
-			if ( bckGrndBmp != null && FlatStyle != VisFlatStyle.Flat ) {
+			if ( ( bckGrndBmp != null ) && ( FlatStyle != VisFlatStyle.Flat ) ) {
 				Bitmap myBitmap = (Bitmap)bckGrndBmp;
 				Rectangle r2 = new Rectangle( Padding.Left, Padding.Top,
 					Width - Padding.Left - Padding.Right + 1, Height - Padding.Bottom - Padding.Top + 1 );

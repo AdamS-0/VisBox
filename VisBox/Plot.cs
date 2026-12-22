@@ -658,7 +658,17 @@ namespace VisBox {
         public PointD(double x, double y) {
             this.X = x;
             this.Y = y;
-            
+        }
+        
+        public override string ToString() {
+            return ToString( "" );
+        }
+        
+        public string ToString(string format) {
+            if ( format.Length == 0 ) {
+                return "{" + X + ";" + Y + "}";
+            }
+            return string.Format( format, X, Y );
         }
     }
 }

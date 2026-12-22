@@ -27,7 +27,7 @@ namespace tester
         
 		const int nSampl = 200;
 		
-		VisBox.Series ser1 = new VisBox.Series(ref dataX, ref dataY, new VisBox.Marker(Color.Yellow, ' '), new Pen(Color.Blue), "Data1");
+		VisBox.Series ser1 = new VisBox.Series(ref dataX, ref dataY, new VisBox.Marker(Color.Red, ' '), new Pen(Color.Blue), "Data1");
 		VisBox.Series ser2 = new VisBox.Series(ref dataX, ref dataY2, new VisBox.Marker(Color.Purple, ' '), new Pen(Color.Yellow), "Data2");
         
 		PlotCursor plotCursorHor  = new PlotCursor(0, PlotCursor.PlotCursorDirection.Horizontal);
@@ -90,6 +90,10 @@ namespace tester
             tdvsi.ShowRelatedObject = true;
             treeDetailsView1.NumberOfVisibleNodesChanged();
             treeDetailsView1.ItemMouseEnter += TreeDetailsView1ItemMouseEnter;
+            
+            plot1.gridX.Format = "0";
+            plot1.gridY.Format = "0.000";
+            plot1.gridY.Autoscale = true;
 		}
 		
 		object getZipBar7Value() {
@@ -97,8 +101,7 @@ namespace tester
 		}
 		
 		private void TreeDetailsView1ItemMouseEnter(object sender, EventArgs e) {
-		    TreeDetailsViewItem node = sender as TreeDetailsViewItem;
-		    label3.Text = node.Text;
+
 		}
 		
 		void MainFormLoad(object sender, EventArgs e) {
@@ -149,7 +152,7 @@ namespace tester
 			if ( iSegMan > 999 ) { iSegMan = 0; }
 			
 			PointD pointCursorData = plot1.GetCursorData( Plot.PlotCursorBound.NONE );
-			lblPlotDataCursor.Text = pointCursorData.ToString();
+			lblPlotDataCursor.Text = pointCursorData.ToString("({0:0.00};{1:0.00})");
 			
 			plotCursorVert.Value = pointCursorData.X;
 			plotCursorHor.Value = pointCursorData.Y;
@@ -176,6 +179,10 @@ namespace tester
 		void PushButton3StateChanged(object sender, EventArgs e) {
 			lamp4.State = pushButton3.State;
 		}
+		
+		void PushButton6StateChanged(object sender, EventArgs e) {
+		    lamp2.State = pushButton6.State;
+        }
 		
 		void ZipBar10ValueChanged(object sender, EventArgs e) {
 			VisBox.ZipBar ziper = sender as VisBox.ZipBar;
@@ -220,7 +227,6 @@ namespace tester
 		private int _cntrPaint = 0;
         void TreeDetailsView1Paint ( object sender, PaintEventArgs e ) {
 		    _cntrPaint++;
-		    label3.Text += "\r\n" + _cntrPaint;
         }
 	}
 }
