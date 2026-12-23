@@ -138,28 +138,27 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="lcdDisplay1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAAVoAAABVCAYAAAAIcCwXAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASLSURBVHhe7dgxrhtHEEVRrcRbsAPnXpljLcMr0BrlTCDq
-        AT2sqj8UMDjBDa6653L4gwdC377/+PsnAOA+vtV/AAB8LYYWAG7G0ALAzRhaALgZQwsAN2NoAeBmDC0A
-        3IyhBYCbMbQAcDOGFgBupjW0f/zz1y++wl/5978/f/EV/rva9TvW8ys/tbeuna6drp2+xdAO/NSu37Ge
-        X/mpvXXtdO107fQthnbgp3b9jvX8yk/trWuna6drp29pDS0AoE9raOvKV+/+muu0u/672t2/QfVTe+va
-        6drp2ulbDO3AT+3u36D6qb117XTtdO30LYZ24Kd2929Q/dTeuna6drp2+pbW0AIA+rSGtq589e6vuVO7
-        tq68Pv+pdr175bVV/fTeW9dO107XTt9iaN/w+vwr9e6V11b103tvXTtdO107fYuhfcPr86/Uu1deW9VP
-        77117XTtdO30La2hBQD0aQ1tXfnqm19v3Wer1+e/sl39lXq2/axTe+va6drp2ulbDO3AX6ln2886tbeu
-        na6drp2+xdAO/JV6tv2sU3vr2una6drpW1pDCwDo0xrauvLVu7/mXqnPbv303vXuldfnO+16fuWn9ta1
-        07XTtdO3GNo3vD7fadfzKz+1t66drp2unb7F0L7h9flOu55f+am9de107XTt9C2toQUA9GkNbV356t1f
-        c690n73yzntfeX23U7verefV6/1Te+va6drp2ulbDO0bXt/t1K5363n1ev/U3rp2una6dvoWQ/uG13c7
-        tevdel693j+1t66drp2unb6lNbQAgD6toa0rX73+Oqvn1U/t2rry+vwr9W7XT+16Vr22qtf7nXbXtdO1
-        07XTtxjaN/zUrmfVa6t6vd9pd107XTtdO32LoX3DT+16Vr22qtf7nXbXtdO107XTt7SGFgDQpzW0deW3
-        rp2una6drp3+qfYEQztw7XTtdO30J7QnGNqBa6drp2unP6E9oTW0AIA+hhYAbsbQAsDNGFoAuJnW0Nb/
-        IN66drp2una6dvqn2hMM7cC107XTtdOf0J5gaAeuna6drp3+hPaE1tACAPq0hrau/Na107XTtdO10z/V
-        nmBoB66drp2unf6E9gRDO3DtdO107fQntCe0hhYA0Kc1tHXlt66drp2una6d/qn2BEM7cO107XTt9Ce0
-        JxjagWuna6drpz+hPaE1tACAPq2hrSu/de107XTtdO30T7UnGNqBa6drp2unP6E9wdAOXDtdO107/Qnt
-        Ca2hBQD0aQ1tXfmta6drp2una6d/qj3B0A5cO107XTv9Ce0Jhnbg2una6drpT2hPaA0tAKBPa2jrym9d
-        O107XTtdO/1T7QmGduDa6drp2ulPaE8wtAPXTtdO105/QntCa2gBAH1aQ1tXfuva6drp2una6Z9qTzC0
-        A9dO107XTn9Ce4KhHbh2una6dvoT2hNaQwsA6NMa2rryW9dO107XTtdO/1R7gqEduHa6drp2+hPaEwzt
-        wLXTtdO105/QntAaWgBAH0MLADdjaAHgZgwtANyMoQWAmzG0AHAzhhYAbsbQAsDN/A/K7VZBhisx0gAA
-        AABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAAVoAAABVCAYAAAAIcCwXAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wwAADsMBx2+oZAAABItJREFUeF7t2DGuG0cQRVGtxFuwA+demWMtwyvQGuVMIOoBPayqPxQwOMENrrrn
+        cviDB0Lfvv/4+ycA4D6+1X8AAHwthhYAbsbQAsDNGFoAuBlDCwA3Y2gB4GYMLQDcjKEFgJsxtABwM4YW
+        AG6mNbR//PPXL77CX/n3vz9/8RX+u9r1O9bzKz+1t66drp2unb7F0A781K7fsZ5f+am9de107XTt9C2G
+        duCndv2O9fzKT+2ta6drp2unb2kNLQCgT2to68pX7/6a67S7/rva3b9B9VN769rp2una6VsM7cBP7e7f
+        oPqpvXXtdO107fQthnbgp3b3b1D91N66drp2unb6ltbQAgD6tIa2rnz17q+5U7u2rrw+/6l2vXvltVX9
+        9N5b107XTtdO32Jo3/D6/Cv17pXXVvXTe29dO107XTt9i6F9w+vzr9S7V15b1U/vvXXtdO107fQtraEF
+        APRpDW1d+eqbX2/dZ6vX57+yXf2Verb9rFN769rp2una6VsM7cBfqWfbzzq1t66drp2unb7F0A78lXq2
+        /axTe+va6drp2ulbWkMLAOjTGtq68tW7v+Zeqc9u/fTe9e6V1+c77Xp+5af21rXTtdO107cY2je8Pt9p
+        1/MrP7W3rp2una6dvsXQvuH1+U67nl/5qb117XTtdO30La2hBQD0aQ1tXfnq3V9zr3SfvfLOe195fbdT
+        u96t59Xr/VN769rp2una6VsM7Rte3+3UrnfrefV6/9Teuna6drp2+hZD+4bXdzu16916Xr3eP7W3rp2u
+        na6dvqU1tACAPq2hrStfvf46q+fVT+3auvL6/Cv1btdP7XpWvbaq1/uddte107XTtdO3GNo3/NSuZ9Vr
+        q3q932l3XTtdO107fYuhfcNP7XpWvbaq1/uddte107XTtdO3tIYWANCnNbR15beuna6drp2unf6p9gRD
+        O3DtdO107fQntCcY2oFrp2una6c/oT2hNbQAgD6GFgBuxtACwM0YWgC4mdbQ1v8g3rp2una6drp2+qfa
+        EwztwLXTtdO105/QnmBoB66drp2unf6E9oTW0AIA+rSGtq781rXTtdO107XTP9WeYGgHrp2una6d/oT2
+        BEM7cO107XTt9Ce0J7SGFgDQpzW0deW3rp2una6drp3+qfYEQztw7XTtdO30J7QnGNqBa6drp2unP6E9
+        oTW0AIA+raGtK7917XTtdO107fRPtScY2oFrp2una6c/oT3B0A5cO107XTv9Ce0JraEFAPRpDW1d+a1r
+        p2una6drp3+qPcHQDlw7XTtdO/0J7QmGduDa6drp2ulPaE9oDS0AoE9raOvKb107XTtdO107/VPtCYZ2
+        4Nrp2una6U9oTzC0A9dO107XTn9Ce0JraAEAfVpDW1d+69rp2una6drpn2pPMLQD107XTtdOf0J7gqEd
+        uHa6drp2+hPaE1pDCwDo0xrauvJb107XTtdO107/VHuCoR24drp2unb6E9oTDO3AtdO107XTn9Ce0Bpa
+        AEAfQwsAN2NoAeBmDC0A3IyhBYCbMbQAcDOGFgBuxtACwM38D8rtVkGGKzHSAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="plot1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

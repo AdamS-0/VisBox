@@ -17,10 +17,10 @@ namespace VisBox {
     [ToolboxBitmap(typeof(ControlKnob), "imgs.icon_ControlKnob.bmp")]
 	public partial class ControlKnob : VisElement {
 		private bool mouseDown = false;
-		Color cUpZew1;
-		Color cDownZew1;
-		Color cUpWew1;
-		Color cDownWew1;
+		Color cUpOutter1;
+		Color cDownOutter1;
+		Color cUpInner1;
+		Color cDownInner1;
 		
 		private float _offset = 0.05f;
         [DefaultValue(typeof(float), "0.05")]
@@ -50,10 +50,10 @@ namespace VisBox {
 			_forceRectAreaSquare = true;
 			this.MouseWheel += MouseWheelHandler;
 			
-			cUpZew1 = cUpOutter;
-			cDownZew1 = cDownOutter;
-			cUpWew1 = cUpInner;
-			cDownWew1 = cDownInner;
+			cUpOutter1 = cUpOutter;
+			cDownOutter1 = cDownOutter;
+			cUpInner1 = cUpInner;
+			cDownInner1 = cDownInner;
 		}
 		
         protected override void redrawStaticBackground( ref Graphics gr ) {
@@ -69,24 +69,24 @@ namespace VisBox {
             rectToDraw.Y -= (int)( _borderWidth / 2 );
             
             gr.DrawEllipse( new Pen( _colorBorder, _borderWidth ), rectToDraw );
-            gr.FillEllipse( new SolidBrush( cUpZew1 ), rectToDraw );
+            gr.FillEllipse( new SolidBrush( cUpOutter1 ), rectToDraw );
             
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 1;
             
-            gr.FillEllipse( new SolidBrush( cDownZew1 ), rectToDraw );
+            gr.FillEllipse( new SolidBrush( cDownOutter1 ), rectToDraw );
             
             rectToDraw.X += 1;
             rectToDraw.Y += 1;
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 1;
             
-            gr.FillEllipse( new SolidBrush( cUpWew1 ), rectToDraw );
+            gr.FillEllipse( new SolidBrush( cUpInner1 ), rectToDraw );
             
             rectToDraw.Width -= 1;
             rectToDraw.Height -= 1;
             
-            gr.FillEllipse( new SolidBrush( cDownWew1 ), rectToDraw );
+            gr.FillEllipse( new SolidBrush( cDownInner1 ), rectToDraw );
             
             rectToDraw.X += 1;
             rectToDraw.Y += 1;

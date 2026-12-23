@@ -14,6 +14,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 
+## [1.0.0] 2026-12-23
+
+### Fixed
+- knob control after NUnit tests implementation
+- drawing of Bar and ZipBar
+- "ghost" dot in DisplaySegment (7 & 14)
+
+### Changed
+- moved common Text drawing mechanism to VisElement
+- Drawing mechanism to two functions responsible for static and dynamic part of a control
+- calculation of GetInnerRectToDraw & GetInnerrectToDrawWithOutTextArea to only once when one of dependencies was changed (Text, Size, FlatStyle, Padding, InnerPadding)
+- default Off Colors for DisplaySegment (Only 14)
+- Tester's GUI
+
+### Added
+- getter for canvas rect
+- usage on NUint for VisBox
+- Text to ControlKnob
+- Text drawing to AnalogMeter, Switch & fixed ZipBar
+- icons of VisBox components to ToolBox
+- missing "updateRectInner" when VisElement size changed
+- more useful information to README.md
+
+
 ## [0.8.2] 2026-12-15
 
 ### Fixed

@@ -418,6 +418,7 @@ namespace VisBox {
                     _rectDrawWithOutText.X += _rectInner.X;
                 }
             }
+            requestStaticBuild();
         }
         #endregion
 		
@@ -480,6 +481,7 @@ namespace VisBox {
         }
 		
         protected virtual void redrawStaticBackground(ref Graphics gr) {
+            gr.Clear( BackColor );
             if (FlatStyle != VisFlatStyle.Flat) {
                 Rectangle r1 = new Rectangle(Padding.Left, Padding.Top,
                                    Width - Padding.Left - Padding.Right, Height - Padding.Bottom - Padding.Top);
